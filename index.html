@@ -778,7 +778,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   max-width: var(--content-max);
   min-height: calc(env(safe-area-inset-bottom) + 66px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
   padding: 7px 12px calc(env(safe-area-inset-bottom) + 7px);
   transform: translateX(-50%);
@@ -821,7 +821,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 .note-pages img + img { margin-top: 10px; }
 .note-photo { margin: 0 0 16px; }
-.note-photo:has(.pinch-image.is-pending) { display: none; } /* 사진이 아직 안 떴거나 못 불러오면 출처 줄도 숨긴다 */
+.note-photo:not(:has(.pinch-image:not(.is-pending))) { display: none; } /* 다 뜬 사진이 있을 때만 사진 · 출처를 보인다(아직 안 떴거나 못 불러와 사진이 빠지면 출처 줄도 숨김) */
 .note-photo figcaption { margin-top: 6px; font-size: var(--fs-s); line-height: var(--lh-s); color: var(--dim); }
 .inline-note-link {
   display: inline-flex;
@@ -1082,6 +1082,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .note-content { padding: 16px var(--card-pad) var(--card-pad); }
 /* 전체 보기에서 묶음이 바뀌는 곳의 회색 이름표 */
 .note-group-label { padding: 12px var(--card-pad) 4px; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; }
+/* 홈: 오늘의 와인 상식 카드. 회색 이름표 줄(오른쪽에 '다른 상식') → 노트 이름 → 펼친 노트와 같은 내용 */
+.today-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 8px 0 var(--card-pad); color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; }
+.today-next { min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; cursor: pointer; }
+.today-head { padding: 0 var(--card-pad); }
+.today-head h2 { margin: 0; color: var(--text); font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; }
+.today-head p { margin: 2px 0 0; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
 .note-item + .note-group-label { border-top: 1px solid var(--border); }
 .note-linked-wines { margin: 0; }
 .note-pages > .pinch-image:first-child { margin-top: 16px; }
@@ -1402,6 +1408,7 @@ const ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12
 const ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>';
 const ICON_PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>';
 const ICON_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="M16 16l4 4" /></svg>';
+const ICON_HOME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" /></svg>';
 const ICON_BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16ZM20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z" /></svg>';
 const ICON_REFRESH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" /></svg>';
 const ICON_MINUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>';
@@ -1701,7 +1708,7 @@ function loadData() {
       sessionStorage.removeItem(RELOAD_KEY);
       const tab = sessionStorage.getItem(TAB_KEY);
       sessionStorage.removeItem(TAB_KEY);
-      if (tab === "stored") activeTab = tab;
+      if (tab === "stored" || tab === "records" || tab === "home") activeTab = tab;
       /* 예전 화면은 품종 · 산지 · 사전이 각자 탭(varieties · regions · basics)이었다 */
       else if ((tab === "notes" || noteCollections[tab]) && !notesFailed) {
         activeTab = "notes";
@@ -1720,7 +1727,8 @@ function loadData() {
 
 /* ================= app state ================= */
 let view = "collection"; /* collection | detail | form */
-let activeTab = "records"; /* records | stored | notes(사전: 품종 · 산지 · 개념) */
+let activeTab = "home"; /* home(오늘의 와인 상식) | stored | notes(사전: 품종 · 산지 · 개념) | records */
+let todayOffset = 0; /* 홈의 '다른 상식'을 누른 횟수(앱을 다시 열면 0) */
 /* 기록(마신 와인)과 보관(아직 안 마신 병)은 같은 와인 화면을 쓴다 */
 function isWineTab(tab) { return tab === "records" || tab === "stored"; }
 const tabScroll = {};
@@ -2098,7 +2106,7 @@ function searchResultsHTML() {
 function refreshSearch() {
   const body = document.getElementById("tab-body");
   if (!body) { render({ keepScroll: true }); return; }
-  body.innerHTML = isWineTab(activeTab) ? recordsBodyHTML() : notesBodyHTML();
+  body.innerHTML = activeTab === "home" ? homeBodyHTML() : isWineTab(activeTab) ? recordsBodyHTML() : notesBodyHTML();
   const main = appEl.querySelector("main");
   if (main) main.classList.toggle("is-searching", isSearching());
   const clear = document.getElementById("search-clear");
@@ -2137,7 +2145,7 @@ function recordsBodyHTML() {
 
 function bottomNavHTML() {
   let html = '<nav class="bottom-nav" aria-label="주요 메뉴">';
-  [["records", "기록", ICON_GLASS], ["stored", "보관", ICON_BOTTLE], ["notes", "사전", ICON_BOOK]].forEach(function (tab) {
+  [["home", "홈", ICON_HOME], ["stored", "보관", ICON_BOTTLE], ["notes", "사전", ICON_BOOK], ["records", "기록", ICON_GLASS]].forEach(function (tab) {
     const on = activeTab === tab[0];
     html += '<button data-action="tab" data-tab="' + tab[0] + '" class="' + (on ? "active" : "") + '"' + (on ? ' aria-current="page"' : "") + ">" + tab[2] + "<span>" + tab[1] + "</span></button>";
   });
@@ -2174,6 +2182,45 @@ function notesKindsHTML() {
   });
   return html;
 }
+/* ================= home: 오늘의 와인 상식 ================= */
+/* 사전의 품종 · 산지 · 개념 노트 가운데 하나를 날마다 고른다(그날은 늘 같은 노트, '다른 상식'으로 넘긴다) */
+function localDateKey(date) {
+  return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+}
+function todayNote() {
+  const pool = allWineNotes.filter(function (note) { return note.summary || note.details.length > 0; });
+  if (pool.length === 0) return null;
+  const key = localDateKey(new Date()) + ":" + todayOffset;
+  let hash = 2166136261;
+  for (let i = 0; i < key.length; i += 1) { hash ^= key.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+  return pool[(hash >>> 0) % pool.length];
+}
+function homeHTML() {
+  let html = '<main class="notes-page home-page page-wrap with-bottom-nav' + (isSearching() ? " is-searching" : "") + '">';
+  html += '<header class="brand-row"><h1>와인 노트</h1></header>';
+  html += searchBoxHTML();
+  html += '<div id="tab-body">' + homeBodyHTML() + "</div></main>";
+  html += bottomNavHTML();
+  return html;
+}
+function homeBodyHTML() {
+  if (isSearching()) return searchResultsHTML();
+  if (notesFailed) {
+    return '<div class="fold-card"><div class="no-results"><p>노트를 불러오지 못했습니다.</p>'
+      + '<button class="text-button" data-action="retry-load">다시 시도</button></div></div>';
+  }
+  const note = todayNote();
+  if (!note) return "";
+  const kindLabel = (noteTabs.find(function (tab) { return tab.key === note.kind; }) || {}).label || "";
+  const sub = [note.kind === "basics" ? "" : note.subtitle, kindLabel + (note.group ? " · " + note.group : "")].filter(Boolean).join(" · ");
+  const now = new Date();
+  return '<section class="fold-card today-card" aria-labelledby="today-title">'
+    + '<div class="today-label"><span>오늘의 와인 상식 · ' + (now.getMonth() + 1) + "월 " + now.getDate() + "일</span>"
+    + '<button type="button" class="today-next" data-action="today-next">다른 상식</button></div>'
+    + '<div class="today-head"><h2 id="today-title">' + esc(note.title) + "</h2>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + "</div>"
+    + noteContentHTML(note, linkedWinesFor(note))
+    + "</section>";
+}
 function notesHTML() {
   let html = '<main class="notes-page page-wrap with-bottom-nav' + (isSearching() ? " is-searching" : "") + '">';
   html += '<header class="brand-row"><h1>와인 노트</h1></header>';
@@ -2203,6 +2250,35 @@ function noteRowSummary(note, linkedCount) {
   if (note.kind === "basics") return "";
   return [note.subtitle || "", linkedCount ? "기록 " + linkedCount + "병" : ""].filter(Boolean).join(" · ");
 }
+/* 펼친 노트 안쪽(사진 · 뜻/특징과 설명 · 마셔 본 와인). 사전의 노트 줄과 홈의 오늘의 와인 상식이 같이 쓴다 */
+function noteContentHTML(note, linked) {
+  let html = '<div class="note-content' + (linked.length > 0 ? " has-list" : "") + '" id="note-pages-' + note.id + '">';
+  /* 사진이 있는 항목은 펼친 내용 맨 위에 가로 꽉 찬 사진 + 작게 출처 (핀치 줌 재사용, 없으면 텍스트만) */
+  if (note.image) html += '<figure class="note-photo">' + pinchZoomHTML(note.image.url, note.image.url, note.title + " 사진", "page") + '<figcaption>사진: ' + esc(note.image.credit) + ' · Wikimedia Commons</figcaption></figure>';
+  /* 한 줄 설명도 왼쪽 이름 칸 목록의 첫 항목으로 넣는다 (사전은 "뜻", 품종 · 산지는 "특징") */
+  const ctx = linkContext(note.id);
+  const items = (note.summary ? [[note.kind === "basics" ? "뜻" : "특징", linkAllNotes(note.summary, ctx)]] : [])
+    .concat(note.details.map(function (d) { return [d[0], linkAllNotes(d[1], ctx)]; }));
+  if (items.length > 0) html += textItemsHTML(items);
+  html += '<div class="note-pages">';
+  note.pages.filter(Boolean).forEach(function (pageUrl, index) {
+    const alt = (note.title + " 설명 " + (note.pages.length > 1 ? (index + 1) + "쪽" : "")).trim();
+    html += pinchZoomHTML(pageUrl, pageUrl, alt, "page");
+  });
+  html += "</div>";
+  /* 마셔 본 와인: 제목 없이 날짜를 맨 앞에 두고, 카드 끝까지 이어진 선으로 나눈다 */
+  if (linked.length > 0) {
+    html += '<div class="drunk-list">';
+    linked.slice().sort(function (a, b) { return String(b.consumed_date || "9999").localeCompare(String(a.consumed_date || "9999")); }).forEach(function (wine) {
+      html += '<button class="drunk-row" data-action="open-linked-wine" data-id="' + esc(wine.id) + '">'
+        + '<span class="drunk-date' + (isStored(wine) ? " is-stored" : "") + '">' + esc(isStored(wine) ? "보관 중" : formatDate(wine.consumed_date)) + "</span>"
+        + '<span class="drunk-name">' + esc(wineTitle(wine)) + "</span></button>";
+    });
+    html += "</div>";
+  }
+  html += "</div>";
+  return html;
+}
 /* 노트 한 줄 */
 function noteItemHTML(note) {
   const isOpen = notesOpenId === note.id;
@@ -2214,33 +2290,7 @@ function noteItemHTML(note) {
     + (summary ? "<small>" + esc(summary) + "</small>" : "")
     + '</span><span class="fold-sign">' + (isOpen ? ICON_MINUS : ICON_PLUS) + "</span>"
     + "</button>";
-  if (isOpen) {
-    html += '<div class="note-content' + (linked.length > 0 ? " has-list" : "") + '" id="note-pages-' + note.id + '">';
-    /* 사진이 있는 항목은 펼친 내용 맨 위에 가로 꽉 찬 사진 + 작게 출처 (핀치 줌 재사용, 없으면 텍스트만) */
-    if (note.image) html += '<figure class="note-photo">' + pinchZoomHTML(note.image.url, note.image.url, note.title + " 사진", "page") + '<figcaption>사진: ' + esc(note.image.credit) + ' · Wikimedia Commons</figcaption></figure>';
-    /* 한 줄 설명도 왼쪽 이름 칸 목록의 첫 항목으로 넣는다 (사전은 "뜻", 품종 · 산지는 "특징") */
-    const ctx = linkContext(note.id);
-    const items = (note.summary ? [[note.kind === "basics" ? "뜻" : "특징", linkAllNotes(note.summary, ctx)]] : [])
-      .concat(note.details.map(function (d) { return [d[0], linkAllNotes(d[1], ctx)]; }));
-    if (items.length > 0) html += textItemsHTML(items);
-    html += '<div class="note-pages">';
-    note.pages.filter(Boolean).forEach(function (pageUrl, index) {
-      const alt = (note.title + " 설명 " + (note.pages.length > 1 ? (index + 1) + "쪽" : "")).trim();
-      html += pinchZoomHTML(pageUrl, pageUrl, alt, "page");
-    });
-    html += "</div>";
-    /* 마셔 본 와인: 제목 없이 날짜를 맨 앞에 두고, 카드 끝까지 이어진 선으로 나눈다 */
-    if (linked.length > 0) {
-      html += '<div class="drunk-list">';
-      linked.slice().sort(function (a, b) { return String(b.consumed_date || "9999").localeCompare(String(a.consumed_date || "9999")); }).forEach(function (wine) {
-        html += '<button class="drunk-row" data-action="open-linked-wine" data-id="' + esc(wine.id) + '">'
-          + '<span class="drunk-date' + (isStored(wine) ? " is-stored" : "") + '">' + esc(isStored(wine) ? "보관 중" : formatDate(wine.consumed_date)) + "</span>"
-          + '<span class="drunk-name">' + esc(wineTitle(wine)) + "</span></button>";
-      });
-      html += "</div>";
-    }
-    html += "</div>";
-  }
+  if (isOpen) html += noteContentHTML(note, linked);
   return html + "</article>";
 }
 function notesResultsHTML() {
@@ -2635,7 +2685,7 @@ function render(options) {
   let html = "";
   if (loadState !== "ready") html = stateHTML();
   else if (view === "form") html = formHTML();
-  else html = isWineTab(activeTab) ? collectionHTML() : notesHTML();
+  else html = activeTab === "home" ? homeHTML() : isWineTab(activeTab) ? collectionHTML() : notesHTML();
   appEl.innerHTML = html;
   centerActivePills(appEl);
   initPinchZooms(appEl);
@@ -2914,6 +2964,7 @@ appEl.addEventListener("click", function (event) {
   else if (action === "type-filter") { typeFilter = target.getAttribute("data-type"); render({ keepScroll: true }); }
   else if (action === "clear-search") { searchText = ""; render({ keepScroll: true }); }
   else if (action === "reset-filters") { searchText = ""; typeFilter = "all"; render({ keepScroll: true }); }
+  else if (action === "today-next") { todayOffset += 1; render({ keepScroll: true }); }
   else if (action === "note-group") {
     notesKind = target.getAttribute("data-kind") || notesKind;
     notesGroupBy[notesKind] = target.getAttribute("data-group");

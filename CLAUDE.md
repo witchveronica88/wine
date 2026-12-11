@@ -144,7 +144,12 @@ Colors (색): warm cream like label paper, not cool gray or pure white. `--bg` (
 - Sorted by date, the row date is month.day (the card already says the year). Other sorts show a short year (26.10.5).
 - Tapping a row opens it in place (first level: full-width title background + accent bar, sticky under the tab row). There is no separate detail page. Only one wine is open at a time; its inner sections open independently, so several can stay open for comparison.
 
-Bottom tabs: 기록 · 보관 · 사전 (3 tabs; 품종 and 산지 live inside 사전). The selected tab changes only its color to `--accent`; there is no background box behind it. The app opens on 기록 (a pull-to-refresh keeps the current tab). Each tab keeps its own scroll position while the app is open.
+Bottom tabs: 홈 · 보관 · 사전 · 기록 (4 tabs; 품종 and 산지 live inside 사전; 기록 is the rightmost, as the owner asked). The selected tab changes only its color to `--accent`; there is no background box behind it. The app opens on 홈 (a pull-to-refresh keeps the current tab). Each tab keeps its own scroll position while the app is open.
+
+홈 (`homeHTML`, `homeBodyHTML`): the screen title and the search box, then one card, 오늘의 와인 상식.
+- The card shows one 사전 note a day (품종, 산지 or 개념; `todayNote` picks it from the local date, so the whole day shows the same note). Its gray label row says "오늘의 와인 상식 · 12월 11일", with a gray "다른 상식" button on the right that moves to another note (`todayOffset`, back to the day's note when the app reopens).
+- Under the label: the note's name (`--fs-l` bold) and a gray line (English name · 품종/산지/개념 · group), then the same content as an opened note (`noteContentHTML`: photo, 특징/뜻 and details, the wines I've had). Note names in it link to 사전 and wine rows open the wine, as everywhere else.
+- Searching from 홈 replaces the card with the usual search results.
 
 Search (통합 검색): every tab has the same search box ("와인, 품종, 산지, 개념 검색"), and it always searches everything at once. While there is a query, the pill row and the tab's card are replaced by one card per kind that has hits, in tab order, each starting with a gray label ("와인 기록 · 2병", "품종 · 3종", "산지 · 1곳", "개념 · n개"). Search also looks inside the note details. Rows in the results open in place like everywhere else. Clearing the box or switching bottom tabs ends the search.
 
@@ -192,7 +197,7 @@ An opened note and an opened wine use the same pieces, so the same kind of text 
   - 16px from an opened title row to its first content, and 16px between parts (photo, 내 평가, facts, the inner rows).
   - The bottom depends on what comes last. Text → 20px (`--card-pad`) before the next row's line. A list of rows (the inner ＋ rows, a note's wines) → no extra space: the list runs to the edge, the last row's own 12px padding is the space, and the next row's line closes it, the same rhythm as between rows. An open inner row at the end keeps its 16px inside the item, so the accent bar runs to the line (`.wine-body` is `display: flow-root`).
   - An opened inner row: 16px above and below its content; the 2px gray guide line runs exactly alongside the content.
-- A note photo and its credit line show only once the photo has loaded (`.note-photo:has(.pinch-image.is-pending)` is hidden), so a missing photo never leaves a lone credit.
+- A note photo and its credit line show only once the photo has loaded (`.note-photo` is hidden unless it holds a loaded `.pinch-image`), so a photo that is still loading or failed never leaves a lone credit.
 - Same idea, same label in both places: 구조 (note text / wine bars) and 음식 (note text / wine `food_pairing`). Use these names; don't say 페어링 in one place and 음식 in another.
 
 ### 와인 안쪽 내용 (펼친 와인)
