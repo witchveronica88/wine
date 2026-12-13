@@ -100,18 +100,34 @@ python3 -m http.server 8765   # then open http://localhost:8765/
 
 `fetch` does not work from `file://`, so always use a local server.
 
-## Design rules (디자인 규칙)
+## 공통 뼈대 (all bookmark sites share this; source: witchveronica88/bookmark DESIGN.md, owner decision 2026-12-12/13)
 
-Text uses exactly four sizes. They are defined as tokens on `:root` in `index.html`, and every `font-size` must use one of these tokens, never a raw px value:
+- Font sizes, tokens only (never a raw px `font-size`), each paired with its line-height token:
 
 | token | size | use |
 | --- | --- | --- |
-| `--fs-xl` | 24px | screen titles, big numbers |
+| `--fs-xl` | 20px | screen titles (bold), big numbers |
 | `--fs-l` | 18px | section headings |
 | `--fs-m` | 16px | body text, inputs (the base size; body text is never smaller) |
 | `--fs-s` | 14px | secondary text: captions, notes, tables, tabs, dates, labels |
+| `--fs-xs` | 12px | tiny marks only (badges, numbers inside charts). Never body, notes or buttons |
+| `--fs-xxs` | 10px | tiny add-ons nobody has to read (credits, units, footnotes). Never text that must be read, never buttons |
 
-Pair each size with its line-height token (`--lh-xl`, `--lh-l`, `--lh-m`, `--lh-s`).
+- Weights: 400 and 700 only.
+- Body font Pretendard; title/decoration fonts are free.
+- Text colors have three roles: body (dark), secondary (gray), accent (where you are). Gray must still reach 4.5:1 in light and dark.
+- Phone side margin 16px. Spacing values from 4 · 8 · 12 · 16 · 24 · 32.
+- Every button, tab and chip has a touch area of at least 44×44px (small shapes grow with padding). Inline text links inside sentences are the exception.
+- Radius: small buttons/chips 8px · cards and panels 12px · big sheets 16px · pills half the height · round buttons 50%.
+- Dark mode follows the phone setting; same shapes, only colors change.
+- Phone: no sideways scroll at 360px · `word-break: keep-all` · nothing overflows with large text · pinch zoom is never blocked (no maximum-scale / user-scalable) · hover color changes only inside `@media (hover:hover)`.
+- Free per site: colors, title/decoration fonts, icons, decoration, desktop max width, layout.
+
+This site: `--fs-xs` is used only for the note photo credit line; `--fs-xxs` is defined but unused. The pill row is 8 + 44 + 8 = 60px tall, so `--stick` is 60px. Decorative drawings (the empty-state bottle, wine marks, taste bars) keep their own small radii.
+
+## Design rules (디자인 규칙)
+
+The font-size, weight, margin, touch-size and radius rules are the 공통 뼈대 above.
 
 Pages must not scroll sideways at a 360px phone width.
 
@@ -119,7 +135,7 @@ Width: content and the fixed bottom tab bar share one maximum width, `--content-
 
 ### Screen title (화면 맨 위 제목)
 
-- Every screen starts with the same centered title in `.brand-row`: "와인 노트", `--fs-xl` in regular weight (500) with `.04em` letter spacing, and a 3px double line in `--deco` on both sides. About 16px above and 12px below.
+- Every screen starts with the same centered title in `.brand-row`: "와인 노트", `--fs-xl` (20px) bold with `.04em` letter spacing, and a 3px double line in `--deco` on both sides. About 16px above and 12px below.
 - The title is not sticky. It scrolls away and only the tab row stays at the top.
 - There is no in-app add, edit or delete. The owner asks Claude, and Claude changes `data/wines.json` (and `photos/`) in the repo. An opened wine only shows "원래 기록으로 되돌리기" / "이 기기에서 지우기" for leftover device-only changes from before.
 
@@ -131,7 +147,7 @@ Common:
 - A row of pill tabs under the search box, sticky at the top and scrollable sideways. The selected tab is scrolled into view.
 - Below it, one card (`.fold-card`) with no head: full-width rows separated by thin lines, at least 44px tall. Gray group labels (`--fs-s` bold) split the rows.
 - No repeated information. A count already shown on a pill is not shown again (no count badge), there is no card title that repeats the picked pill, and no one-line descriptions or "검색 결과" captions. Before adding a label, caption or count, check that the same thing isn't already on screen.
-- Cards: radius `--card-radius` (16px), padding `--card-pad` (20px), 16px between cards. One accent color. Pill shapes only for tabs and filter chips.
+- Cards: radius `--card-radius` (12px), padding `--card-pad` (20px), 16px between cards. One accent color. Pill shapes only for tabs and filter chips.
 - Every color is a `:root` token with a dark-mode value.
 
 Colors (색): warm cream like label paper, not cool gray or pure white. `--bg` (#f4efea) and the card `--surface` (#fbf8f5) are almost the same color, so cards are set apart by the thin `--border` line, not by contrast or shadow. Text is a warm near-black (`--text`), secondary text a warm gray (`--dim`). The one accent is a bordeaux wine color (`--accent` #8a2d43; rosé #e59aaa in dark mode) for links, the selected tab and pills, and the opened bar. Body text has `-0.01em` letter spacing. Keep text/accent contrast at 4.5:1 or more on `--bg`, `--surface` and `--disclosure-bg` in both modes.

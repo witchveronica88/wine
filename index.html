@@ -17,14 +17,18 @@
 :root {
   color-scheme: light dark;
   /* type scale: only these four sizes */
-  --fs-xl: 24px; /* screen titles, big numbers */
+  --fs-xl: 20px; /* screen titles (bold), big numbers */
   --fs-l: 18px;  /* section headings */
   --fs-m: 16px;  /* body text, inputs */
   --fs-s: 14px;  /* secondary: captions, notes, tables, tabs */
+  --fs-xs: 12px; /* tiny marks only (badges, numbers in charts) — never body, notes or buttons */
+  --fs-xxs: 10px; /* tiny add-ons you need not read (credits, units) — never body or buttons */
   --lh-xl: 1.35;
   --lh-l: 1.45;
   --lh-m: 1.65;
   --lh-s: 1.5;
+  --lh-xs: 1.45;
+  --lh-xxs: 1.4;
   /* 색: 와인 라벨 종이 같은 따뜻한 크림 바탕, 카드는 바탕과 거의 같은 색, 포인트는 보르도 와인색 */
   --bg: #f4efea;
   --surface: #fbf8f5;
@@ -48,9 +52,9 @@
   --wine-fortified: #684149;
   --photo-bg: #ece4de;
   --disclosure-bg: #f3e9e7; /* 펼친 제목 줄 배경 */
-  --radius: 10px;
+  --radius: 12px; /* 공통 뼈대: 작은 단추·칩 8px · 카드·판 12px · 큰 판 16px */
   --content-max: 720px; /* 내용 · 아래 탭 바 최대 폭 (휴대폰은 화면을 꽉 채운다) */
-  --card-radius: 16px;
+  --card-radius: 12px;
   --card-pad: 20px;
   --space-surface: var(--surface);
   --space-surface-alt: var(--surface-raised);
@@ -155,8 +159,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   border-bottom: 1px solid var(--border);
 }
 .hero-count { margin: 0 0 2px; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
-.hero-count span { color: var(--accent); font-size: var(--fs-l); font-weight: 750; margin-right: 2px; }
-.hero h1 { margin: 0; font-size: var(--fs-xl); line-height: var(--lh-xl); letter-spacing: -0.02em; font-weight: 760; }
+.hero-count span { color: var(--accent); font-size: var(--fs-l); font-weight: 700; margin-right: 2px; }
+.hero h1 { margin: 0; font-size: var(--fs-xl); line-height: var(--lh-xl); letter-spacing: -0.02em; font-weight: 700; }
 .primary-button {
   min-height: 46px;
   border: 0;
@@ -198,11 +202,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .summary-strip div { display: flex; flex-direction: column; gap: 1px; padding: 0 14px; border-right: 1px solid var(--border); }
 .summary-strip div:first-child { padding-left: 0; }
 .summary-strip div:last-child { border-right: 0; }
-.summary-strip strong { color: var(--accent); font-size: var(--fs-xl); line-height: var(--lh-xl); font-weight: 760; }
+.summary-strip strong { color: var(--accent); font-size: var(--fs-xl); line-height: var(--lh-xl); font-weight: 700; }
 .summary-strip span { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
 .collection { padding-top: 24px; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
-.section-heading h2 { margin: 0; font-size: var(--fs-l); line-height: var(--lh-l); letter-spacing: -.01em; font-weight: 750; }
+.section-heading h2 { margin: 0; font-size: var(--fs-l); line-height: var(--lh-l); letter-spacing: -.01em; font-weight: 700; }
 .sort-control select {
   appearance: none;
   border: 0;
@@ -211,18 +215,18 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   padding: 7px 19px 7px 4px;
   font-size: var(--fs-s);
   line-height: var(--lh-s);
-  font-weight: 650;
+  font-weight: 700;
   background-image: linear-gradient(45deg, transparent 50%, var(--dim) 50%), linear-gradient(135deg, var(--dim) 50%, transparent 50%);
   background-position: calc(100% - 8px) 50%, calc(100% - 4px) 50%;
   background-size: 4px 4px, 4px 4px;
   background-repeat: no-repeat;
 }
 .status-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin-bottom: 10px; border-radius: var(--radius); background: color-mix(in srgb, var(--border) 58%, transparent); }
-.status-tabs button { min-height: 38px; border: 0; border-radius: 7px; background: transparent; color: var(--dim); font-size: var(--fs-s); font-weight: 700; cursor: pointer; }
+.status-tabs button { min-height: 38px; border: 0; border-radius: 8px; background: transparent; color: var(--dim); font-size: var(--fs-s); font-weight: 700; cursor: pointer; }
 .status-tabs button.active { background: var(--surface); color: var(--accent); box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 10%, transparent); }
 .search-box { height: 46px; display: flex; align-items: center; gap: 9px; padding: 0 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 16px; }
 .search-box > svg { width: 18px; height: 18px; fill: none; stroke: var(--dim); stroke-width: 1.8; }
-.search-box input { min-width: 0; flex: 1; border: 0; background: transparent; color: var(--text); outline: 0; font-size: var(--fs-m); }
+.search-box input { min-width: 0; flex: 1; align-self: stretch; border: 0; background: transparent; color: var(--text); outline: 0; font-size: var(--fs-m); }
 .search-box input::placeholder { color: var(--dim); }
 .search-box button { border: 0; background: transparent; padding: 4px; color: var(--dim); }
 .search-box button svg, .icon-button svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
@@ -244,7 +248,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .wine-thumb {
   width: 64px;
   height: 80px;
-  border-radius: 9px;
+  border-radius: 8px;
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -269,7 +273,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .wine-thumb .wine-mark {
   width: 29px;
   height: 49px;
-  border-radius: 9px 9px 6px 6px;
+  border-radius: 8px 8px 8px 8px;
   position: relative;
   margin-top: 7px;
   box-shadow: 0 5px 10px color-mix(in srgb, #000 22%, transparent);
@@ -315,15 +319,15 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .wine-mark--fortified { background: var(--wine-fortified); }
 .wine-row-copy { min-width: 0; }
 .wine-row-top { display: flex; align-items: center; gap: 6px; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); margin-bottom: 4px; }
-.record-status { display: inline-flex; align-items: center; min-height: 20px; padding: 1px 6px; border-radius: 4px; font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 750; color: var(--accent); background: var(--accent-soft); }
+.record-status { display: inline-flex; align-items: center; min-height: 20px; padding: 1px 6px; border-radius: 4px; font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; color: var(--accent); background: var(--accent-soft); }
 .record-status.researched { color: var(--accent); background: var(--accent-soft); }
-.wine-kind { color: var(--dim); font-weight: 650; }
+.wine-kind { color: var(--dim); font-weight: 700; }
 .wine-date::before { content: "·"; margin-right: 7px; }
-.wine-row h3 { margin: 0; color: var(--accent); font-size: var(--fs-l); line-height: var(--lh-l); letter-spacing: -.01em; font-weight: 750; overflow-wrap: anywhere; }
+.wine-row h3 { margin: 0; color: var(--accent); font-size: var(--fs-l); line-height: var(--lh-l); letter-spacing: -.01em; font-weight: 700; overflow-wrap: anywhere; }
 .wine-row p { margin: 3px 0 0; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); overflow-wrap: anywhere; }
 .rating { display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; color: var(--text); font-size: var(--fs-m); line-height: var(--lh-m); font-weight: 700; }
 .rating::before { content: "★"; color: var(--accent); }
-.wine-row .research-glance { margin-top: 5px; color: var(--text); font-size: var(--fs-m); font-weight: 650; }
+.wine-row .research-glance { margin-top: 5px; color: var(--text); font-size: var(--fs-m); font-weight: 700; }
 .row-arrow svg { width: 18px; height: 18px; fill: none; stroke: var(--dim); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .no-results { text-align: center; color: var(--dim); padding: 42px 12px; font-size: var(--fs-m); }
 .no-results p { margin: 0 0 4px; }
@@ -374,7 +378,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .detail-meta .wine-mark { width: 9px; height: 9px; }
 .detail-lead h2 { margin: 0; color: var(--accent); font-size: var(--fs-xl); line-height: var(--lh-xl); letter-spacing: -.02em; overflow-wrap: anywhere; }
 .detail-section { padding: 22px 0; border-bottom: 1px solid var(--border); }
-.detail-section h3 { margin: 0 0 14px; font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 750; letter-spacing: -.01em; }
+.detail-section h3 { margin: 0 0 14px; font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; letter-spacing: -.01em; }
 .detail-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .detail-heading h3 { margin: 0; }
 .detail-heading > span { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
@@ -383,10 +387,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .detail-bullets li::marker { font-size: var(--fs-s); }
 .detail-bullets li > strong { display: block; margin-bottom: 1px; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
 .detail-bullets li > span { display: block; color: var(--text); font-size: var(--fs-m); line-height: var(--lh-m); white-space: pre-wrap; overflow-wrap: anywhere; }
-.verdict-judgment { margin: 0; color: var(--text); font-size: var(--fs-l); font-weight: 750; line-height: var(--lh-l); }
+.verdict-judgment { margin: 0; color: var(--text); font-size: var(--fs-l); font-weight: 700; line-height: var(--lh-l); }
 .verdict-evidence { margin-top: 16px; }
 .verdict-evidence h4 { margin: 0 0 8px; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
-.verdict-list li > span { font-weight: 500; }
+.verdict-list li > span { font-weight: 400; }
 .detail-bullets > .taste-item { color: transparent; }
 .detail-bullets > .taste-item > strong { color: var(--dim); }
 .detail-bullets > .taste-item > ul { display: grid; gap: 6px; margin: 4px 0 0; padding-left: 17px; }
@@ -405,12 +409,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .form-sheet form { min-height: 100%; }
 .form-bar { display: grid; grid-template-columns: 44px 1fr 58px; }
 .form-bar h2 { margin: 0; text-align: center; font-size: var(--fs-xl); line-height: var(--lh-xl); letter-spacing: -.02em; }
-.save-button { border: 0; background: transparent; color: var(--accent); font-weight: 750; padding: 8px 0; cursor: pointer; }
+.save-button { border: 0; background: transparent; color: var(--accent); font-weight: 700; padding: 8px 0; cursor: pointer; }
 .save-button:disabled { opacity: .52; }
 .form-body { padding-top: 4px; }
 .form-section { padding: 22px 0; border-bottom: 1px solid var(--border); }
 .form-section:last-of-type { border-bottom: 0; }
-.form-section h3 { margin: 0 0 14px; font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 750; }
+.form-section h3 { margin: 0 0 14px; font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; }
 .status-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .status-choice button { min-height: 76px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); text-align: left; cursor: pointer; }
 .status-choice button strong { font-size: var(--fs-l); line-height: var(--lh-l); }
@@ -421,12 +425,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .photo-section { display: flex; flex-direction: column; align-items: center; }
 .photo-picker { width: min(100%, 240px); aspect-ratio: 4 / 5; border: 1px dashed var(--border); border-radius: 12px; background: var(--photo-bg); position: relative; overflow: hidden; display: grid; place-items: center; color: var(--dim); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 4%, transparent); }
 .photo-picker.has-photo { border-style: solid; }
-.photo-picker > div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--fs-s); font-weight: 650; }
+.photo-picker > div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--fs-s); font-weight: 700; }
 .photo-picker > div svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .photo-picker img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
 .photo-picker label { position: absolute; inset: 0; cursor: pointer; }
 .photo-picker label input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.photo-picker label span { position: absolute; bottom: 8px; left: 8px; right: 8px; min-height: 34px; display: grid; place-items: center; color: #fff; background: color-mix(in srgb, #000 72%, transparent); border-radius: 7px; font-size: var(--fs-s); font-weight: 700; }
+.photo-picker label span { position: absolute; bottom: 8px; left: 8px; right: 8px; min-height: 34px; display: grid; place-items: center; color: #fff; background: color-mix(in srgb, #000 72%, transparent); border-radius: 8px; font-size: var(--fs-s); font-weight: 700; }
 .remove-photo { border: 0; background: transparent; color: var(--danger); margin-top: 8px; padding: 7px; font-size: var(--fs-s); cursor: pointer; }
 .field { display: block; margin-top: 16px; }
 .field:first-of-type { margin-top: 0; }
@@ -444,8 +448,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .form-submit { width: 100%; margin-top: 18px; }
 
 @media (max-width: 420px) {
-  .page-wrap, .detail-page, .form-body { padding-left: 15px; padding-right: 15px; }
-  .sheet-bar { padding-left: 15px; padding-right: 15px; }
+  .page-wrap, .detail-page, .form-body { padding-left: 16px; padding-right: 16px; }
+  .sheet-bar { padding-left: 16px; padding-right: 16px; }
   .summary-strip div { padding: 0 10px; }
   .field-grid { grid-template-columns: 1fr; gap: 0; }
   .wine-row { grid-template-columns: 60px minmax(0, 1fr) 16px; gap: 10px; }
@@ -462,7 +466,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   color: var(--accent);
   font-size: var(--fs-s);
   line-height: var(--lh-s);
-  font-weight: 750;
+  font-weight: 700;
 }
 .hero h1 { font-size: var(--fs-xl); line-height: var(--lh-xl); }
 .hero-note { margin: 3px 0 0; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
@@ -546,7 +550,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   display: grid;
   place-items: center;
   overflow: hidden;
-  border-radius: 11px;
+  border-radius: 12px;
   background: var(--photo-bg);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent);
 }
@@ -560,7 +564,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 .detail-hero.has-photo .detail-cover .detail-photo { padding: 8px; }
 .detail-hero.has-photo .detail-lead { width: min(100%, 420px); margin: 0 auto; }
-.detail-cover .wine-mark { width: 36px; height: 66px; border-radius: 10px 10px 6px 6px; position: relative; margin-top: 9px; box-shadow: 0 6px 12px color-mix(in srgb, #000 22%, transparent); }
+.detail-cover .wine-mark { width: 36px; height: 66px; border-radius: 12px 12px 8px 8px; position: relative; margin-top: 9px; box-shadow: 0 6px 12px color-mix(in srgb, #000 22%, transparent); }
 .detail-cover .wine-mark::before { content: ""; position: absolute; left: 12px; top: -16px; width: 12px; height: 18px; border-radius: 2px 2px 0 0; background: inherit; }
 .detail-cover .wine-mark::after { content: ""; position: absolute; left: 8px; top: 21px; width: 20px; height: 22px; border-radius: 2px; border-top: 3px solid #c9b995; background: #f2ece1; }
 .detail-lead { min-width: 0; padding: 0; border: 0; }
@@ -587,7 +591,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   border-radius: 12px;
   background: var(--accent-soft);
 }
-.section-label { display: block; margin-bottom: 5px; color: var(--accent); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 750; }
+.section-label { display: block; margin-bottom: 5px; color: var(--accent); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; }
 .verdict-card h3 { margin: 0; font-size: var(--fs-l); line-height: var(--lh-l); white-space: pre-wrap; }
 .verdict-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 15px 0 0; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
 .fact { min-width: 0; }
@@ -602,14 +606,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .prose-block h4, .taste-profile h4 { margin: 0 0 7px; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
 .prose-block p { margin: 0; font-size: var(--fs-m); line-height: var(--lh-m); white-space: pre-wrap; }
 .taste-profile > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-.taste-profile span { padding: 9px 10px; border-radius: 7px; background: var(--surface); border: 1px solid var(--border); font-size: var(--fs-m); line-height: var(--lh-m); overflow-wrap: anywhere; }
+.taste-profile span { padding: 9px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font-size: var(--fs-m); line-height: var(--lh-m); overflow-wrap: anywhere; }
 .pairing-line { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; padding: 13px 0 0; border-top: 1px solid var(--border); }
 .pairing-line strong { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
 .pairing-line span { font-size: var(--fs-m); line-height: var(--lh-m); }
 .note-list { display: grid; gap: 8px; margin: 0; padding-left: 18px; }
 .note-list li { padding-left: 2px; font-size: var(--fs-m); line-height: var(--lh-m); white-space: pre-wrap; }
 .note-list li::marker { color: var(--accent); }
-.personal-section p { margin: 0; padding: 16px; border-radius: 10px; background: var(--surface); font-size: var(--fs-m); line-height: var(--lh-m); white-space: pre-wrap; }
+.personal-section p { margin: 0; padding: 16px; border-radius: 12px; background: var(--surface); font-size: var(--fs-m); line-height: var(--lh-m); white-space: pre-wrap; }
 
 @media (max-width: 420px) {
   .summary-strip { gap: 6px; }
@@ -647,7 +651,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   color: var(--text);
   font-size: var(--fs-m);
   line-height: var(--lh-m);
-  font-weight: 750;
+  font-weight: 700;
 }
 .tasting-notes-list .fact dd,
 .information-list .fact dd {
@@ -666,19 +670,19 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   min-height: 72px;
   padding: 13px 14px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--surface);
 }
 .score-row.vivino-score { border-color: color-mix(in srgb, var(--accent) 42%, var(--border)); }
 .score-main { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
 .score-main strong { color: var(--accent); font-size: var(--fs-xl); line-height: var(--lh-xl); letter-spacing: -.02em; }
-.score-main span { min-width: 0; color: var(--text); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 750; overflow-wrap: anywhere; }
+.score-main span { min-width: 0; color: var(--text); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; overflow-wrap: anywhere; }
 .score-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
 .score-meta span:not(:last-child)::after { content: "·"; margin-left: 10px; color: var(--border); }
 .taste-bars { display: grid; gap: 16px; }
 .taste-bar-row { display: grid; grid-template-columns: 42px minmax(0, 1fr) 16px; gap: 12px; align-items: center; }
 .taste-bar-row > span { font-size: var(--fs-m); font-weight: 700; }
-.taste-bar-row > b { color: var(--dim); font-size: var(--fs-s); font-weight: 650; text-align: right; }
+.taste-bar-row > b { color: var(--dim); font-size: var(--fs-s); font-weight: 700; text-align: right; }
 .taste-track { position: relative; height: 10px; overflow: hidden; border-radius: 5px; background: color-mix(in srgb, var(--border) 55%, transparent); }
 .taste-track::after {
   content: "";
@@ -693,7 +697,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .form-hint { margin: 0 0 14px; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
 .taste-form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 10px; }
 .score-edit-list { display: grid; gap: 12px; margin-bottom: 18px; }
-.score-edit-row { padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.score-edit-row { padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .score-edit-row .field { margin-top: 12px; }
 .score-edit-row .field-grid:first-child .field { margin-top: 0; }
 .remove-score { display: block; margin: 8px 0 0 auto; padding: 6px 0; border: 0; background: transparent; color: var(--danger); font-size: var(--fs-s); cursor: pointer; }
@@ -723,7 +727,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   margin: 0 0 14px;
   font-size: var(--detail-heading-size);
   line-height: var(--detail-heading-leading);
-  font-weight: 750;
+  font-weight: 700;
 }
 .detail-meta,
 .detail-lead > p,
@@ -754,7 +758,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 .verdict-card h3,
 .record-highlight strong,
-.record-highlight .rating { font-weight: 750; }
+.record-highlight .rating { font-weight: 700; }
 .score-main strong {
   font-size: var(--fs-xl);
   line-height: var(--lh-xl);
@@ -822,7 +826,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .note-pages img + img { margin-top: 10px; }
 .note-photo { margin: 0 0 16px; }
 .note-photo:not(:has(.pinch-image:not(.is-pending))) { display: none; } /* 다 뜬 사진이 있을 때만 사진 · 출처를 보인다(아직 안 떴거나 못 불러와 사진이 빠지면 출처 줄도 숨김) */
-.note-photo figcaption { margin-top: 6px; font-size: var(--fs-s); line-height: var(--lh-s); color: var(--dim); }
+.note-photo figcaption { margin-top: 4px; font-size: var(--fs-xs); line-height: var(--lh-xs); color: var(--dim); }
 .inline-note-link {
   display: inline-flex;
   align-items: flex-start;
@@ -851,12 +855,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   min-height: 30px;
   padding: 4px 9px;
   border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--accent-soft);
   color: var(--accent);
   font-size: var(--fs-s);
   line-height: var(--lh-s);
-  font-weight: 750;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -941,12 +945,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   color: color-mix(in srgb, var(--wine-white) 55%, var(--text));
   font-size: var(--fs-s);
   line-height: var(--lh-s);
-  font-weight: 750;
+  font-weight: 700;
   white-space: nowrap;
 }
 .local-note { margin: 0 0 2px; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
 .danger-zone .text-button { display: block; margin: 0 auto 14px; }
-.delete-confirm .delete-hint { margin: -6px 0 12px; color: var(--dim); font-size: var(--fs-s); font-weight: 500; line-height: var(--lh-s); }
+.delete-confirm .delete-hint { margin: -6px 0 12px; color: var(--dim); font-size: var(--fs-s); font-weight: 400; line-height: var(--lh-s); }
 .state-panel[role="status"] p { margin-top: 6px; }
 
 /* Wine type filter */
@@ -975,12 +979,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   font-weight: 700;
   cursor: pointer;
 }
-.type-filter button b { color: var(--dim); font-weight: 650; }
+.type-filter button b { color: var(--dim); font-weight: 400; }
 .type-filter button .wine-mark { width: 10px; height: 10px; }
 .type-filter button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .type-filter button.active b { color: var(--accent); }
 @media (max-width: 420px) {
-  .type-filter { margin-left: -15px; margin-right: -15px; padding-left: 15px; padding-right: 15px; }
+  .type-filter { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
 }
 
 
@@ -1007,7 +1011,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 
 /* 카드 규칙 (와인 노트): 카드 머리 + ＋ 줄. 펼치면 －, 제목 줄 배경, 왼쪽 컬러바, 제목이 탭 줄 아래에 붙는다 */
-.notes-page { --stick: 56px; }
+.notes-page { --stick: 60px /* 알약 줄: 위아래 8 + 누르는 높이 44 */; }
 .notes-kinds {
   position: sticky;
   top: 0;
@@ -1024,7 +1028,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .notes-kinds::-webkit-scrollbar { display: none; }
 .notes-kinds button {
   flex: 0 0 auto;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -1037,7 +1041,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   cursor: pointer;
 }
 .notes-kinds button.active { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent); }
-.notes-kinds button b { margin-left: 6px; color: var(--dim); font-weight: 650; }
+.notes-kinds button b { margin-left: 6px; color: var(--dim); font-weight: 400; }
 .notes-kinds button.active b { color: var(--accent); }
 .fold-card {
   overflow: clip;
@@ -1119,7 +1123,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .linked-wine-arrow { color: var(--dim); font-size: var(--fs-l); line-height: var(--lh-l); text-align: center; }
 .notes-card .no-results { padding: 32px var(--card-pad); }
 @media (max-width: 420px) {
-  .notes-kinds { margin-left: -15px; margin-right: -15px; padding-left: 15px; padding-right: 15px; }
+  .notes-kinds { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
 }
 
 /* 화면 맨 위 제목: 가운데, 보통 굵기에 글자 사이를 띄우고 양옆에 두 줄 장식. 위에 고정하지 않는다 */
@@ -1133,7 +1137,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   color: var(--text);
   font-size: var(--fs-xl);
   line-height: var(--lh-xl);
-  font-weight: 500;
+  font-weight: 700; /* 공통 뼈대: 화면 제목은 20px 굵게 */
   letter-spacing: .04em;
 }
 .brand-row h1::before,
@@ -1151,7 +1155,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   padding: 8px 18px;
   background: var(--bg);
 }
-.type-filter button { min-height: 40px; padding: 0 14px; color: var(--dim); }
+.type-filter button { min-height: 44px; padding: 0 14px; color: var(--dim); }
 .type-filter button.active { border-color: var(--accent-soft); }
 .wine-card .results-bar { margin: 6px 0 0; }
 .wine-card .results-bar > span { min-width: 0; }
@@ -1191,7 +1195,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .wine-row-date { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .wine-card .no-results { padding: 32px var(--card-pad); }
 @media (max-width: 420px) {
-  .type-filter { margin-left: -15px; margin-right: -15px; padding-left: 15px; padding-right: 15px; }
+  .type-filter { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
 }
 
 /* 상세 점수: 상자 대신 가는 선으로 나눈 줄 */
@@ -1200,7 +1204,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .score-row.vivino-score { min-height: 0; padding: 12px 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; box-shadow: none; }
 
 /* 와인 기록: ＋ 줄을 펼치면 안쪽 내용이 그 자리에서 열린다 (첫 단계: 카드 폭 배경 + 컬러바, 안쪽 단계: 회색 안내선) */
-.brand-page { --stick: 56px; }
+.brand-page { --stick: 60px /* 알약 줄: 위아래 8 + 누르는 높이 44 */; }
 .wine-item { scroll-margin-top: var(--stick); }
 .wine-item.open { box-shadow: inset 3px 0 0 var(--accent); }
 .wine-card .wine-item.open > .wine-row {
@@ -1289,7 +1293,7 @@ main.is-searching { --stick: 0px; }
 /* 카드 머리 없이: 첫 줄에 첫 연도와 정렬 메뉴 */
 .wine-list-head { min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px var(--card-pad) 0; }
 .wine-list-head .wine-year { padding: 0; }
-.wine-list-head .sort-control select { padding-top: 4px; padding-bottom: 4px; font-size: var(--fs-s); line-height: var(--lh-s); }
+.wine-list-head .sort-control select { min-height: 44px; margin: -8px 0; padding-top: 4px; padding-bottom: 4px; font-size: var(--fs-s); line-height: var(--lh-s); } /* 누르는 영역 44px, 줄 높이는 그대로 */
 .wine-rate-date { margin: 10px 0 0; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
 /* 펼친 노트의 자세한 내용: 회색 이름표 아래 본문 */
 /* 글 항목(공통): 노트 자세한 내용, 와인 시음 노트 */
@@ -1309,7 +1313,7 @@ main.is-searching { --stick: 0px; }
 /* 시음 노트 안의 맛 막대: 이름표는 다른 회색 이름표와 같게, 글과는 한 칸 띄운다 */
 .wine-section-body .taste-bars { gap: 10px; }
 .wine-section-body .taste-bar-row > span { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; }
-.wine-section-body .taste-bar-row > b { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 650; }
+.wine-section-body .taste-bar-row > b { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; }
 
 .search-label { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 /* 점수: 출처와 점수를 한 줄에, 나머지는 회색 한 줄 */
