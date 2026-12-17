@@ -1362,6 +1362,38 @@ main.is-searching { --stick: 0px; }
 .brand-page:not(:has(.type-filter)) { --stick: 0px; }
 /* 날짜 자리가 비면(보관 탭) ＋만 줄 가운데에 */
 .wine-row-side:not(:has(.wine-row-date)) { align-self: center; padding-top: 0; }
+
+/* 태블릿: 세로(768px 이상)는 글씨 · 사진을 조금 키우고, 가로(1000px 이상)는 왼쪽 목록 + 오른쪽 자세히.
+   글자 크기는 그대로 네 단계(토큰 값만 바뀐다). 휴대폰은 그대로 */
+@media (min-width: 768px) {
+  :root { --content-max: 760px; --fs-xl: 28px; --fs-l: 20px; --fs-m: 17px; --fs-s: 15px; }
+  .wine-card .wine-row { grid-template-columns: 52px minmax(0, 1fr) auto; }
+  .wine-card .wine-thumb { width: 52px; height: 72px; }
+}
+@media (min-width: 1000px) {
+  :root { --content-max: 1180px; }
+  .home-page { max-width: 760px; }
+  .bottom-nav.is-home { max-width: 760px; }
+  .split { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .split .type-filter, .split .notes-kinds { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+  .detail-pane {
+    --stick: 0px;
+    --row-h: 0px;
+    position: sticky;
+    top: 16px;
+    max-height: calc(100dvh - 32px - 66px - env(safe-area-inset-bottom));
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    background: var(--surface);
+  }
+  .detail-pane:has(.pane-head) { box-shadow: inset 3px 0 0 var(--accent); }
+  .pane-head { padding: var(--card-pad) var(--card-pad) 0; }
+  .pane-head h2 { margin: 0; font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; }
+  .pane-head p { margin: 2px 0 0; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
+  .pane-empty { margin: 0; padding: 48px var(--card-pad); color: var(--dim); font-size: var(--fs-m); line-height: var(--lh-m); text-align: center; }
+}
     </style>
   </head>
   <body>
@@ -1978,6 +2010,33 @@ function filteredWines() {
 /* 와인 제목: 한글 이름(name_ko)이 있으면 그것을 굵게, 라벨 이름(name)은 그 아래 회색으로. 예전 기록은 name만 */
 function wineTitle(wine) { return wine.name_ko || wine.name || ""; }
 function wineOriginalName(wine) { return wine.name_ko && wine.name && wine.name !== wine.name_ko ? wine.name : ""; }
+/* 태블릿 가로처럼 넓은 화면(1000px 이상): 왼쪽 목록 + 오른쪽 자세히(detail pane). 휴대폰 · 태블릿 세로는 그 자리에서 펼친다 */
+const wideQuery = window.matchMedia("(min-width: 1000px)");
+function isWide() { return wideQuery.matches; }
+wideQuery.addEventListener("change", function () { if (loadState === "ready") render({ keepScroll: true }); });
+/* 오른쪽 칸: 펼친 와인이나 노트를 보여 준다. 아무것도 안 펼쳤으면 안내 한 줄 */
+function detailPaneHTML() {
+  let html = '<aside class="detail-pane" id="detail-pane" aria-label="자세히">';
+  const wine = wineOpenId ? getWine(wineOpenId) : null;
+  const note = notesOpenId ? allWineNotes.find(function (n) { return n.id === notesOpenId; }) : null;
+  const showWine = wine && (isWineTab(activeTab) || isSearching());
+  const showNote = !showWine && note && (!isWineTab(activeTab) || isSearching());
+  if (showWine) {
+    const original = wineOriginalName(wine);
+    const meta = [typeLabels[wine.wine_type] || "", wine.vintage ? vintageLabel(wine.vintage) : "", wine.country].filter(Boolean).join(" · ");
+    html += '<div class="pane-head"><h2>' + esc(wineTitle(wine)) + "</h2>"
+      + (original ? '<p class="pane-orig">' + esc(original) + "</p>" : "")
+      + '<p class="pane-meta">' + esc(meta) + "</p></div>"
+      + wineBodyHTML(wine);
+  } else if (showNote) {
+    html += '<div class="pane-head"><h2>' + esc(note.title) + "</h2>"
+      + (note.kind !== "basics" && note.subtitle ? '<p class="pane-meta">' + esc(note.subtitle) + "</p>" : "") + "</div>"
+      + noteContentHTML(note, linkedWinesFor(note));
+  } else {
+    html += '<p class="pane-empty">' + (isWineTab(activeTab) ? "왼쪽 목록에서 와인을 고르면 여기에 자세히 나와요." : "왼쪽 목록에서 노트를 고르면 여기에 자세히 나와요.") + "</p>";
+  }
+  return html + "</aside>";
+}
 function wineRowHTML(wine, withYear, hideStoredMark) {
   const thumb = wine.photo_thumbnail_url || wine.photo_url
     ? '<img src="' + esc(wine.photo_thumbnail_url || wine.photo_url) + '" loading="lazy" decoding="async" alt="" />'
@@ -1995,7 +2054,7 @@ function wineRowHTML(wine, withYear, hideStoredMark) {
     + '<span class="wine-row-side">' + (isStored(wine) ? (hideStoredMark ? '<span class="wine-row-date">' + esc(shortDate(String(wine.created_at || "").slice(0, 10), true)) + "</span>" : '<span class="wine-row-date is-stored">보관</span>') : '<span class="wine-row-date">' + esc(shortDate(wine.consumed_date, withYear)) + "</span>")
     + '<span class="fold-sign">' + (isOpen ? ICON_MINUS : ICON_PLUS) + "</span></span>"
     + "</button>"
-    + (isOpen ? wineBodyHTML(wine) : "")
+    + (isOpen && !isWide() ? wineBodyHTML(wine) : "")
     + "</article>";
 }
 /* 날짜순일 때는 연도 줄이 따로 있으니 월.일만, 아니면 26.10.5처럼 연도를 붙인다 */
@@ -2115,6 +2174,8 @@ function refreshSearch() {
   if (main) main.classList.toggle("is-searching", isSearching());
   const clear = document.getElementById("search-clear");
   if (clear) clear.hidden = !searchText;
+  const pane = document.getElementById("detail-pane");
+  if (pane) { pane.outerHTML = detailPaneHTML(); initPinchZooms(document.getElementById("detail-pane")); }
   centerActivePills(body);
   initPinchZooms(body);
   syncWineRowHeight();
@@ -2132,11 +2193,13 @@ function collectionHTML() {
       + "<p>마신 와인을 알려 주시면 기록해 둘게요.</p>"
       + "</section>";
   } else {
-    html += '<section class="collection" aria-labelledby="collection-title">'
+    html += (isWide() ? '<div class="split">' : "")
+      + '<section class="collection" aria-labelledby="collection-title">'
       + '<h2 id="collection-title" class="sr-only">와인 목록</h2>'
       + searchBoxHTML()
       + '<div id="tab-body">' + recordsBodyHTML() + "</div>"
-      + "</section>";
+      + "</section>"
+      + (isWide() ? detailPaneHTML() + "</div>" : "");
   }
   html += "</main>";
   html += bottomNavHTML();
@@ -2148,7 +2211,7 @@ function recordsBodyHTML() {
 }
 
 function bottomNavHTML() {
-  let html = '<nav class="bottom-nav" aria-label="주요 메뉴">';
+  let html = '<nav class="bottom-nav' + (activeTab === "home" ? " is-home" : "") + '" aria-label="주요 메뉴">';
   [["home", "홈", ICON_HOME], ["stored", "보관", ICON_BOTTLE], ["notes", "사전", ICON_BOOK], ["records", "기록", ICON_GLASS]].forEach(function (tab) {
     const on = activeTab === tab[0];
     html += '<button data-action="tab" data-tab="' + tab[0] + '" class="' + (on ? "active" : "") + '"' + (on ? ' aria-current="page"' : "") + ">" + tab[2] + "<span>" + tab[1] + "</span></button>";
@@ -2228,8 +2291,13 @@ function homeBodyHTML() {
 function notesHTML() {
   let html = '<main class="notes-page page-wrap with-bottom-nav' + (isSearching() ? " is-searching" : "") + '">';
   html += '<header class="brand-row"><h1>와인 노트</h1></header>';
-  html += searchBoxHTML();
-  html += '<div id="tab-body">' + notesBodyHTML() + "</div></main>";
+  if (isWide()) {
+    html += '<div class="split"><section class="split-list">' + searchBoxHTML()
+      + '<div id="tab-body">' + notesBodyHTML() + "</div></section>" + detailPaneHTML() + "</div></main>";
+  } else {
+    html += searchBoxHTML();
+    html += '<div id="tab-body">' + notesBodyHTML() + "</div></main>";
+  }
   html += bottomNavHTML();
   return html;
 }
@@ -2294,7 +2362,7 @@ function noteItemHTML(note) {
     + (summary ? "<small>" + esc(summary) + "</small>" : "")
     + '</span><span class="fold-sign">' + (isOpen ? ICON_MINUS : ICON_PLUS) + "</span>"
     + "</button>";
-  if (isOpen) html += noteContentHTML(note, linked);
+  if (isOpen && !isWide()) html += noteContentHTML(note, linked);
   return html + "</article>";
 }
 function notesResultsHTML() {
@@ -2941,7 +3009,7 @@ appEl.addEventListener("click", function (event) {
     const opening = !wineOpenSections.has(key);
     if (opening) wineOpenSections.add(key); else wineOpenSections.delete(key);
     render({ keepScroll: true });
-    if (opening) {
+    if (opening && !isWide()) {
       const item = document.getElementById("wine-" + wineOpenId);
       if (item) keepWineRowInView(document.getElementById("wine-" + wineOpenId + "-" + key), item.querySelector(".wine-row"));
     }

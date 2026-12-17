@@ -131,7 +131,12 @@ The font-size, weight, margin, touch-size and radius rules are the 공통 뼈대
 
 Pages must not scroll sideways at a 360px phone width.
 
-Width: content and the fixed bottom tab bar share one maximum width, `--content-max` (720px, same as classic), centered. Phones fill the screen. Anything fixed or sticky (bottom tab bar, pill-tab row, sticky titles) must line up with the content edges; check at 360px, a 800px portrait tablet and a 1280px landscape tablet.
+Width: content and the fixed bottom tab bar share one maximum width, `--content-max`, centered. Phones fill the screen. Anything fixed or sticky (bottom tab bar, pill-tab row, sticky titles) must line up with the content edges; check at 360px, a 800px portrait tablet and a 1280px landscape tablet.
+
+Tablets (the owner chose option B):
+- Phones (under 768px) stay exactly as they are: `--content-max` 720px, one column, rows open in place.
+- From 768px (portrait tablet): `--content-max` 760px and the four type tokens are a step bigger (28 · 20 · 17 · 15px; still only four sizes), list photos 52×72. Still one column, rows open in place.
+- From 1000px (landscape tablet, `isWide()` / `wideQuery`): `--content-max` 1180px and 기록 · 보관 · 사전 split into two columns (`.split`): the list on the left (460px; search box, pill row and cards) and a detail pane on the right (`detailPaneHTML`, sticky, scrolls on its own). Tapping a wine or note row marks it open in the list and shows its content in the pane instead of under the row: a header (name, gray original name / English name, gray type · vintage · country) and then exactly the same body as an opened row (`wineBodyHTML` / `noteContentHTML`). With nothing open the pane says "왼쪽 목록에서 와인을(노트를) 고르면 여기에 자세히 나와요." 홈 stays one column at 760px, and its bottom bar narrows to match (`.bottom-nav.is-home`). Crossing 1000px (rotating the tablet) re-renders.
 
 ### Screen title (화면 맨 위 제목)
 
