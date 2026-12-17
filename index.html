@@ -1380,6 +1380,8 @@ main.is-searching { --stick: 0px; }
 .wine-card .wine-list-entry:has(> .wine-item.open) + .same-day::before,
 .wine-card .wine-list-entry.same-day:has(> .wine-item.open)::before { left: 0; }
 .wine-card .same-day .wine-item:not(.open) .wine-row-date { visibility: hidden; }
+/* 마신 날 카드 사이는 연도 카드 사이(16px)보다 좁게 */
+#tab-body > .fold-card + .fold-card.day-next { margin-top: 8px; }
 
 /* 태블릿: 세로(768px 이상)는 글씨 · 사진을 조금 키우고, 가로(1000px 이상)는 왼쪽 목록 + 오른쪽 자세히.
    글자 크기는 그대로 네 단계(토큰 값만 바뀐다). 휴대폰은 그대로 */
@@ -2131,15 +2133,26 @@ function wineCardsHTML(list) {
     if (last && (sortMode === "rating" || last.year === year)) last.wines.push(wine);
     else groups.push({ year: year, wines: [wine] });
   });
+  function rowsHTML(rows, sameDayGroup) {
+    return '<div class="wine-list">' + rows.map(function (wine, i) {
+      return '<div class="wine-list-entry' + (sameDayGroup && i > 0 ? " same-day" : "") + '">' + wineRowHTML(wine, sortMode === "rating") + "</div>";
+    }).join("") + "</div>";
+  }
   return groups.map(function (group, index) {
-    return '<div class="fold-card wine-card"><div class="wine-list-head"><span class="wine-year">' + (group.year === "stored" ? "보관 중" : group.year ? esc(group.year) + "년" : "") + "</span>"
-      + (index === 0 ? sortSelectHTML() : "") + "</div>"
-      + '<div class="wine-list">' + group.wines.map(function (wine, i) {
-        /* 최근 마신 순: 바로 위 와인과 같은 날 마셨으면 살짝 묶는다(날짜는 첫 줄에만, 사이 선은 사진 오른쪽부터) */
-        const prev = group.wines[i - 1];
-        const sameDay = sortMode === "recent" && prev && !isStored(wine) && !isStored(prev) && prev.consumed_date === wine.consumed_date;
-        return '<div class="wine-list-entry' + (sameDay ? " same-day" : "") + '">' + wineRowHTML(wine, sortMode === "rating") + "</div>";
-      }).join("") + "</div></div>";
+    const head = '<div class="wine-list-head"><span class="wine-year">' + (group.year === "stored" ? "보관 중" : group.year ? esc(group.year) + "년" : "") + "</span>"
+      + (index === 0 ? sortSelectHTML() : "") + "</div>";
+    if (sortMode !== "recent") return '<div class="fold-card wine-card">' + head + rowsHTML(group.wines, false) + "</div>";
+    /* 최근 마신 순: 마신 날마다 카드를 나눠 조금(8px) 띄운다. 연도 줄은 그해 첫 카드에만.
+       같은 날 와인끼리는 한 카드 안에서 살짝 묶는다(날짜는 첫 줄에만, 사이 선은 사진 오른쪽부터) */
+    const days = [];
+    group.wines.forEach(function (wine) {
+      const last = days[days.length - 1];
+      if (last && !isStored(wine) && !isStored(last[0]) && last[0].consumed_date === wine.consumed_date) last.push(wine);
+      else days.push([wine]);
+    });
+    return days.map(function (day, d) {
+      return '<div class="fold-card wine-card' + (d > 0 ? " day-next" : "") + '">' + (d === 0 ? head : "") + rowsHTML(day, true) + "</div>";
+    }).join("");
   }).join("");
 }
 /* 평점이 하나도 없으면 평점 순은 의미가 없으니 뺀다 */
