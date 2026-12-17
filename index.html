@@ -1363,10 +1363,29 @@ main.is-searching { --stick: 0px; }
 /* 날짜 자리가 비면(보관 탭) ＋만 줄 가운데에 */
 .wine-row-side:not(:has(.wine-row-date)) { align-self: center; padding-top: 0; }
 
+/* 같은 날 마신 와인 살짝 묶기(최근 마신 순): 날짜는 첫 줄에만 보이고, 사이 선은 사진 오른쪽에서 시작해 사진들이 한 덩어리로 보인다.
+   그중 하나를 펼치면 그 위아래 선은 다시 카드 폭 전체, 펼친 줄은 날짜도 보인다 */
+.wine-card { --thumb-w: 40px; }
+.wine-card .wine-list-entry.same-day { position: relative; border-top-color: transparent; }
+.wine-card .wine-list-entry.same-day::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: calc(var(--card-pad) + var(--thumb-w) + 14px);
+  right: 0;
+  height: 1px;
+  background: var(--border);
+  z-index: 1;
+}
+.wine-card .wine-list-entry:has(> .wine-item.open) + .same-day::before,
+.wine-card .wine-list-entry.same-day:has(> .wine-item.open)::before { left: 0; }
+.wine-card .same-day .wine-item:not(.open) .wine-row-date { visibility: hidden; }
+
 /* 태블릿: 세로(768px 이상)는 글씨 · 사진을 조금 키우고, 가로(1000px 이상)는 왼쪽 목록 + 오른쪽 자세히.
    글자 크기는 그대로 네 단계(토큰 값만 바뀐다). 휴대폰은 그대로 */
 @media (min-width: 768px) {
   :root { --content-max: 760px; --fs-xl: 28px; --fs-l: 20px; --fs-m: 17px; --fs-s: 15px; }
+  .wine-card { --thumb-w: 52px; }
   .wine-card .wine-row { grid-template-columns: 52px minmax(0, 1fr) auto; }
   .wine-card .wine-thumb { width: 52px; height: 72px; }
 }
@@ -2115,8 +2134,11 @@ function wineCardsHTML(list) {
   return groups.map(function (group, index) {
     return '<div class="fold-card wine-card"><div class="wine-list-head"><span class="wine-year">' + (group.year === "stored" ? "보관 중" : group.year ? esc(group.year) + "년" : "") + "</span>"
       + (index === 0 ? sortSelectHTML() : "") + "</div>"
-      + '<div class="wine-list">' + group.wines.map(function (wine) {
-        return '<div class="wine-list-entry">' + wineRowHTML(wine, sortMode === "rating") + "</div>";
+      + '<div class="wine-list">' + group.wines.map(function (wine, i) {
+        /* 최근 마신 순: 바로 위 와인과 같은 날 마셨으면 살짝 묶는다(날짜는 첫 줄에만, 사이 선은 사진 오른쪽부터) */
+        const prev = group.wines[i - 1];
+        const sameDay = sortMode === "recent" && prev && !isStored(wine) && !isStored(prev) && prev.consumed_date === wine.consumed_date;
+        return '<div class="wine-list-entry' + (sameDay ? " same-day" : "") + '">' + wineRowHTML(wine, sortMode === "rating") + "</div>";
       }).join("") + "</div></div>";
   }).join("");
 }
