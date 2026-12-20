@@ -52,6 +52,8 @@
   --wine-fortified: #684149;
   --photo-bg: #ece4de;
   --disclosure-bg: #f3e9e7; /* 펼친 제목 줄 배경 */
+  --badge-bg: rgba(35, 22, 26, .74); /* 그리드 사진 위 날짜 배지 */
+  --badge-text: #ffffff;
   --radius: 12px; /* 공통 뼈대: 작은 단추·칩 8px · 카드·판 12px · 큰 판 16px */
   --content-max: 720px; /* 내용 · 아래 탭 바 최대 폭 (휴대폰은 화면을 꽉 채운다) */
   --card-radius: 12px;
@@ -90,6 +92,8 @@
     --wine-fortified: #98646d;
     --photo-bg: #2a2325;
     --disclosure-bg: #2c2225;
+    --badge-bg: rgba(10, 6, 8, .78);
+    --badge-text: #ffffff;
   }
 }
 
@@ -1369,31 +1373,47 @@ main.is-searching { --stick: 0px; }
 /* 날짜 자리가 비면(보관 탭) ＋만 줄 가운데에 */
 .wine-row-side:not(:has(.wine-row-date)) { align-self: center; padding-top: 0; }
 
-/* 같은 날 마신 와인 살짝 묶기(최근 마신 순): 날짜는 첫 줄에만 보이고, 사이 선은 사진 오른쪽에서 시작해 사진들이 한 덩어리로 보인다.
-   그중 하나를 펼치면 그 위아래 선은 다시 카드 폭 전체, 펼친 줄은 날짜도 보인다 */
-.wine-card { --thumb-w: 52px; }
-.wine-card .wine-list-entry.same-day { position: relative; border-top-color: transparent; }
-.wine-card .wine-list-entry.same-day::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: calc(var(--card-pad) + var(--thumb-w) + 14px);
-  right: 0;
-  height: 1px;
-  background: var(--border);
-  z-index: 1;
+/* 기록: 병 사진 그리드(휴대폰 2칸, 세로 태블릿 4칸, 가로 태블릿 왼쪽 목록 3칸) */
+.wine-grid {
+  --grid-cols: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  grid-auto-flow: row dense; /* 펼친 내용(한 줄 전체)이 끼어들면 옆 칸이 먼저 채워져, 내용이 그 줄 바로 아래에 온다 */
+  gap: 16px 12px;
+  align-items: start;
+  padding: 12px var(--card-pad) var(--card-pad);
 }
-.wine-card .wine-list-entry:has(> .wine-item.open) + .same-day::before,
-.wine-card .wine-list-entry.same-day:has(> .wine-item.open)::before { left: 0; }
-.wine-card .same-day .wine-item:not(.open) .wine-row-date { visibility: hidden; }
-/* 마신 날 카드 사이는 연도 카드 사이(16px)보다 좁게 */
-#tab-body > .fold-card + .fold-card.day-next { margin-top: 8px; }
+.wine-tile {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  scroll-margin-top: calc(var(--stick) + 8px);
+}
+.wine-tile-photo { position: relative; display: block; aspect-ratio: 5 / 7; border-radius: 8px; overflow: hidden; background: var(--photo-bg); box-shadow: 0 1px 3px var(--shadow); }
+.wine-tile-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 55%; }
+.wine-tile.open .wine-tile-photo { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tile-day { position: absolute; left: 6px; top: 6px; padding: 2px 8px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; font-variant-numeric: tabular-nums; }
+.wine-tile-name { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
+.wine-tile .local-badge { justify-self: start; }
+.wine-tile:active .wine-tile-photo { opacity: .85; }
+/* 펼친 내용: 그 줄 아래 카드 폭 가득(양옆 여백까지), 위아래 가는 선. 제목 줄에는 사진을 빼고 이름 · 날짜 · － 만 */
+.wine-grid > .wine-item { grid-column: 1 / -1; margin: 0 calc(-1 * var(--card-pad)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.wine-grid > .wine-item:last-child { margin-bottom: calc(-1 * var(--card-pad)); border-bottom: 0; }
+.wine-card .wine-grid > .wine-item .wine-row { grid-template-columns: minmax(0, 1fr) auto; }
+.wine-grid > .wine-item .wine-thumb { display: none; }
 
 /* 태블릿: 세로(768px 이상)는 글씨 · 사진을 조금 키우고, 가로(1000px 이상)는 왼쪽 목록 + 오른쪽 자세히.
    글자 크기는 그대로 네 단계(토큰 값만 바뀐다). 휴대폰은 그대로 */
 @media (min-width: 768px) {
   :root { --content-max: 760px; --fs-xl: 28px; --fs-l: 20px; --fs-m: 17px; --fs-s: 15px; }
-  .wine-card { --thumb-w: 64px; }
+  .wine-grid { --grid-cols: 4; }
   .wine-card .wine-row { grid-template-columns: 64px minmax(0, 1fr) auto; }
   .wine-card .wine-thumb { width: 64px; height: 88px; }
   .wine-photo { height: 420px; }
@@ -1401,6 +1421,7 @@ main.is-searching { --stick: 0px; }
 @media (min-width: 1000px) {
   :root { --content-max: 1180px; }
   .split { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .split .wine-grid { --grid-cols: 3; }
   .split .type-filter, .split .notes-kinds { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
   .detail-pane {
     --stick: 0px;
@@ -2146,7 +2167,7 @@ function typeFilterHTML() {
   });
   return html + "</div>";
 }
-/* 와인 기록 카드: 연도마다 카드를 따로 두고(평점 순만 카드 하나), 첫 카드의 첫 줄 오른쪽에는 정렬 메뉴 */
+/* 와인 카드: 보관은 줄 목록 카드 하나, 기록은 병 사진 그리드. 첫 카드의 첫 줄 오른쪽에는 정렬 메뉴 */
 function wineCardsHTML(list) {
   /* 보관: 카드 하나. 줄 날짜는 들인 날(created_at), 오른쪽 정렬 메뉴도 있다 */
   if (activeTab === "stored") {
@@ -2167,34 +2188,50 @@ function wineCardsHTML(list) {
     return '<div class="fold-card wine-card"><div class="wine-list-head"><span class="wine-year"></span>' + sortSelectHTML() + "</div>"
       + '<div class="no-results"><p>조건에 맞는 와인이 없습니다.</p><button class="text-button" data-action="reset-filters">전체 보기</button></div></div>';
   }
+  /* 기록: 병 사진 그리드(휴대폰 2칸). 최근 마신 순은 달마다 카드 하나, 이름 순은 연도마다, 평점 순은 카드 하나.
+     최근 마신 순은 그날 첫 사진에만 '20일' 배지(배지 없는 사진은 앞 사진과 같은 날), 다른 순서는 사진마다 날짜 배지 */
   const groups = [];
   list.forEach(function (wine) {
-    const year = sortMode === "rating" ? "" : isStored(wine) ? "stored" : wine.consumed_date.slice(0, 4);
+    const date = String(wine.consumed_date || "");
+    const key = sortMode === "rating" ? "" : sortMode === "name" ? date.slice(0, 4) : date.slice(0, 7);
     const last = groups[groups.length - 1];
-    if (last && (sortMode === "rating" || last.year === year)) last.wines.push(wine);
-    else groups.push({ year: year, wines: [wine] });
+    if (last && last.key === key) last.wines.push(wine);
+    else groups.push({ key: key, wines: [wine] });
   });
-  function rowsHTML(rows, sameDayGroup) {
-    return '<div class="wine-list">' + rows.map(function (wine, i) {
-      return '<div class="wine-list-entry' + (sameDayGroup && i > 0 ? " same-day" : "") + '">' + wineRowHTML(wine, sortMode === "rating") + "</div>";
-    }).join("") + "</div>";
-  }
   return groups.map(function (group, index) {
-    const head = '<div class="wine-list-head"><span class="wine-year">' + (group.year === "stored" ? "보관 중" : group.year ? esc(group.year) + "년" : "") + "</span>"
-      + (index === 0 ? sortSelectHTML() : "") + "</div>";
-    if (sortMode !== "recent") return '<div class="fold-card wine-card">' + head + rowsHTML(group.wines, false) + "</div>";
-    /* 최근 마신 순: 마신 날마다 카드를 나눠 조금(8px) 띄운다. 연도 줄은 그해 첫 카드에만.
-       같은 날 와인끼리는 한 카드 안에서 살짝 묶는다(날짜는 첫 줄에만, 사이 선은 사진 오른쪽부터) */
-    const days = [];
-    group.wines.forEach(function (wine) {
-      const last = days[days.length - 1];
-      if (last && !isStored(wine) && !isStored(last[0]) && last[0].consumed_date === wine.consumed_date) last.push(wine);
-      else days.push([wine]);
-    });
-    return days.map(function (day, d) {
-      return '<div class="fold-card wine-card' + (d > 0 ? " day-next" : "") + '">' + (d === 0 ? head : "") + rowsHTML(day, true) + "</div>";
+    let label = "";
+    if (sortMode === "name") label = group.key ? group.key + "년" : "";
+    else if (sortMode === "recent" && group.key) {
+      const year = group.key.slice(0, 4);
+      const month = Number(group.key.slice(5, 7)) + "월";
+      const prev = groups[index - 1];
+      label = !prev || prev.key.slice(0, 4) !== year ? year + "년 " + month : month;
+    }
+    const tiles = group.wines.map(function (wine, i) {
+      const prev = group.wines[i - 1];
+      let badge = "";
+      if (sortMode === "recent") {
+        if (!prev || prev.consumed_date !== wine.consumed_date) badge = Number(String(wine.consumed_date).slice(8, 10)) + "일";
+      } else badge = shortDate(wine.consumed_date, sortMode === "rating");
+      return wineTileHTML(wine, badge);
     }).join("");
+    return '<div class="fold-card wine-card wine-grid-card"><div class="wine-list-head"><span class="wine-year">' + esc(label) + "</span>"
+      + (index === 0 ? sortSelectHTML() : "") + "</div>"
+      + '<div class="wine-grid">' + tiles + "</div></div>";
   }).join("");
+}
+/* 그리드 한 칸: 병 사진(라벨 쪽으로 자른 사진) + 날짜 배지, 아래에 이름(세 줄까지).
+   누르면 그 칸이 있는 줄 바로 아래에 카드 폭 가득 펼친 내용이 열린다(grid-auto-flow: dense로 옆 칸이 먼저 채워진다). 넓은 태블릿은 오른쪽 칸에 */
+function wineTileHTML(wine, badge) {
+  const isOpen = wineOpenId === String(wine.id);
+  const src = wine.photo_thumbnail_url || wine.photo_url;
+  return '<button type="button" class="wine-tile' + (isOpen ? " open" : "") + '" id="tile-' + esc(wine.id) + '" data-action="toggle-wine" data-id="' + esc(wine.id) + '" aria-expanded="' + isOpen + '"'
+    + ' aria-label="' + esc(wineTitle(wine) + (wine.consumed_date ? ", " + formatDate(wine.consumed_date) : "")) + '">'
+    + '<span class="wine-tile-photo">' + (src ? '<img src="' + esc(src) + '" loading="lazy" decoding="async" alt="" />' : "")
+    + (badge ? '<span class="tile-day">' + esc(badge) + "</span>" : "") + "</span>"
+    + '<span class="wine-tile-name">' + esc(wineTitle(wine)) + "</span>" + localBadgeHTML(wine)
+    + "</button>"
+    + (isOpen && !isWide() ? wineRowHTML(wine, true) : "");
 }
 /* 평점이 하나도 없으면 평점 순은 의미가 없으니 뺀다 */
 function sortSelectHTML(firstLabel) {
@@ -2926,7 +2963,7 @@ function openWineInRecords(id) {
   wineOpenSections.clear();
   detailConfirmDelete = false;
   render();
-  const item = document.getElementById("wine-" + wineOpenId);
+  const item = document.getElementById("tile-" + wineOpenId) || document.getElementById("wine-" + wineOpenId);
   if (item) item.scrollIntoView({ block: "start" });
 }
 function openEdit() {
@@ -3085,7 +3122,14 @@ appEl.addEventListener("click", function (event) {
     wineOpenSections.clear();
     detailConfirmDelete = false;
     render({ keepScroll: true });
-    keepWineRowInView(document.getElementById("wine-" + id));
+    const tile = document.getElementById("tile-" + id);
+    keepWineRowInView(tile || document.getElementById("wine-" + id));
+    const detail = wineOpenId && tile && !isWide() ? document.getElementById("wine-" + id) : null;
+    if (detail && detail.getBoundingClientRect().top > window.innerHeight * 0.7) {
+      const tabs = appEl.querySelector(".type-filter");
+      const stick = tabs ? tabs.getBoundingClientRect().bottom : 0;
+      window.scrollTo(0, window.scrollY + tile.getBoundingClientRect().top - stick - 8);
+    }
   }
   else if (action === "toggle-wine-section") {
     const key = target.getAttribute("data-section");
