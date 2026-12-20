@@ -98,6 +98,16 @@ def main():
                 problems.append("%s: %s must be a file in photos/, not a data URI" % (label, key))
             elif path and not (ROOT / path).is_file():
                 problems.append("%s: %s not found: %s" % (label, key, path))
+            elif path and key == "photo_thumbnail_url":
+                # 기록 그리드 칸과 보관 사진 칸이 5:7이라, 썸네일도 5:7(라벨 쪽으로 자른 세로 사진)이어야 가운데가 맞는다
+                try:
+                    from PIL import Image
+                    with Image.open(ROOT / path) as im:
+                        ratio = im.width / im.height
+                    if not 0.65 <= ratio <= 0.78:
+                        warnings.append("%s: thumb is %dx%d, not 5:7 (crop it around the label)" % (label, im.width, im.height))
+                except ImportError:
+                    pass
         verdict = [line for line in str(wine.get("buy_verdict") or "").split("\n") if line.strip()]
         if not verdict:
             problems.append("%s: buy_verdict needs at least the verdict line" % label)
