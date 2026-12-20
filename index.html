@@ -1442,6 +1442,18 @@ main.is-searching { --stick: 0px; }
   .pane-empty { margin: 0; padding: 48px var(--card-pad); color: var(--dim); font-size: var(--fs-m); line-height: var(--lh-m); text-align: center; }
 }
     
+/* 보관 목록: 병 사진을 크게(휴대폰 80×112, 태블릿 96×134). 펼친 줄은 위에 붙는 제목이 너무 높지 않게 원래 크기 */
+.stored-card .wine-row { grid-template-columns: 80px minmax(0, 1fr) auto; }
+.stored-card .wine-thumb { width: 80px; height: 112px; }
+.stored-card .wine-item.open > .wine-row { grid-template-columns: 52px minmax(0, 1fr) auto; }
+.stored-card .wine-item.open > .wine-row .wine-thumb { width: 52px; height: 72px; }
+@media (min-width: 768px) {
+  .stored-card .wine-row { grid-template-columns: 96px minmax(0, 1fr) auto; }
+  .stored-card .wine-thumb { width: 96px; height: 134px; }
+  .stored-card .wine-item.open > .wine-row { grid-template-columns: 64px minmax(0, 1fr) auto; }
+  .stored-card .wine-item.open > .wine-row .wine-thumb { width: 64px; height: 88px; }
+}
+
 /* 보관(아직 안 마신 병) 화면은 '셀러' 색: 바탕은 살짝 초록빛 도는 회색, 포인트는 병 유리 같은 짙은 초록.
    기록(마신 와인)은 그대로 크림 바탕 + 보르도. 모양은 같고 색만 바뀐다 */
 html[data-tab="stored"] {
@@ -2133,8 +2145,10 @@ function wineRowHTML(wine, withYear, hideStoredMark) {
     + '<span class="wine-thumb">' + thumb + "</span>"
     + '<span class="wine-row-copy"><strong class="wine-row-name">' + esc(wineTitle(wine)) + "</strong>"
     + (original ? '<span class="wine-row-orig">' + esc(original) + "</span>" : "")
-    + '<span class="wine-row-meta">' + esc(meta) + localBadgeHTML(wine) + "</span></span>"
-    + '<span class="wine-row-side">' + (isStored(wine) ? (hideStoredMark ? '<span class="wine-row-date">' + esc(shortDate(String(wine.created_at || "").slice(0, 10), true)) + "</span>" : '<span class="wine-row-date is-stored">보관</span>') : '<span class="wine-row-date">' + esc(shortDate(wine.consumed_date, withYear)) + "</span>")
+    + '<span class="wine-row-meta">' + esc(meta) + localBadgeHTML(wine) + "</span>"
+    /* 보관 탭: 사진을 크게 두는 대신 들인 날은 이름 아래 회색 줄로, 오른쪽에는 ＋만 */
+    + (isStored(wine) && hideStoredMark ? '<span class="wine-row-meta">들인 날 ' + esc(shortDate(String(wine.created_at || "").slice(0, 10), true)) + "</span>" : "") + "</span>"
+    + '<span class="wine-row-side">' + (isStored(wine) ? (hideStoredMark ? "" : '<span class="wine-row-date is-stored">보관</span>') : '<span class="wine-row-date">' + esc(shortDate(wine.consumed_date, withYear)) + "</span>")
     + '<span class="fold-sign">' + (isOpen ? ICON_MINUS : ICON_PLUS) + "</span></span>"
     + "</button>"
     + (isOpen && !isWide() ? wineBodyHTML(wine) : "")
@@ -2181,7 +2195,7 @@ function wineCardsHTML(list) {
       if (sortMode === "rating") return (b.rating || 0) - (a.rating || 0) || String(b.created_at).localeCompare(String(a.created_at));
       return String(b.created_at).localeCompare(String(a.created_at));
     });
-    return '<div class="fold-card wine-card"><div class="wine-list-head"><span class="wine-year"></span>' + sortSelectHTML("최근 들인 순") + "</div>"
+    return '<div class="fold-card wine-card stored-card"><div class="wine-list-head"><span class="wine-year"></span>' + sortSelectHTML("최근 들인 순") + "</div>"
       + '<div class="wine-list">' + storedSorted.map(function (wine) { return '<div class="wine-list-entry">' + wineRowHTML(wine, false, true) + "</div>"; }).join("") + "</div></div>";
   }
   if (list.length === 0) {
