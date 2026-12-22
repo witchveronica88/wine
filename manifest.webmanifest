@@ -1,6 +1,6 @@
 {
-  "name": "Wine",
-  "short_name": "Wine",
+  "name": "와인",
+  "short_name": "와인",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
