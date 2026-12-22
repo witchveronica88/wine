@@ -1045,10 +1045,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   background: var(--surface);
 }
 .fold-head { padding: var(--card-pad); border-bottom: 1px solid var(--border); }
-.fold-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fold-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .fold-title h2 { min-width: 0; margin: 0; font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .count-badge { flex: 0 0 auto; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--border) 55%, var(--surface)); color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; }
-.fold-head p { margin: 6px 0 0; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
+.fold-head p { margin: 8px 0 0; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
 .note-item { scroll-margin-top: var(--stick); }
 .note-item + .note-item { border-top: 1px solid var(--border); }
 .fold-row {
@@ -1064,7 +1064,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   text-align: left;
   cursor: pointer;
 }
-.fold-row-copy { min-width: 0; flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.fold-row-copy { min-width: 0; flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
 .fold-row-copy strong { font-size: var(--fs-m); line-height: var(--lh-m); font-weight: 700; overflow-wrap: anywhere; }
 .fold-row-copy small { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); overflow-wrap: anywhere; }
 .fold-sign { flex: 0 0 auto; display: grid; place-items: center; width: 24px; height: 24px; color: var(--dim); }
@@ -1080,13 +1080,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 .note-content { padding: 16px var(--card-pad) var(--card-pad); }
 /* 전체 보기에서 묶음이 바뀌는 곳의 회색 이름표 */
-.note-group-label { padding: 12px var(--card-pad) 4px; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; }
+.note-group-label { padding: 16px var(--card-pad) 4px; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; }
 /* 사전 맨 위: 오늘의 와인 상식 카드. 회색 이름표 줄(오른쪽에 '다른 상식') → 노트 이름 · 회색 줄 · 한 줄 설명(＋) → 펼치면 펼친 노트와 같은 내용 */
 .today-card { margin-bottom: 16px; }
 .today-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 8px 0 var(--card-pad); color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; }
 .today-next { flex: 0 0 auto; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; cursor: pointer; }
 .today-head { width: 100%; min-height: 44px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 0 var(--card-pad) 16px; border: 0; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-.today-copy { min-width: 0; flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.today-copy { min-width: 0; flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
 .today-copy strong { font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; overflow-wrap: anywhere; }
 .today-copy small { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
 .today-summary { flex: 0 0 100%; margin-top: 4px; font-size: var(--fs-m); line-height: var(--lh-m); font-weight: 400; word-break: keep-all; overflow-wrap: anywhere; }
@@ -1186,7 +1186,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   box-shadow: 0 1px 3px var(--shadow);
 }
 .wine-card .wine-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; border-radius: inherit; }
-.wine-row-copy { min-width: 0; display: grid; gap: 2px; }
+.wine-row-copy { min-width: 0; display: grid; gap: 4px; }
 .wine-row-name { font-size: var(--fs-m); line-height: var(--lh-s); font-weight: 700; overflow-wrap: anywhere; }
 .wine-row-orig { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); overflow-wrap: anywhere; } /* 라벨에 적힌 원래 이름 */
 .wine-row-meta { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); overflow-wrap: anywhere; }
@@ -1224,7 +1224,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .wine-photo .pinch-image-frame,
 .wine-photo img { background: transparent; border: 0; }
 .wine-photo .pinch-image--contain img { padding: 0; }
-.wine-facts { display: grid; gap: 6px; margin: 0; }
+.wine-facts { display: grid; gap: 8px; margin: 0; }
 .wine-facts .fact { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .wine-facts .fact dt { margin: 0; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; }
 .wine-facts .fact dd { margin: 0; font-size: var(--fs-m); line-height: var(--lh-m); }
@@ -1243,7 +1243,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   background: var(--disclosure-bg);
   box-shadow: inset 3px 0 0 var(--accent), 0 1px 0 var(--border);
 }
-.wine-section-body { margin: 16px 0; padding: 0 0 0 14px; border-left: 2px solid var(--border); }
+.wine-section-body { margin: 16px 0; padding: 0 0 0 16px; border-left: 2px solid var(--border); }
 .wine-section-body .scores-list { border-top: 0; }
 .wine-section-body .score-row:last-child { border-bottom: 0; }
 .wine-section-body .score-row:first-child { padding-top: 0; }
@@ -1255,6 +1255,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* 통합 검색: 검색 중에는 알약 줄이 없으니 펼친 제목이 화면 맨 위에 붙는다 */
 main.is-searching { --stick: 0px; }
 #tab-body > .fold-card + .fold-card { margin-top: 16px; }
+main.is-searching #tab-body > .fold-card:first-child { margin-top: 16px; }
 
 /* 당겨서 새로고침 표시: 화면 위에서 당긴 만큼 내려온다 */
 .pull-refresh {
@@ -1295,7 +1296,7 @@ main.is-searching { --stick: 0px; }
 .wine-list-head { min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px var(--card-pad) 0; }
 .wine-list-head .wine-year { padding: 0; }
 .wine-list-head .sort-control select { min-height: 44px; margin: -8px 0; padding-top: 4px; padding-bottom: 4px; font-size: var(--fs-s); line-height: var(--lh-s); } /* 누르는 영역 44px, 줄 높이는 그대로 */
-.wine-rate-date { margin: 10px 0 0; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
+.wine-rate-date { margin: 12px 0 0; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
 /* 펼친 노트의 자세한 내용: 회색 이름표 아래 본문 */
 /* 글 항목(공통): 노트 자세한 내용, 와인 시음 노트 */
 /* 항목 이름은 왼쪽 64px 칸(회색 굵은 14px), 본문은 오른쪽. 기본 정보(.wine-facts)와 같은 칸 너비 */
@@ -1303,7 +1304,7 @@ main.is-searching { --stick: 0px; }
 .text-items > div { min-width: 0; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .text-items dt { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; word-break: keep-all; }
 .text-items dd { margin: 0; font-size: var(--fs-m); line-height: var(--lh-m); overflow-wrap: anywhere; }
-.text-items .taste-bars { gap: 6px; }
+.text-items .taste-bars { gap: 8px; }
 .text-items .taste-bar-row { grid-template-columns: 32px minmax(0, 1fr) 12px; gap: 10px; }
 .text-items .taste-bar-row > span,
 .text-items .taste-bar-row > b { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 400; }
@@ -1312,7 +1313,7 @@ main.is-searching { --stick: 0px; }
 .note-group-label:first-child { padding-top: 14px; }
 
 /* 시음 노트 안의 맛 막대: 이름표는 다른 회색 이름표와 같게, 글과는 한 칸 띄운다 */
-.wine-section-body .taste-bars { gap: 10px; }
+.wine-section-body .taste-bars { gap: 12px; }
 .wine-section-body .taste-bar-row > span { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; }
 .wine-section-body .taste-bar-row > b { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; }
 
@@ -1333,7 +1334,7 @@ main.is-searching { --stick: 0px; }
 .wine-mine { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 16px; }
 .wine-mine .rating { margin: 0; color: var(--text); font-size: var(--fs-m); line-height: var(--lh-m); font-weight: 700; }
 .wine-mine p { margin: 0; flex: 1 1 200px; font-size: var(--fs-m); line-height: var(--lh-m); }
-.verdict-prices + .note-list { margin-top: 12px; }
+.verdict-prices + .note-list { margin-top: 16px; }
 /* 펼친 노트 안의 마셔 본 와인: 날짜 · 이름만, 카드 끝까지 이어진 선 */
 .note-content.has-list { padding-bottom: 0; }
 .drunk-list { margin: 16px calc(-1 * var(--card-pad)) 0 calc(3px - var(--card-pad)); }
@@ -1379,7 +1380,7 @@ main.is-searching { --stick: 0px; }
 .wine-tile {
   min-width: 0;
   display: grid;
-  gap: 6px;
+  gap: 8px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -1484,8 +1485,8 @@ html[data-tab="stored"] {
 }
 
 /* 오늘의 퀴즈: 사전 맨 위 반씩 나눈 버튼 둘(아이콘 + 굵은 이름 + 아래 줄)과 화면 전체를 덮는 창. 아트 · 클래식 · 역사 · 경제노트 · 차 노트와 같은 모양 */
-.quiz-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 16px; }
-.quiz-btn { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 64px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: var(--fs-m); line-height: 1.4; text-align: left; cursor: pointer; }
+.quiz-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
+.quiz-btn { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 64px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: var(--fs-m); line-height: 1.4; text-align: left; cursor: pointer; }
 .quiz-btn svg { flex: none; color: var(--dim); }
 .quiz-btn.is-go { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent); }
 .quiz-btn.is-go svg, .quiz-btn.is-done svg { color: var(--accent); }
@@ -1500,7 +1501,7 @@ html[data-tab="stored"] {
 .recent-line svg { flex: none; color: var(--dim); }
 .quiz-sheet { position: fixed; inset: 0; z-index: 90; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); color: var(--text); padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
 .quiz-inner { max-width: 560px; margin: 0 auto; padding: 12px 16px 32px; }
-.quiz-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.quiz-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
 .quiz-bar h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; }
 .quiz-count { color: var(--dim); font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
 .quiz-close { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--dim); cursor: pointer; }
@@ -1516,16 +1517,16 @@ html[data-tab="stored"] {
 .quiz-option.is-mine { color: var(--dim); text-decoration: line-through; }
 .quiz-result { margin: 16px 0 0; font-size: var(--fs-m); font-weight: 700; }
 .quiz-whys { margin-top: 16px; border-top: 1px solid var(--border); }
-.quiz-why { margin-top: 12px; }
+.quiz-why { margin-top: 16px; }
 .quiz-why h3 { margin: 0; font-size: var(--fs-m); line-height: var(--lh-m); font-weight: 700; }
 .quiz-why h3 small { color: var(--dim); font-size: var(--fs-s); font-weight: 400; }
 .quiz-why p { margin: 4px 0 0; font-size: var(--fs-m); line-height: var(--lh-m); }
 .quiz-src { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font-size: var(--fs-s); line-height: var(--lh-s); text-align: left; cursor: pointer; }
-.quiz-num { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--border); color: var(--dim); font-size: var(--fs-s); }
+.quiz-num { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--border); color: var(--dim); font-size: var(--fs-s); }
 .quiz-next { display: block; width: 100%; min-height: 48px; margin-top: 16px; padding: 8px 16px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: var(--fs-m); font-weight: 700; cursor: pointer; }
 .quiz-score { margin: 8px 0 16px; font-size: var(--fs-xl); line-height: 1.4; font-weight: 700; }
 /* 퀴즈 기록: 최근 7일(다 푼 날 채운 동그라미 + ✓, 조금 푼 날 진한 테두리) → 숫자 셋 → 정답률 → 분야별 → 많이 틀린 단원 → 지난 퀴즈 → 틀린 문제 */
-.quiz-week { margin-bottom: 12px; padding: 12px 16px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.quiz-week { margin-bottom: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .quiz-week-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; color: var(--dim); font-size: var(--fs-s); }
 .quiz-week-top b { color: var(--text); font-size: var(--fs-m); font-weight: 700; font-variant-numeric: tabular-nums; }
 .quiz-week ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 12px 0 0; padding: 0; list-style: none; }
@@ -1535,7 +1536,7 @@ html[data-tab="stored"] {
 .quiz-week .is-full i { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .quiz-week .is-today { color: var(--text); font-weight: 700; }
 .quiz-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
-.quiz-sum div { min-width: 0; padding: 12px 8px; border-left: 1px solid var(--border); text-align: center; }
+.quiz-sum div { min-width: 0; padding: 16px 8px; border-left: 1px solid var(--border); text-align: center; }
 .quiz-sum div:first-child { border-left: 0; }
 .quiz-sum b { display: block; font-size: var(--fs-xl); line-height: 1.4; font-weight: 700; font-variant-numeric: tabular-nums; }
 .quiz-sum span { color: var(--dim); font-size: var(--fs-s); }
@@ -1557,7 +1558,7 @@ div.quiz-row { cursor: default; }
 .quiz-row-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .quiz-row-text b { font-weight: 700; }
 .quiz-row-text small { display: block; margin-top: 4px; color: var(--dim); font-size: var(--fs-s); }
-.quiz-meter { padding: 12px 16px; border-top: 1px solid var(--border); font-size: var(--fs-s); line-height: 1.5; }
+.quiz-meter { padding: 16px; border-top: 1px solid var(--border); font-size: var(--fs-s); line-height: 1.5; }
 .quiz-meter div { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
 .quiz-meter span { flex: 1; min-width: 0; }
 .quiz-meter small { color: var(--dim); font-size: var(--fs-s); }

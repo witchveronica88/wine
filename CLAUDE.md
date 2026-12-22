@@ -153,6 +153,7 @@ Common:
 - A row of pill tabs under the search box, sticky at the top and scrollable sideways. The selected tab is scrolled into view.
 - Below it, one card (`.fold-card`) with no head: full-width rows separated by thin lines, at least 44px tall. Gray group labels (`--fs-s` bold) split the rows.
 - No repeated information. A count already shown on a pill is not shown again (no count badge), there is no card title that repeats the picked pill, and no one-line descriptions or "검색 결과" captions. Before adding a label, caption or count, check that the same thing isn't already on screen.
+- Choose spacing by role (2026-12-22, the owner found the sites too cramped): 16px inside cards and opened content, 16px or more between different groups (card → card, photo → facts → text), 4–8px between lines of one group (up to 12px for paragraphs). When in doubt take the larger step.
 - Cards: radius `--card-radius` (12px), padding `--card-pad` (16px), 16px between cards. One accent color. Pill shapes only for tabs and filter chips.
 - Every color is a `:root` token with a dark-mode value.
 
@@ -238,7 +239,7 @@ An opened note and an opened wine use the same pieces, so the same kind of text 
 - **One-line summary** at the top of an opened wine: the owner's rating and `my_comment` (nothing when the owner gave neither), `--fs-m` regular, 16px above the next part. A note has no separate summary line: its `summary` is the first label-column item (특징 / 뜻).
 - **Label column** — one format for every labelled piece, prose or short fact: the label sits in a 64px left column (`--fs-s` gray bold, `word-break: keep-all` in case a longer label ever comes back), the content on the right in `--fs-m` regular, first lines on the same baseline, 16px between items, no dividers, no boxes.
   - Text items (`textItemsHTML`, `.text-items`): note summary + details and the wine's 시음 노트.
-  - Short facts (`.wine-facts`): the wine's basic facts (생산자, 도수 …), 6px apart.
+  - Short facts (`.wine-facts`): the wine's basic facts (생산자, 도수 …), 8px apart.
 - Anything inside an item stays in the right column in regular weight. The wine's 구조 item holds thin bars (6px) with gray `--fs-s` regular names (당도 · 산도 · 타닌 · 바디 · 여운) and gray numbers, so they never look like item labels.
 - **Bullets** (`.note-list`): one fact per bullet, accent markers.
 - **Spacing** (same in an opened wine and an opened note):
@@ -261,7 +262,7 @@ Every opened wine uses the same order. Skip any part that has no data.
    - 시음 노트: label-column items in this order: 향 · 맛 · 구조 (the 당도 · 산도 · 타닌 · 바디 · 여운 bars) · 여운 · 음식 (`food_pairing`), then `basis_note` as one gray `--fs-s` line
    - 점수: one divider row per score: the source (`--fs-m` bold) on the left and the score (`--fs-m` bold, accent) on the right, then one gray `--fs-s` line "vintage · count · note". No big numbers.
    - 조사 메모 (`info_notes`) as bullets
-   A collapsed inner row shows only its title (no counts or item lists). Inner rows follow the inner-level opened style: full-width background with the outer bar redrawn, sticky under the wine row, content indented 14px behind a 2px gray guide line.
+   A collapsed inner row shows only its title (no counts or item lists). Inner rows follow the inner-level opened style: full-width background with the outer bar redrawn, sticky under the wine row, content indented 16px behind a 2px gray guide line.
 5. No 수정 · 삭제 buttons. Only a leftover device-only change shows a small "원래 기록으로 되돌리기" or "이 기기에서 지우기" at the bottom.
 
 - New information goes into one of the sections above, never a new box. If a new kind of section is really needed, add it as another inner ＋ row and list it here.
