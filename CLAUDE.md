@@ -21,7 +21,8 @@ Browsers may keep the previous `index.html` for up to 10 minutes after a deploy 
 - `photos/NNN.webp` and `photos/NNN-thumb.webp`: the bottle photo for wine id NNN, zero-padded to 3 digits. The thumb is what the 기록 photo grid (a 5:7 tile) and the list rows (보관 80×112 on phones, 96×134 on tablets; search results 52×72 / 64×88) show, so it should be mostly label: when the photo shows a lot of table, glasses or hands, crop the thumb tighter around the label than the full photo. The thumb is always a 5:7 portrait (about 229×320), because the grid tile and the list photo are 5:7: a square or very tall thumb gets cut to its middle and shows only the bottle neck. `tools/check.py` warns when a thumb is not 5:7.
 - `assets/notes/<kind>/p-NN.webp`: study-note page images. **Not in the repo yet.** The app keeps each page image hidden until it has actually loaded, so nothing shows (no empty box, no flash) while the files are missing.
 - `tools/add_photo.py`: converts a photo into the two webp files.
-- `tools/check.py`: validates `data/wines.json`. Run it before every commit.
+- `tools/check.py`: validates `data/wines.json` and the quiz (`data/quiz.json` via `tools/quiz.py`). Run it before every commit.
+- `data/quiz.json`: the numbered 오늘의 퀴즈 questions (see 오늘의 퀴즈 below); `tools/quiz.py` checks and adds them.
 
 Records saved from the in-app form exist only in that browser's localStorage (`wine-local-v2`: `{added, edited, deleted}` layered over the repo data). They never reach the repo by themselves.
 
@@ -175,6 +176,25 @@ Bottom tabs: 사전 · 보관 · 기록 (3 tabs; the old 홈 tab was merged into
 - The card shows one 사전 note a day (품종, 산지 or 개념; `todayNote` picks it from the local date, so the whole day shows the same note). Its gray label row says "오늘의 와인 상식 · 12월 11일", with a gray "다른 상식" button on the right that moves to another note (`todayOffset`, back to the day's note when the app reopens).
 - Under the label, one tappable row with ＋: the note's name (`--fs-l` bold), a gray line (English name · 품종/산지/개념 · group) and the note's one-line `summary` in `--fs-m` (the tip of the day, readable without tapping). Tapping opens it in place (`todayOpen`, ＋ becomes －): the summary line goes away and the same content as an opened note follows (`noteContentHTML`: photo, 특징/뜻 and details, the wines I've had). Note names in it link to 사전 and wine rows open the wine, as everywhere else.
 - Searching replaces this card, the pill row and the notes with the usual search results.
+
+오늘의 퀴즈 (`quizButtonsHTML`, `renderQuizSheet`; owner request 2026-12-22, modeled on the tea note's quiz):
+- At the very top of 사전, above 오늘의 와인 상식: two half-width buttons, 오늘의 퀴즈 and 퀴즈 기록. Under 오늘의 퀴즈 a gray line says "5문제", "이어서 풀기 2 / 5" while unfinished, "4 / 5 맞음" when done; under 퀴즈 기록 "푼 문제 n".
+- A button opens a full-screen sheet (`#quiz-sheet`) on top of the app; back or 닫기 closes only the sheet (one history entry). Tapping a source or a question in 퀴즈 기록 closes the sheet and opens that note in 사전; back then reopens the sheet as it was (`quizReturn`).
+- Five questions a day: up to 2 reviews that are due, then new ones, alternating the two types. The same day always shows the same five (saved on first open); closing mid-way resumes at the first unanswered one; the next day brings new ones.
+- Answering records right or wrong by itself (no "알았어요/몰랐어요" buttons). Wrong → back the next day; right → 3 days, 1 week, 3 weeks, 60 days later, with a "복습" badge. Everything is stored only in this browser (localStorage `wine-quiz-v1`), never sent anywhere.
+- After answering: the right option gets a thick dark border and ✓, the others gray with a line through (never color alone), "고른 답" marks the pick, then one explanation per option that quotes the note text word for word with its source (갈래 · 노트 · 항목), shown only after answering. Only the blank type shows which note and item the sentence is from before answering, because the sentence cannot be read without it (the answer is a different note).
+- 퀴즈 기록: 푼 · 맞힌 · 틀린 문제 수; from 10 answers on, 맞힌 비율 (전체, 최근 7일, 그 전 7일), 갈래별 (품종 · 산지 · 개념 of the note being asked) and 많이 틀린 단원 (갈래 · 묶음, e.g. 산지 · 프랑스); 날짜별 지난 퀴즈 (fold rows) and 틀린 문제 (last attempt wrong). No mode or settings menu.
+
+Quiz questions (`data/quiz.json`, checked by `tools/quiz.py`, which `tools/check.py` runs):
+- Two types, chosen for this note (there is no 연대기 here, so the tea note's ordering type is dropped):
+  - `which` (어느 품종/산지/개념일까요): `text` is a note's 특징/뜻 line copied exactly; the 4 options are that note and 3 notes of the same 갈래 (same color for 품종, same country for 산지 when there are enough, else other 산지; same group for 개념). No option's name may appear in the text.
+  - `blank` (빈칸 채우기): `text` is one note item (특징/뜻 or a detail line) copied exactly with one other note's exact title replaced by `____`; `answerKind` is that note's kind. Wrong options are notes of the same kind and group whose names never appear anywhere in the source note, so reading the note gives exactly one answer. When a particle follows the blank, all options share the same final-consonant (받침) status. 쉬라/쉬라즈 and 진판델/프리미티보 are one grape, so they are never wrong options for each other. One word is a blank's answer at most 3 times.
+- Never write a new sentence for a question, never change a note sentence for a quiz, and never quiz contradictory or unknown content.
+- `explain` has one entry per option, in option order: `{note: "kind:title", item, quote}` where `quote` is that note item word for word (the source sentence for the right blank answer, the option note's 특징/뜻 otherwise).
+- `id` is a permanent number (the owner says "퀴즈 12번", and the browser stores answers by it): never renumber or reuse one. To drop a question keep it with `"retired": true`.
+- Adding: after notes are added, `python3 tools/quiz.py add` makes questions only from note text not used yet and appends them with the next numbers; read new ones with `python3 tools/quiz.py show N` before uploading.
+- Editing a note sentence: every question that quotes it then fails the check. Fix those questions in the same change (copy the new sentence into `text`/`quote`, keep the id), or retire them if the question no longer works.
+- `python3 tools/quiz.py check` (and so `tools/check.py`) fails when a question's text or quote differs from the note, the answer is not among the 4 different options, a wrong option appears in the source note, or an id repeats.
 
 Search (통합 검색): every tab has the same search box ("와인, 품종, 산지, 개념 검색"), and it always searches everything at once. While there is a query, the pill row and the tab's card are replaced by one card per kind that has hits, in tab order, each starting with a gray label ("와인 기록 · 2병", "품종 · 3종", "산지 · 1곳", "개념 · n개"). Search also looks inside the note details. Rows in the results open in place like everywhere else. Clearing the box or switching bottom tabs ends the search.
 

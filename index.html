@@ -1488,6 +1488,59 @@ html[data-tab="stored"] {
     --disclosure-bg: #213029;
   }
 }
+
+/* 오늘의 퀴즈: 사전 맨 위 버튼 두 개(반씩)와 화면 전체를 덮는 창 */
+.quiz-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
+.quiz-btn { min-height: 64px; display: grid; align-content: center; gap: 2px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); text-align: left; cursor: pointer; }
+.quiz-btn strong { font-size: var(--fs-m); line-height: var(--lh-s); font-weight: 700; }
+.quiz-btn span { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
+.quiz-sheet { position: fixed; inset: 0; z-index: 90; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); color: var(--text); }
+.quiz-inner { width: 100%; max-width: 720px; margin: 0 auto; padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 32px); }
+.quiz-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 12px; min-height: 64px; background: var(--bg); }
+.quiz-bar h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; }
+.quiz-count { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; }
+.quiz-close { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font-size: var(--fs-s); font-weight: 700; cursor: pointer; }
+.quiz-card { margin: 0 0 16px; padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.quiz-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; }
+.quiz-badge { padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.quiz-ask { margin: 12px 0 4px; font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; }
+.quiz-context { margin: 0 0 8px; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
+.quiz-text { margin: 8px 0 16px; font-size: var(--fs-m); line-height: var(--lh-m); }
+.quiz-quote { padding-left: 12px; border-left: 2px solid var(--border); }
+.quiz-blank { display: inline-block; min-width: 4em; margin: 0 2px; border-bottom: 2px solid var(--text); font-weight: 700; text-align: center; }
+.quiz-options { display: grid; gap: 8px; }
+.quiz-option { min-height: 52px; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: var(--fs-m); line-height: var(--lh-s); text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.quiz-option-text { flex: 1; min-width: 0; }
+.quiz-option.is-right { border: 3px solid var(--text); padding: 10px 14px; font-weight: 700; }
+.quiz-option.is-wrong { color: var(--dim); }
+.quiz-option.is-wrong .quiz-option-text { text-decoration: line-through; }
+.quiz-option[aria-disabled="true"] { cursor: default; }
+.quiz-mark { font-weight: 700; }
+.quiz-mine { flex: 0 0 auto; color: var(--dim); font-size: var(--fs-s); font-weight: 400; }
+.quiz-result { margin: 16px 0 0; font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; }
+.quiz-whys { margin-top: 12px; }
+.quiz-why { padding: 12px 0 4px; border-top: 1px solid var(--border); }
+.quiz-why h3 { margin: 0 0 4px; font-size: var(--fs-m); line-height: var(--lh-m); font-weight: 700; }
+.quiz-why p { margin: 0 0 4px; font-size: var(--fs-m); line-height: var(--lh-m); }
+.quiz-why blockquote { margin: 4px 0 0; padding-left: 12px; border-left: 2px solid var(--border); font-size: var(--fs-m); line-height: var(--lh-m); }
+.quiz-src { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font-size: var(--fs-s); line-height: var(--lh-s); text-align: left; cursor: pointer; }
+.quiz-next { width: 100%; min-height: 52px; margin: 0 0 16px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-size: var(--fs-m); font-weight: 700; cursor: pointer; }
+.quiz-done .quiz-next { margin: 16px 0 0; }
+.quiz-score { margin: 0; font-size: var(--fs-xl); line-height: var(--lh-xl); font-weight: 700; }
+.quiz-sub { margin: 8px 0 0; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
+.quiz-list { margin-top: 8px; }
+.quiz-row { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 8px 0; border: 0; border-top: 1px solid var(--border); background: none; color: var(--text); font-size: var(--fs-m); line-height: var(--lh-s); text-align: left; cursor: pointer; }
+.quiz-row-mark { flex: 0 0 auto; width: 16px; font-weight: 700; }
+.quiz-day { justify-content: space-between; font-weight: 700; }
+.quiz-day-score { margin-left: auto; color: var(--dim); font-size: var(--fs-s); font-weight: 400; }
+.quiz-sub-row { padding-left: 12px; font-size: var(--fs-s); }
+.quiz-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.quiz-stats div { display: grid; gap: 2px; }
+.quiz-stats strong { font-size: var(--fs-xl); line-height: var(--lh-xl); font-weight: 700; }
+.quiz-stats span { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
+.quiz-h { margin: 16px 0 8px; font-size: var(--fs-m); line-height: var(--lh-m); font-weight: 700; }
+.quiz-h-first { margin-top: 0; }
+.quiz-facts .fact dt { white-space: nowrap; }
 </style>
   </head>
   <body>
@@ -1848,6 +1901,11 @@ function loadData() {
     if (location.search) history.replaceState(history.state, "", location.pathname);
     render({ restoreScroll: true });
     checkForNewVersion();
+    fetchJSON("data/quiz.json").then(function (data) {
+      quizData = data;
+      quizMap = null;
+      if (activeTab === "notes" && !quizOpen) render({ keepScroll: true });
+    }).catch(function () {});
   }).catch(function () {
     if (!alreadyReloaded()) { reloadFresh(); return; }
     loadState = "error";
@@ -2038,6 +2096,389 @@ function setupPinchZoom(root) {
 function initPinchZooms(scope) {
   scope.querySelectorAll(".pinch-image").forEach(setupPinchZoom);
 }
+
+/* ================= 오늘의 퀴즈 =================
+   문제는 data/quiz.json(번호가 붙은 문제, tools/quiz.py가 검사). 하루 5문제, 같은 날에는 같은 문제.
+   기록은 이 기기 브라우저(localStorage wine-quiz-v1)에만 남는다: { days: { 날짜: { ids, review, answers: { 번호: 고른 보기 } } },
+   items: { 번호: { streak, right, wrong, due, last } } }. 틀리면 다음 날, 맞히면 3일 · 1주 · 3주 · 60일 뒤에 복습으로 다시 나온다 */
+let quizData = null;
+const QUIZ_KEY = "wine-quiz-v1";
+const QUIZ_PER_DAY = 5;
+const QUIZ_REVIEW_MAX = 2;
+const QUIZ_STEPS = [3, 7, 21, 60];
+const QUIZ_KIND = { varieties: "품종", regions: "산지", basics: "개념" };
+let quizOpen = null; /* null | "play" | "record" */
+let quizPos = 0;
+let quizReturn = null; /* 퀴즈 창에서 노트로 갔을 때: 뒤로 가면 이 창을 다시 연다 */
+let quizDayOpen = null; /* 퀴즈 기록에서 펼친 날짜 */
+let quizMap = null;
+
+function quizQuestions() {
+  return quizData && Array.isArray(quizData.questions) ? quizData.questions.filter(function (q) { return !q.retired; }) : [];
+}
+function quizById(id) {
+  if (!quizMap) { quizMap = new Map(); quizQuestions().forEach(function (q) { quizMap.set(q.id, q); }); }
+  return quizMap.get(Number(id)) || null;
+}
+function quizStore() {
+  try {
+    const s = JSON.parse(localStorage.getItem(QUIZ_KEY) || "null");
+    if (s && s.days && s.items) return s;
+  } catch (e) {}
+  return { days: {}, items: {} };
+}
+function quizSave(s) { try { localStorage.setItem(QUIZ_KEY, JSON.stringify(s)); } catch (e) {} }
+function quizAddDays(key, n) {
+  const d = new Date(key + "T00:00:00");
+  d.setDate(d.getDate() + n);
+  return localDateKey(d);
+}
+function quizHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i += 1) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  /* 끝 글자만 다른 문자열도 고루 섞이게 한 번 더 뒤섞는다 */
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+  return h >>> 0;
+}
+/* 오늘의 5문제: 복습할 때가 된 문제 2개까지 + 아직 안 푼 문제(빈칸과 어느 노트를 번갈아) */
+function quizToday() {
+  const s = quizStore();
+  const today = localDateKey(new Date());
+  let day = s.days[today];
+  if (day && day.ids.length > 0 && day.ids.every(function (id) { return quizById(id); })) return { store: s, day: day, today: today };
+  const all = quizQuestions();
+  const ids = [];
+  const review = all.filter(function (q) { const it = s.items[q.id]; return it && it.due && it.due <= today; })
+    .sort(function (a, b) { return s.items[a.id].due.localeCompare(s.items[b.id].due) || a.id - b.id; })
+    .slice(0, QUIZ_REVIEW_MAX).map(function (q) { return q.id; });
+  review.forEach(function (id) { ids.push(id); });
+  const fresh = all.filter(function (q) { return !s.items[q.id]; })
+    .sort(function (a, b) { return quizHash(today + ":" + a.id) - quizHash(today + ":" + b.id); });
+  const byType = { blank: fresh.filter(function (q) { return q.type === "blank"; }), which: fresh.filter(function (q) { return q.type === "which"; }) };
+  let turn = 0;
+  while (ids.length < QUIZ_PER_DAY && (byType.blank.length || byType.which.length)) {
+    const want = turn % 2 === 0 ? "blank" : "which";
+    turn += 1;
+    const list = byType[want].length ? byType[want] : byType[want === "blank" ? "which" : "blank"];
+    ids.push(list.shift().id);
+  }
+  if (ids.length < QUIZ_PER_DAY) {
+    all.filter(function (q) { return ids.indexOf(q.id) === -1; })
+      .sort(function (a, b) { return String((s.items[a.id] || {}).last || "").localeCompare(String((s.items[b.id] || {}).last || "")) || a.id - b.id; })
+      .slice(0, QUIZ_PER_DAY - ids.length).forEach(function (q) { ids.push(q.id); });
+  }
+  ids.sort(function (a, b) { return quizHash(today + "#" + a) - quizHash(today + "#" + b); });
+  day = { ids: ids, review: review, answers: {} };
+  s.days[today] = day;
+  quizSave(s);
+  return { store: s, day: day, today: today };
+}
+function quizAnswered(day) { return day.ids.filter(function (id) { return day.answers[id] !== undefined; }); }
+function quizRightCount(day) {
+  return day.ids.filter(function (id) { const q = quizById(id); return q && day.answers[id] === q.answer; }).length;
+}
+function quizAnswer(id, choice) {
+  const t = quizToday();
+  if (t.day.answers[id] !== undefined) return;
+  const q = quizById(id);
+  if (!q) return;
+  const ok = choice === q.answer;
+  t.day.answers[id] = choice;
+  const it = t.store.items[id] || { streak: 0, right: 0, wrong: 0 };
+  if (ok) {
+    it.right += 1;
+    it.streak += 1;
+    it.due = quizAddDays(t.today, QUIZ_STEPS[Math.min(it.streak, QUIZ_STEPS.length) - 1]);
+  } else {
+    it.wrong += 1;
+    it.streak = 0;
+    it.due = quizAddDays(t.today, 1);
+  }
+  it.last = t.today;
+  t.store.items[id] = it;
+  quizSave(t.store);
+}
+function noteByKey(key) {
+  const i = String(key || "").indexOf(":");
+  const kind = key.slice(0, i), title = key.slice(i + 1);
+  return allWineNotes.find(function (n) { return n.kind === kind && n.title === title; }) || null;
+}
+function quizNoteTitle(key) { return String(key || "").slice(String(key || "").indexOf(":") + 1); }
+/* 사전 맨 위: 오늘의 퀴즈 · 퀴즈 기록 버튼 (반씩 나란히) */
+function quizButtonsHTML() {
+  if (quizQuestions().length === 0) return "";
+  const t = quizToday();
+  const n = quizAnswered(t.day).length;
+  const total = t.day.ids.length;
+  const sub = n === 0 ? total + "문제" : n < total ? "이어서 풀기 " + n + " / " + total : quizRightCount(t.day) + " / " + total + " 맞음";
+  let solved = 0;
+  Object.keys(t.store.days).forEach(function (k) { solved += Object.keys(t.store.days[k].answers || {}).length; });
+  return '<div class="quiz-buttons">'
+    + '<button type="button" class="quiz-btn" data-action="quiz-open"><strong>오늘의 퀴즈</strong><span>' + esc(sub) + "</span></button>"
+    + '<button type="button" class="quiz-btn" data-action="quiz-record"><strong>퀴즈 기록</strong><span>' + (solved ? "푼 문제 " + solved : "아직 없음") + "</span></button>"
+    + "</div>";
+}
+function openQuiz(mode) {
+  quizOpen = mode;
+  if (mode === "play") {
+    const t = quizToday();
+    const first = t.day.ids.findIndex(function (id) { return t.day.answers[id] === undefined; });
+    quizPos = first === -1 ? t.day.ids.length : first;
+  }
+  pushLayer();
+  renderQuizSheet(true);
+}
+function closeQuizDom() {
+  const el = document.getElementById("quiz-sheet");
+  if (el) el.remove();
+  document.body.style.overflow = "";
+  quizOpen = null;
+}
+/* 닫기 버튼 · Esc: 창을 연 기록을 한 칸 되돌린다(popstate가 창을 닫는다) */
+function requestQuizClose() { popLayer(function () { closeQuizDom(); render({ keepScroll: true }); }); }
+function renderQuizSheet(fresh) {
+  let el = document.getElementById("quiz-sheet");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "quiz-sheet";
+    el.className = "quiz-sheet";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.addEventListener("click", onQuizClick);
+    document.body.appendChild(el);
+    document.body.style.overflow = "hidden";
+  }
+  el.setAttribute("aria-label", quizOpen === "record" ? "퀴즈 기록" : "오늘의 퀴즈");
+  el.innerHTML = '<div class="quiz-inner">' + (quizOpen === "record" ? quizRecordHTML() : quizPlayHTML()) + "</div>";
+  if (fresh) el.scrollTop = 0;
+  const focus = el.querySelector(".quiz-close");
+  if (fresh && focus) focus.focus({ preventScroll: true });
+}
+function quizBarHTML(title, extra) {
+  return '<div class="quiz-bar"><h2>' + esc(title) + "</h2>" + (extra ? '<span class="quiz-count">' + extra + "</span>" : "")
+    + '<button type="button" class="quiz-close" data-q="close">닫기</button></div>';
+}
+function quizTypeLabel(q) { return q.type === "blank" ? "빈칸 채우기" : "어느 " + QUIZ_KIND[q.note.split(":")[0]] + "일까요"; }
+/* 문제 하나: 답을 고르기 전에는 출처(어느 노트 글인지)를 보이지 않는다 */
+function quizQuestionHTML(q, chosen, isReview) {
+  const answered = chosen !== undefined;
+  const src = noteByKey(q.note);
+  let html = '<article class="quiz-card">'
+    + '<div class="quiz-meta"><span>퀴즈 ' + q.id + "번</span><span>" + esc(quizTypeLabel(q)) + "</span>"
+    + (isReview ? '<span class="quiz-badge">복습</span>' : "") + "</div>";
+  if (q.type === "blank") {
+    const parts = q.text.split("____");
+    html += '<p class="quiz-ask">빈칸에 들어갈 말은 무엇일까요?</p>'
+      + '<p class="quiz-context">' + esc(quizNoteTitle(q.note)) + " 노트 · " + esc(q.item) + "</p>"
+      + '<p class="quiz-text">' + esc(parts[0]) + '<span class="quiz-blank">' + (answered ? esc(q.answer) : '<span class="sr-only">빈칸</span>') + "</span>" + esc(parts[1] || "") + "</p>";
+  } else {
+    html += '<p class="quiz-ask">이 설명은 어느 ' + QUIZ_KIND[q.note.split(":")[0]] + "일까요?</p>"
+      + '<p class="quiz-text quiz-quote">' + esc(q.text) + "</p>";
+  }
+  html += '<div class="quiz-options" role="group" aria-label="보기">';
+  q.options.forEach(function (o) {
+    let cls = "quiz-option", mark = "";
+    if (answered) {
+      cls += o === q.answer ? " is-right" : " is-wrong";
+      mark = o === q.answer ? '<span class="quiz-mark" aria-hidden="true">✓</span>' : "";
+    }
+    const mine = answered && o === chosen ? '<span class="quiz-mine">고른 답</span>' : "";
+    html += '<button type="button" class="' + cls + '" data-q="choose" data-choice="' + esc(o) + '"' + (answered ? ' aria-disabled="true"' : "") + ">"
+      + mark + '<span class="quiz-option-text">' + esc(o) + "</span>" + mine
+      + (answered ? '<span class="sr-only">' + (o === q.answer ? " 정답" : " 오답") + "</span>" : "") + "</button>";
+  });
+  html += "</div>";
+  if (answered) {
+    const ok = chosen === q.answer;
+    html += '<p class="quiz-result">' + (ok ? "✓ 맞았어요." : "✗ 틀렸어요. 답은 " + esc(q.answer) + (hasBatchim(q.answer) ? "이에요." : "예요.")) + "</p>";
+    html += '<div class="quiz-whys">';
+    q.options.forEach(function (o, i) {
+      const e = q.explain[i] || {};
+      const right = o === q.answer;
+      let lead;
+      if (q.type === "blank") {
+        lead = right ? esc(quizNoteTitle(q.note)) + " 노트의 " + esc(q.item) + " 항목에 이렇게 적혀 있어요."
+          : esc(quizNoteTitle(q.note)) + " 노트에는 " + esc(o) + josa(o, "이", "가") + " 나오지 않아요. " + esc(o) + josa(o, "은", "는") + " 이런 " + QUIZ_KIND[q.answerKind] + "예요.";
+      } else {
+        lead = right ? "문제의 설명은 " + esc(o) + " 노트의 " + esc(e.item) + " 그대로예요."
+          : esc(o) + " 노트의 " + esc(e.item) + josa(e.item || "", "은", "는") + " 문제와 다른 내용이에요.";
+      }
+      html += '<section class="quiz-why' + (right ? " is-right" : "") + '"><h3>' + (right ? "✓ " : "✗ ") + esc(o) + "</h3>"
+        + "<p>" + lead + "</p><blockquote>" + esc(e.quote || "") + "</blockquote>"
+        + '<button type="button" class="quiz-src" data-q="note" data-note="' + esc(e.note || "") + '">출처: ' + esc(QUIZ_KIND[(e.note || "").split(":")[0]] || "") + " · " + esc(quizNoteTitle(e.note)) + " · " + esc(e.item || "") + " ›</button></section>";
+    });
+    html += "</div>";
+  }
+  return html + "</article>";
+}
+function hasBatchim(word) {
+  const ch = String(word).trim().slice(-1);
+  const code = ch.charCodeAt(0) - 0xac00;
+  return code >= 0 && code <= 11171 && code % 28 !== 0;
+}
+function josa(word, withB, withoutB) { return hasBatchim(word) ? withB : withoutB; }
+function quizPlayHTML() {
+  const t = quizToday();
+  const total = t.day.ids.length;
+  if (quizPos >= total) {
+    const right = quizRightCount(t.day);
+    let html = quizBarHTML("오늘의 퀴즈", "") + '<section class="quiz-card quiz-done"><p class="quiz-score">' + right + " / " + total + ' 맞음</p><p class="quiz-sub">오늘 퀴즈를 다 풀었어요. 내일 새 문제가 나와요.</p>'
+      + '<div class="quiz-list">';
+    t.day.ids.forEach(function (id, i) {
+      const q = quizById(id);
+      const ok = t.day.answers[id] === q.answer;
+      html += '<button type="button" class="quiz-row" data-q="goto" data-pos="' + i + '"><span class="quiz-row-mark">' + (ok ? "✓" : "✗") + '</span><span>퀴즈 ' + q.id + "번 · " + esc(quizRowLabel(q)) + "</span></button>";
+    });
+    return html + '</div><button type="button" class="quiz-next" data-q="record">퀴즈 기록 보기</button></section>';
+  }
+  const id = t.day.ids[quizPos];
+  const q = quizById(id);
+  const chosen = t.day.answers[id];
+  let html = quizBarHTML("오늘의 퀴즈", (quizPos + 1) + " / " + total) + quizQuestionHTML(q, chosen, t.day.review.indexOf(id) !== -1);
+  if (chosen !== undefined) {
+    html += '<button type="button" class="quiz-next" data-q="next">' + (quizPos + 1 < total ? "다음 문제" : "결과 보기") + "</button>";
+  }
+  return html;
+}
+function quizRowLabel(q) {
+  return q.type === "blank" ? quizNoteTitle(q.note) + " · " + q.item + " 빈칸 (답: " + q.answer + ")" : "어느 " + QUIZ_KIND[q.note.split(":")[0]] + " (답: " + q.answer + ")";
+}
+/* 퀴즈 기록: 맞힌 수 · 비율(10문제부터) · 갈래별 · 많이 틀린 단원 · 날짜별 · 틀린 문제 */
+function quizRecordHTML() {
+  const s = quizStore();
+  const today = localDateKey(new Date());
+  const attempts = [];
+  Object.keys(s.days).sort().forEach(function (date) {
+    const day = s.days[date];
+    Object.keys(day.answers || {}).forEach(function (id) {
+      const q = quizById(id);
+      if (q) attempts.push({ date: date, q: q, ok: day.answers[id] === q.answer });
+    });
+  });
+  const right = attempts.filter(function (a) { return a.ok; }).length;
+  let html = quizBarHTML("퀴즈 기록", "")
+    + '<section class="quiz-card"><div class="quiz-stats">'
+    + '<div><strong>' + attempts.length + "</strong><span>푼 문제</span></div>"
+    + '<div><strong>' + right + "</strong><span>맞힌 문제</span></div>"
+    + '<div><strong>' + (attempts.length - right) + "</strong><span>틀린 문제</span></div></div>";
+  const pct = function (list) {
+    if (list.length === 0) return "–";
+    return Math.round(list.filter(function (a) { return a.ok; }).length / list.length * 100) + "%";
+  };
+  if (attempts.length < 10) {
+    html += '<p class="quiz-sub">맞힌 비율은 10문제를 푼 뒤부터 보여 드려요. 지금 ' + attempts.length + "문제를 풀었어요.</p></section>";
+  } else {
+    const d7 = quizAddDays(today, -6), d14 = quizAddDays(today, -13);
+    const recent = attempts.filter(function (a) { return a.date >= d7; });
+    const before = attempts.filter(function (a) { return a.date >= d14 && a.date < d7; });
+    html += '<h3 class="quiz-h">맞힌 비율</h3><dl class="wine-facts quiz-facts">'
+      + factHTML("전체", pct(attempts) + " (" + attempts.length + "문제)")
+      + factHTML("최근 7일", pct(recent) + (recent.length ? " (" + recent.length + "문제)" : ""))
+      + factHTML("그 전 7일", pct(before) + (before.length ? " (" + before.length + "문제)" : "")) + "</dl>";
+    html += '<h3 class="quiz-h">갈래별 맞힌 비율</h3><dl class="wine-facts quiz-facts">';
+    ["varieties", "regions", "basics"].forEach(function (kind) {
+      const list = attempts.filter(function (a) { return quizAnswerKind(a.q) === kind; });
+      if (list.length) html += factHTML(QUIZ_KIND[kind], pct(list) + " (" + list.length + "문제)");
+    });
+    html += "</dl>";
+    const wrongBy = {};
+    attempts.forEach(function (a) {
+      if (a.ok) return;
+      const unit = quizUnit(a.q);
+      wrongBy[unit] = (wrongBy[unit] || 0) + 1;
+    });
+    const units = Object.keys(wrongBy).sort(function (a, b) { return wrongBy[b] - wrongBy[a]; }).slice(0, 3);
+    if (units.length) {
+      html += '<h3 class="quiz-h">많이 틀린 단원</h3><dl class="wine-facts quiz-facts">'
+        + units.map(function (u) { return factHTML(u.split(" · ")[0], esc(u.split(" · ").slice(1).join(" · ") || u) + " · " + wrongBy[u] + "문제"); }).join("") + "</dl>";
+    }
+    html += "</section>";
+  }
+  const days = Object.keys(s.days).filter(function (d) { return Object.keys(s.days[d].answers || {}).length > 0; }).sort().reverse();
+  if (days.length) {
+    html += '<section class="quiz-card"><h3 class="quiz-h quiz-h-first">날짜별 지난 퀴즈</h3><div class="quiz-list">';
+    days.forEach(function (date) {
+      const day = s.days[date];
+      const done = Object.keys(day.answers).length;
+      const ok = day.ids.filter(function (id) { const q = quizById(id); return q && day.answers[id] === q.answer; }).length;
+      const open = quizDayOpen === date;
+      const p = date.split("-");
+      html += '<button type="button" class="quiz-row quiz-day" data-q="day" data-date="' + date + '" aria-expanded="' + open + '"><span>' + Number(p[1]) + "월 " + Number(p[2]) + "일" + (date === today ? " (오늘)" : "") + '</span><span class="quiz-day-score">' + ok + " / " + done + " 맞음</span><span class=\"fold-sign\">" + (open ? ICON_MINUS : ICON_PLUS) + "</span></button>";
+      if (open) {
+        day.ids.forEach(function (id) {
+          const q = quizById(id);
+          if (!q || day.answers[id] === undefined) return;
+          html += '<button type="button" class="quiz-row quiz-sub-row" data-q="note" data-note="' + esc(q.note) + '"><span class="quiz-row-mark">' + (day.answers[id] === q.answer ? "✓" : "✗") + "</span><span>퀴즈 " + q.id + "번 · " + esc(quizRowLabel(q)) + "</span></button>";
+        });
+      }
+    });
+    html += "</div></section>";
+  }
+  const wrongNow = quizQuestions().filter(function (q) { const it = s.items[q.id]; return it && it.wrong > 0 && it.streak === 0; });
+  if (wrongNow.length) {
+    html += '<section class="quiz-card"><h3 class="quiz-h quiz-h-first">틀린 문제</h3><div class="quiz-list">';
+    wrongNow.forEach(function (q) {
+      html += '<button type="button" class="quiz-row" data-q="note" data-note="' + esc(q.note) + '"><span class="quiz-row-mark">✗</span><span>퀴즈 ' + q.id + "번 · " + esc(quizRowLabel(q)) + "</span></button>";
+    });
+    html += "</div></section>";
+  }
+  return html;
+}
+function quizAnswerKind(q) { return q.type === "blank" ? q.answerKind : q.note.split(":")[0]; }
+/* 단원: 문제에서 묻는 노트의 갈래 · 묶음 (품종 · 레드, 산지 · 프랑스, 개념 · 맛과 향) */
+function quizUnit(q) {
+  const kind = quizAnswerKind(q);
+  const note = noteByKey(kind + ":" + q.answer);
+  return QUIZ_KIND[kind] + " · " + (note && note.group ? note.group : q.answer);
+}
+/* 퀴즈 창에서 노트로: 창을 닫고 사전의 그 노트를 연다. 뒤로 가면 풀던 창이 그대로 다시 열린다 */
+function quizGoNote(key) {
+  const note = noteByKey(key);
+  if (!note) return;
+  quizReturn = { mode: quizOpen, pos: quizPos };
+  closeQuizDom();
+  view = "collection";
+  tabScroll[activeTab] = window.scrollY;
+  activeTab = "notes";
+  notesKind = note.kind;
+  searchText = "";
+  notesGroupBy[note.kind] = note.kind === "basics" ? note.group || "all" : "all";
+  notesOpenId = note.id;
+  pendingScroll = 1;
+  render({ restoreScroll: true });
+  window.setTimeout(function () {
+    const el = document.getElementById("note-" + note.id);
+    if (el) el.scrollIntoView({ block: "start" });
+  }, 60);
+}
+function onQuizClick(event) {
+  const target = event.target.closest("[data-q]");
+  if (!target) return;
+  const what = target.getAttribute("data-q");
+  if (what === "close") requestQuizClose();
+  else if (what === "choose") {
+    if (target.getAttribute("aria-disabled") === "true") return;
+    const t = quizToday();
+    quizAnswer(t.day.ids[quizPos], target.getAttribute("data-choice"));
+    renderQuizSheet(false);
+  } else if (what === "next") {
+    quizPos += 1;
+    renderQuizSheet(true);
+  } else if (what === "goto") {
+    quizPos = Number(target.getAttribute("data-pos"));
+    renderQuizSheet(true);
+  } else if (what === "record") {
+    quizOpen = "record";
+    renderQuizSheet(true);
+  } else if (what === "day") {
+    const date = target.getAttribute("data-date");
+    quizDayOpen = quizDayOpen === date ? null : date;
+    renderQuizSheet(false);
+  } else if (what === "note") quizGoNote(target.getAttribute("data-note"));
+}
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && quizOpen && !lightboxOpen) requestQuizClose();
+});
 
 /* ================= bottle photo lightbox ================= */
 /* Tap the detail photo to see it full-screen; pinch zooms, one finger pans once zoomed */
@@ -2438,7 +2879,7 @@ function notesBodyHTML() {
     return '<div class="fold-card"><div class="no-results"><p>노트를 불러오지 못했습니다.</p>'
       + '<button class="text-button" data-action="retry-load">다시 시도</button></div></div>';
   }
-  return todayCardHTML()
+  return quizButtonsHTML() + todayCardHTML()
     + '<div class="notes-kinds" id="notes-kinds" role="group" aria-label="사전 묶음">' + notesKindsHTML() + "</div>"
     + '<section class="notes-results" id="notes-results">' + notesResultsHTML() + "</section>";
 }
@@ -2938,6 +3379,17 @@ function requestClose() {
 window.addEventListener("popstate", function () {
   if (ignoreNextPop) { ignoreNextPop = false; return; }
   historyDepth = Math.max(0, historyDepth - 1);
+  if (quizOpen) { closeQuizDom(); render({ keepScroll: true }); return; }
+  if (quizReturn) {
+    /* 퀴즈 창에서 노트로 갔다가 뒤로: 풀던 창을 그대로 다시 연다 */
+    const back = quizReturn;
+    quizReturn = null;
+    quizOpen = back.mode;
+    quizPos = back.pos;
+    pushLayer();
+    renderQuizSheet(true);
+    return;
+  }
   if (view === "form") {
     if (!confirmDiscard()) { pushLayer(); return; }
     closeForm();
@@ -3005,6 +3457,7 @@ function closeForm() {
 function openWineNote(noteId) {
   const note = allWineNotes.find(function (n) { return n.id === noteId; });
   if (!note) return;
+  quizReturn = null;
   dropLayers(historyDepth);
   pendingScroll = 1;
   formMode = null;
@@ -3163,6 +3616,7 @@ appEl.addEventListener("click", function (event) {
   else if (action === "revert-wine") revertSelected();
   else if (action === "tab") {
     const tab = target.getAttribute("data-tab");
+    if (quizReturn) { quizReturn = null; dropLayers(historyDepth); }
     if (tab !== activeTab) {
       tabScroll[activeTab] = window.scrollY;
       if (isWineTab(activeTab)) typeFilterBy[activeTab] = typeFilter;
@@ -3178,6 +3632,8 @@ appEl.addEventListener("click", function (event) {
   else if (action === "clear-search") { searchText = ""; render({ keepScroll: true }); }
   else if (action === "reset-filters") { searchText = ""; typeFilter = "all"; render({ keepScroll: true }); }
   else if (action === "today-next") { todayOffset += 1; render({ keepScroll: true }); }
+  else if (action === "quiz-open") openQuiz("play");
+  else if (action === "quiz-record") openQuiz("record");
   else if (action === "toggle-today") { todayOpen = !todayOpen; render({ keepScroll: true }); }
   else if (action === "note-group") {
     notesKind = target.getAttribute("data-kind") || notesKind;
