@@ -3695,7 +3695,9 @@ function endPull() {
   else setPull(0, "");
 }
 window.addEventListener("touchstart", function (event) {
-  pullStart = event.touches.length === 1 && window.scrollY <= 1 && pullEl.dataset.state !== "loading" ? event.touches[0].clientY : null;
+  /* 퀴즈 창 · 사진 크게 보기 안에서 당기면 그 창만 스크롤한다(페이지를 새로 불러 창이 닫히지 않게) */
+  const inOverlay = event.target && event.target.closest && event.target.closest("#quiz-sheet, .lightbox");
+  pullStart = !inOverlay && event.touches.length === 1 && window.scrollY <= 1 && pullEl.dataset.state !== "loading" ? event.touches[0].clientY : null;
 }, { passive: true });
 window.addEventListener("touchmove", function (event) {
   if (pullStart === null) return;
