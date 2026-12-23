@@ -3754,11 +3754,13 @@
   },
   "basics:마리아주": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Cheverny_wine_and_mussles_food_pairing.jpg/500px-Cheverny_wine_and_mussles_food_pairing.jpg",
-   "credit": "Petra de Boevere, CC BY 2.0"
+   "credit": "Petra de Boevere, CC BY 2.0",
+   "focus": "60% 40%"
   },
   "basics:브리딩·에어링": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Pouring_wine_into_decanter.jpg/500px-Pouring_wine_into_decanter.jpg",
-   "credit": "atl10trader, CC BY 2.0"
+   "credit": "atl10trader, CC BY 2.0",
+   "focus": "90% 50%"
   },
   "basics:샴페인": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Champagne_glass_flower_stem_shape.jpg/500px-Champagne_glass_flower_stem_shape.jpg",
@@ -3782,7 +3784,8 @@
   },
   "basics:주정강화 와인": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Port_wine.jpg/500px-Port_wine.jpg",
-   "credit": "Jon Sullivan, Public domain"
+   "credit": "Jon Sullivan, Public domain",
+   "focus": "78% 50%"
   },
   "basics:침전물·주석산": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Tartrate_on_cork.jpg/500px-Tartrate_on_cork.jpg",
@@ -3790,7 +3793,8 @@
   },
   "basics:코르크스크루": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Corkscrews_December_2014-1.jpg/500px-Corkscrews_December_2014-1.jpg",
-   "credit": "Alvesgaspar, CC BY-SA 4.0"
+   "credit": "Alvesgaspar, CC BY-SA 4.0",
+   "focus": "78% 50%"
   },
   "basics:테루아": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Soil_Variations_-_Terroir_Explained_%284486553374%29.jpg/500px-Soil_Variations_-_Terroir_Explained_%284486553374%29.jpg",
@@ -3842,7 +3846,8 @@
   },
   "regions:마가렛 리버": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/2016_Margaret_River_Australia._Watershed_vineyard.jpg/500px-2016_Margaret_River_Australia._Watershed_vineyard.jpg",
-   "credit": "Lasthib, CC BY-SA 4.0"
+   "credit": "Lasthib, CC BY-SA 4.0",
+   "focus": "78% 50%"
   },
   "regions:마데이라": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Vineyards_in_Madeira.jpg/500px-Vineyards_in_Madeira.jpg",
@@ -3850,7 +3855,8 @@
   },
   "regions:마이포 밸리": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Concha_Y_Toro.jpg/500px-Concha_Y_Toro.jpg",
-   "credit": "MattStabile01 at English Wikipedia, Public domain"
+   "credit": "MattStabile01 at English Wikipedia, Public domain",
+   "focus": "14% 50%"
   },
   "regions:말버러": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Marlborough_vineyard.jpg/500px-Marlborough_vineyard.jpg",
@@ -3894,19 +3900,24 @@
   },
   "regions:북부 론": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Terrasse_de_C%C3%B4te_R%C3%B4tie_en_hiver.jpg/500px-Terrasse_de_C%C3%B4te_R%C3%B4tie_en_hiver.jpg",
-   "credit": "Karen, CC BY 2.0"
+   "credit": "Karen, CC BY 2.0",
+   "focus": "26% 50%"
   },
   "regions:비뉴 베르드": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Minho_Vinho_Verde_Vineyards.jpg/500px-Minho_Vinho_Verde_Vineyards.jpg",
    "credit": "alexandra vale, CC BY 2.0"
+  },
+  "regions:사모스": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%27Liastos%27_Traditional_straw_wine_in_Greece.jpg/500px-%27Liastos%27_Traditional_straw_wine_in_Greece.jpg",
+   "credit": "Tim Clarke01, CC BY-SA 4.0"
   },
   "regions:생테밀리옹·포므롤": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Saint-%C3%89milion_vineyards.JPG/500px-Saint-%C3%89milion_vineyards.JPG",
    "credit": "BrokenSphere, CC BY 3.0"
   },
   "regions:샤블리": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Chablis_Grand_Cru_vineyards.jpg/500px-Chablis_Grand_Cru_vineyards.jpg",
-   "credit": "CocktailSteward, CC BY 3.0"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Grapevines_in_Chablis.jpg/500px-Grapevines_in_Chablis.jpg",
+   "credit": "Peter, CC BY 2.0"
   },
   "regions:샹파뉴": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Vineyards_of_Champagne.jpg/500px-Vineyards_of_Champagne.jpg",
@@ -3917,8 +3928,9 @@
    "credit": "Nicolás Navarrete Carrasco, CC BY 3.0"
   },
   "regions:소노마 카운티": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Jacuzzi_Family_Vineyards_%26_Winery%2C_Sonoma_Valley%2C_California%2C_USA_17.jpg/500px-Jacuzzi_Family_Vineyards_%26_Winery%2C_Sonoma_Valley%2C_California%2C_USA_17.jpg",
-   "credit": "Jim G from Silicon Valley, CA, USA, CC BY 2.0"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Bedrock_Vineyard_in_Sonoma_Valley_California.jpg/500px-Bedrock_Vineyard_in_Sonoma_Valley_California.jpg",
+   "credit": "Treephoto, CC BY-SA 4.0",
+   "focus": "62% 50%"
   },
   "regions:소아베": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Wijngaard_soave.jpg/500px-Wijngaard_soave.jpg",
@@ -3940,6 +3952,10 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/CSIRO_ScienceImage_4093_Grapevines_in_the_Adelaide_Hills_South_Australia_1992.jpg/500px-CSIRO_ScienceImage_4093_Grapevines_in_the_Adelaide_Hills_South_Australia_1992.jpg",
    "credit": "John Coppi, CSIRO, CC BY 3.0"
   },
+  "regions:엠포르다": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Espolla_2011_03.jpg/500px-Espolla_2011_03.jpg",
+   "credit": "Bertrand GRONDIN, CC BY-SA 3.0"
+  },
   "regions:윌라멧 밸리": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Vineyard_in_Willamette_Valley.jpg/500px-Vineyard_in_Willamette_Valley.jpg",
    "credit": "David Burn, CC BY-SA 2.0"
@@ -3958,7 +3974,8 @@
   },
   "regions:캄프탈": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Langenlois_Z%C3%B6bing_Heiligenstein-7020.jpg/500px-Langenlois_Z%C3%B6bing_Heiligenstein-7020.jpg",
-   "credit": "Isiwal, CC BY-SA 4.0"
+   "credit": "Isiwal, CC BY-SA 4.0",
+   "focus": "20% 50%"
   },
   "regions:코트 도르": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Saint-Aubin_%28C%C3%B4te-d%27Or%2C_Fr%29_vignoble.JPG/500px-Saint-Aubin_%28C%C3%B4te-d%27Or%2C_Fr%29_vignoble.JPG",
@@ -3970,7 +3987,8 @@
   },
   "regions:콜차구아 밸리": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Vi%C3%B1a_Casa_Silva_-_Vi%C3%B1edo_Angostura_Vineyard.jpg/500px-Vi%C3%B1a_Casa_Silva_-_Vi%C3%B1edo_Angostura_Vineyard.jpg",
-   "credit": "Psommaruga, CC BY-SA 4.0"
+   "credit": "Psommaruga, CC BY-SA 4.0",
+   "focus": "75% 50%"
   },
   "regions:키안티": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Chianti_vineyards.jpg/500px-Chianti_vineyards.jpg",
@@ -4040,13 +4058,19 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Gr%C3%BCner_Veltliner_weintrauben.jpg/500px-Gr%C3%BCner_Veltliner_weintrauben.jpg",
    "credit": "Daniel Weber, CC BY 2.0"
   },
+  "varieties:그르나슈": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Grenache_noir_grapes.jpg/500px-Grenache_noir_grapes.jpg",
+   "credit": "Josh McFadden, CC BY-SA 2.0",
+   "focus": "36% 50%"
+  },
   "varieties:네비올로": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Close_up_of_Nebbiolo_cluster_in_Italy.jpg/500px-Close_up_of_Nebbiolo_cluster_in_Italy.jpg",
    "credit": "Hanna, CC BY 2.0"
   },
   "varieties:로레이루": {
    "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Loureiro.jpg",
-   "credit": "Wines of Portugal, i.V. Marie-Luise Bächle, CC BY 3.0"
+   "credit": "Wines of Portugal, i.V. Marie-Luise Bächle, CC BY 3.0",
+   "focus": "12% 50%"
   },
   "varieties:리슬링": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Riesling_Grapes.jpg/500px-Riesling_Grapes.jpg",
@@ -4062,7 +4086,8 @@
   },
   "varieties:메를로": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Merlot_grapes_in_Bourg_vineyard.jpg/500px-Merlot_grapes_in_Bourg_vineyard.jpg",
-   "credit": "michael clarke stuff, CC BY-SA 2.0"
+   "credit": "michael clarke stuff, CC BY-SA 2.0",
+   "focus": "24% 50%"
   },
   "varieties:모스카토": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Moscato_Bianco_grapes.jpg/500px-Moscato_Bianco_grapes.jpg",
@@ -4077,8 +4102,8 @@
    "credit": "Agne27, CC BY-SA 3.0"
   },
   "varieties:베르디키오": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Photo_Bunches_of_Verdicchio_grapes_1958_-_Touring_Club_Italiano_2.2685.jpg/500px-Photo_Bunches_of_Verdicchio_grapes_1958_-_Touring_Club_Italiano_2.2685.jpg",
-   "credit": "Unknown author, CC BY-SA 4.0"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/VIVC12963_VERDICCHIO_BIANCO_Cluster_in_the_field_17400.jpg/500px-VIVC12963_VERDICCHIO_BIANCO_Cluster_in_the_field_17400.jpg",
+   "credit": "Ursula Brühl, Julius Kühn-Institut (JKI), CC BY-SA 4.0"
   },
   "varieties:비오니에": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Viognier_grape_cluster.JPG/500px-Viognier_grape_cluster.JPG",
@@ -4097,12 +4122,14 @@
    "credit": "Agne27, CC BY-SA 3.0"
   },
   "varieties:샤렐로": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Gotim_de_xarel%C2%B7lo_vermell.jpg/500px-Gotim_de_xarel%C2%B7lo_vermell.jpg",
-   "credit": "Àngela Llop., CC BY-SA 2.0"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Xarel_lo_Cava_grapes.jpg/500px-Xarel_lo_Cava_grapes.jpg",
+   "credit": "batega, CC BY 2.0",
+   "focus": "45% 50%"
   },
   "varieties:샤르도네": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/CSIRO_ScienceImage_1961_Chardonnay_grapes_at_the_Main_Ridge_Estate.jpg/500px-CSIRO_ScienceImage_1961_Chardonnay_grapes_at_the_Main_Ridge_Estate.jpg",
-   "credit": "CSIRO, CC BY 3.0"
+   "credit": "CSIRO, CC BY 3.0",
+   "focus": "40% 50%"
   },
   "varieties:세미용": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Semillon_grapes.jpg/500px-Semillon_grapes.jpg",
@@ -4113,12 +4140,14 @@
    "credit": "Nathan, CC BY-SA 2.0"
   },
   "varieties:쉬라": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Syrah_Grapes_on_the_Vine.jpg/500px-Syrah_Grapes_on_the_Vine.jpg",
-   "credit": "U.S. Geological Survey, CC0"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Syrah_grapes_at_Hahn_vineyard.jpg/500px-Syrah_grapes_at_Hahn_vineyard.jpg",
+   "credit": "Hahn Family Wines, CC BY 2.0",
+   "focus": "48% 50%"
   },
   "varieties:쉬라즈": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Syrah_Grapes_on_the_Vine.jpg/500px-Syrah_Grapes_on_the_Vine.jpg",
-   "credit": "U.S. Geological Survey, CC0"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Schubert_Estate_Shiraz_grape.jpg/500px-Schubert_Estate_Shiraz_grape.jpg",
+   "credit": "Schubert Estate, CC BY-SA 4.0",
+   "focus": "35% 70%"
   },
   "varieties:슈냉 블랑": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Rochecorbon_-_Vignoble_-_02.jpg/500px-Rochecorbon_-_Vignoble_-_02.jpg",
@@ -4126,7 +4155,8 @@
   },
   "varieties:아린투": {
    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Arinto.jpg",
-   "credit": "Wines of Portugal, i.V. Marie-Luise Bächle, CC BY 3.0"
+   "credit": "Wines of Portugal, i.V. Marie-Luise Bächle, CC BY 3.0",
+   "focus": "12% 50%"
   },
   "varieties:알바리뇨": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Buena_uva%2Cbuen_albari%C3%B1o_%28pre-veraison%29.jpg/500px-Buena_uva%2Cbuen_albari%C3%B1o_%28pre-veraison%29.jpg",
@@ -4138,15 +4168,23 @@
   },
   "varieties:카르메네르": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Carmenere_grapes.jpg/500px-Carmenere_grapes.jpg",
-   "credit": "Simon-sake at Dutch Wikipedia, CC BY-SA 3.0"
+   "credit": "Simon-sake at Dutch Wikipedia, CC BY-SA 3.0",
+   "focus": "36% 50%"
+  },
+  "varieties:카리냥": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Carignan.jpg/500px-Carignan.jpg",
+   "credit": "Pancrat, CC BY-SA 3.0",
+   "focus": "80% 50%"
   },
   "varieties:카베르네 소비뇽": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cabernet_Sauvignon_grapes_at_Opus_One%2C_Napa_Valley%2C_California%2C_USA.jpg/500px-Cabernet_Sauvignon_grapes_at_Opus_One%2C_Napa_Valley%2C_California%2C_USA.jpg",
-   "credit": "Lyn Gateley, CC BY 2.0"
+   "credit": "Lyn Gateley, CC BY 2.0",
+   "focus": "78% 50%"
   },
   "varieties:카베르네 프랑": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Cabernet_Franc%2C_Hippard_Ranch_Etiwanda%2C_Cucamonga_Valley.jpg/500px-Cabernet_Franc%2C_Hippard_Ranch_Etiwanda%2C_Cucamonga_Valley.jpg",
-   "credit": "Ginoffvine, CC BY-SA 4.0"
+   "credit": "Ginoffvine, CC BY-SA 4.0",
+   "focus": "62% 50%"
   },
   "varieties:콜롱바르": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Suisun_Valley_grapes.jpg/500px-Suisun_Valley_grapes.jpg",
@@ -4154,11 +4192,13 @@
   },
   "varieties:템프라니요": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Tempranillo_vine_with_grape_clusters.jpg/500px-Tempranillo_vine_with_grape_clusters.jpg",
-   "credit": "Fabio Ingrosso, CC BY 2.0"
+   "credit": "Fabio Ingrosso, CC BY 2.0",
+   "focus": "66% 12%"
   },
   "varieties:투리가 나시오날": {
    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Touriga_Nacional.jpg",
-   "credit": "Wines of Portugal, i. V. Marie-Luise Bächle, CC BY 3.0"
+   "credit": "Wines of Portugal, i. V. Marie-Luise Bächle, CC BY 3.0",
+   "focus": "6% 50%"
   },
   "varieties:트라자두라": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Racimos_de_Treixadura.jpg/500px-Racimos_de_Treixadura.jpg",
@@ -4174,11 +4214,13 @@
   },
   "varieties:페르낭 피레스": {
    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Fernao_Pires.jpg",
-   "credit": "Wines of Portugal, i.V. Marie-Luise Bächle, CC BY 3.0"
+   "credit": "Wines of Portugal, i.V. Marie-Luise Bächle, CC BY 3.0",
+   "focus": "20% 50%"
   },
   "varieties:푸르민트": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Furmint_grape_cluster.jpg/500px-Furmint_grape_cluster.jpg",
-   "credit": "Andrs.kovacs, CC BY-SA 3.0"
+   "credit": "Andrs.kovacs, CC BY-SA 3.0",
+   "focus": "82% 50%"
   },
   "varieties:프리미티보": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Primitivo_2.jpg/500px-Primitivo_2.jpg",
@@ -4190,11 +4232,16 @@
   },
   "varieties:피노 누아": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Pinot_Noir_Grapes_Ripening.jpg/500px-Pinot_Noir_Grapes_Ripening.jpg",
-   "credit": "Benovia Winery, CC BY-SA 3.0"
+   "credit": "Benovia Winery, CC BY-SA 3.0",
+   "focus": "16% 50%"
   },
   "varieties:피노 뫼니에": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Pinot_Meunier.jpg/500px-Pinot_Meunier.jpg",
    "credit": "BerndtF at German Wikipedia, Public domain"
+  },
+  "varieties:피노 블랑": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Wei%C3%9Fburgunder_Traube_P1120164.jpg/500px-Wei%C3%9Fburgunder_Traube_P1120164.jpg",
+   "credit": "Fischer.H, CC BY-SA 4.0"
   },
   "varieties:피노타지": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/VIVC9286_PINOTAGE_Full_plant_3638.jpg/500px-VIVC9286_PINOTAGE_Full_plant_3638.jpg",
