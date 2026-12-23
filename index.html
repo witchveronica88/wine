@@ -1434,7 +1434,9 @@ main.is-searching #tab-body > .fold-card:first-child { margin-top: 16px; }
   .pane-head.is-today { padding-top: 0; }
   .pane-head h2 { margin: 0; font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; }
   .pane-head p { margin: 2px 0 0; color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-s); }
-  .pane-empty { margin: 0; padding: 48px var(--card-pad); color: var(--dim); font-size: var(--fs-m); line-height: var(--lh-m); text-align: center; }
+  .split:not(:has(.detail-pane)) { grid-template-columns: minmax(0, 1fr); }
+  /* 고른 와인은 늘 하나 있으니 접는 표시를 두지 않는다(사전은 접으면 오늘의 와인 상식이 나오니 그대로) */
+  .split .wine-row .fold-sign, .is-searching .split .note-item > .fold-row .fold-sign { display: none; }
 }
     
 /* 보관 목록: 병 사진을 크게(휴대폰 80×112, 태블릿 96×134). 펼친 줄은 위에 붙는 제목이 너무 높지 않게 원래 크기 */
@@ -1924,7 +1926,8 @@ function loadData() {
       }
     } catch (e) {}
     if (location.search) history.replaceState(history.state, "", location.pathname);
-    render({ restoreScroll: true });
+    if (history.state && history.state.app) showState(history.state.app);
+    else render({ restoreScroll: true });
     checkForNewVersion();
     fetchJSON("data/quiz.json").then(function (data) {
       quizData = data;
@@ -1967,7 +1970,7 @@ let formPhoto = null; /* null = unchanged; {photo_url, photo_thumbnail_url} = ne
 let formError = "";
 let formSaving = false;
 let formDirty = false;
-let historyDepth = 0; /* history entries pushed for open detail/form sheets */
+let historyDepth = 0; /* 떠 있는 창(퀴즈 · 수정 · 사진) 때문에 쌓은 방문 기록 수 */
 let ignoreNextPop = false;
 
 function getWine(id) { return wines.find(function (w) { return String(w.id) === String(id); }) || null; }
@@ -2111,8 +2114,9 @@ function setupPinchZoom(root) {
   if (root.closest(".wine-photo")) {
     frame.addEventListener("click", function () {
       if (root.classList.contains("is-zoomed")) return;
+      /* 넓은 화면의 오른쪽 칸에는 와인 줄이 없으니, 고른 와인의 사진이다 */
       const item = root.closest(".wine-item");
-      const wine = item ? getWine(item.id.replace("wine-", "")) : null;
+      const wine = getWine(item ? item.id.replace("wine-", "") : wineOpenId);
       if (wine && wine.photo_url) openLightbox(wine);
     });
   }
@@ -2301,6 +2305,7 @@ function openQuiz(mode) {
     const first = t.day.ids.findIndex(function (id) { return t.day.answers[id] === undefined; });
     quizPos = first === -1 ? t.day.ids.length : first;
   }
+  leaveQuizReturn();
   pushLayer();
   renderQuizSheet(true);
 }
@@ -2559,13 +2564,16 @@ function openLightbox(wine) {
   initPinchZooms(el);
   const btn = el.querySelector(".lightbox-close");
   if (btn) btn.focus();
+  pushLayer();
 }
-function closeLightbox() {
+function hideLightbox() {
   const el = document.getElementById("lightbox");
   if (el) el.remove();
   document.body.style.overflow = "";
   lightboxOpen = false;
 }
+/* 닫기 버튼 · 사진 바깥 · Esc: 창을 연 기록을 한 칸 되돌린다(popstate가 사진을 닫는다) */
+function closeLightbox() { popLayer(hideLightbox); }
 document.addEventListener("keydown", function (event) {
   if (event.key === "Escape" && lightboxOpen) closeLightbox();
 });
@@ -2606,8 +2614,33 @@ function wineOriginalName(wine) { return wine.name_ko && wine.name && wine.name 
 /* 태블릿 가로처럼 넓은 화면(1000px 이상): 왼쪽 목록 + 오른쪽 자세히(detail pane). 휴대폰 · 태블릿 세로는 그 자리에서 펼친다 */
 const wideQuery = window.matchMedia("(min-width: 1000px)");
 function isWide() { return wideQuery.matches; }
-wideQuery.addEventListener("change", function () { if (loadState === "ready") render({ keepScroll: true }); });
-/* 오른쪽 칸: 펼친 와인이나 노트를 보여 준다. 아무것도 안 펼쳤으면 사전은 오늘의 와인 상식, 나머지는 안내 한 줄 */
+wideQuery.addEventListener("change", function () {
+  if (loadState !== "ready") return;
+  if (!isWide() && firstPicked) {
+    if (wineOpenId === firstPicked) { wineOpenId = null; selectedId = null; }
+    if (notesOpenId === firstPicked) notesOpenId = null;
+  }
+  firstPicked = "";
+  render({ keepScroll: true });
+});
+/* 기록 · 보관 · 검색에서 고른 줄이 없으면 목록의 첫 줄을 골라 오른쪽 칸을 채운다(사전은 오늘의 와인 상식이 그 자리에 있다) */
+let firstPicked = ""; /* 앱이 대신 고른 줄. 좁은 화면으로 바뀌면 다시 접는다 */
+function pickFirst() {
+  const body = document.getElementById("tab-body");
+  if (!isWide() || !body || !(isWineTab(activeTab) || isSearching())) return false;
+  if (body.querySelector(".wine-tile.open, .wine-item.open, .note-item.open")) return false;
+  const row = body.querySelector('[data-action="toggle-wine"], [data-action="toggle-note"]');
+  const isWine = Boolean(row) && row.getAttribute("data-action") === "toggle-wine";
+  const had = wineOpenId || notesOpenId;
+  firstPicked = row ? row.getAttribute("data-id") : "";
+  wineOpenId = isWine ? firstPicked : null;
+  notesOpenId = row && !isWine ? firstPicked : null;
+  selectedId = wineOpenId;
+  wineOpenSections.clear();
+  detailConfirmDelete = false;
+  return Boolean(row || had);
+}
+/* 오른쪽 칸: 고른 와인이나 노트. 사전에서 고른 노트가 없으면 오늘의 와인 상식 */
 function detailPaneHTML() {
   let html = '<aside class="detail-pane" id="detail-pane" aria-label="자세히">';
   const wine = wineOpenId ? getWine(wineOpenId) : null;
@@ -2626,7 +2659,10 @@ function detailPaneHTML() {
       + (note.kind !== "basics" && note.subtitle ? '<p class="pane-meta">' + esc(note.subtitle) + "</p>" : "") + "</div>"
       + noteContentHTML(note, linkedWinesFor(note));
   } else {
-    html += todayPaneHTML() || '<p class="pane-empty">' + (isWineTab(activeTab) ? "왼쪽 목록에서 와인을 고르면 여기에 자세히 나와요." : "왼쪽 목록에서 노트를 고르면 여기에 자세히 나와요.") + "</p>";
+    /* 사전은 오늘의 와인 상식. 목록이 비었으면(결과 없는 검색, 빈 보관함) 칸을 두지 않는다 */
+    const today = todayPaneHTML();
+    if (!today) return "";
+    html += today;
   }
   return html + "</aside>";
 }
@@ -2794,13 +2830,21 @@ function searchResultsHTML() {
 function refreshSearch() {
   const body = document.getElementById("tab-body");
   if (!body) { render({ keepScroll: true }); return; }
-  body.innerHTML = isWineTab(activeTab) ? recordsBodyHTML() : notesBodyHTML();
+  const draw = function () { body.innerHTML = isWineTab(activeTab) ? recordsBodyHTML() : notesBodyHTML(); };
+  draw();
+  if (pickFirst()) draw();
   const main = appEl.querySelector("main");
   if (main) main.classList.toggle("is-searching", isSearching());
   const clear = document.getElementById("search-clear");
   if (clear) clear.hidden = !searchText;
-  const pane = document.getElementById("detail-pane");
-  if (pane) { pane.outerHTML = detailPaneHTML(); initPinchZooms(document.getElementById("detail-pane")); }
+  const split = appEl.querySelector(".split");
+  if (split) {
+    const old = document.getElementById("detail-pane");
+    if (old) old.remove();
+    split.insertAdjacentHTML("beforeend", detailPaneHTML());
+    const pane = document.getElementById("detail-pane");
+    if (pane) initPinchZooms(pane);
+  }
   centerActivePills(body);
   initPinchZooms(body);
   syncWineRowHeight();
@@ -3396,13 +3440,15 @@ function render(options) {
   const keepY = options.keepScroll ? window.scrollY : null;
 
   if (wineOpenId && !getWine(wineOpenId)) { wineOpenId = null; wineOpenSections.clear(); }
-  let html = "";
-  if (loadState !== "ready") html = stateHTML();
-  else if (view === "form") html = formHTML();
-  else html = isWineTab(activeTab) ? collectionHTML() : notesHTML();
+  const draw = function () {
+    if (loadState !== "ready") return stateHTML();
+    if (view === "form") return formHTML();
+    return isWineTab(activeTab) ? collectionHTML() : notesHTML();
+  };
   document.documentElement.setAttribute("data-tab", loadState === "ready" && view !== "form" ? activeTab : "");
   syncThemeColor();
-  appEl.innerHTML = html;
+  appEl.innerHTML = draw();
+  if (loadState === "ready" && view !== "form" && pickFirst()) appEl.innerHTML = draw();
   centerActivePills(appEl);
   initPinchZooms(appEl);
   syncWineRowHeight();
@@ -3419,9 +3465,52 @@ function render(options) {
 }
 function rememberCollectionScroll() { collectionScroll = Math.max(1, window.scrollY); }
 
-/* ---- history: the phone's back gesture closes the open sheet ---- */
+/* ---- 휴대폰 뒤로 가기 ----
+   화면을 옮길 때마다(탭, 글 속 노트 이름, 노트 속 와인, 이어서 보기) 방문 기록을 한 칸씩 쌓는다(step).
+   뒤로 가면 앞 화면의 탭 · 검색어 · 펼친 줄 · 스크롤이 그대로 돌아온다(showState).
+   위에 뜨는 창(퀴즈 · 수정 · 사진)은 따로 센다(pushLayer, historyDepth): 뒤로 가면 창만 닫힌다 */
+function here() {
+  return {
+    tab: activeTab, q: searchText, y: window.scrollY,
+    type: typeFilter, types: Object.assign({}, typeFilterBy), wine: wineOpenId, parts: Array.from(wineOpenSections),
+    kind: notesKind, groups: Object.assign({}, notesGroupBy), note: notesOpenId, today: todayOpen
+  };
+}
+function saveHere() { try { history.replaceState({ app: here() }, ""); } catch (e) {} }
+function step(move) {
+  leaveQuizReturn();
+  saveHere();
+  try { history.pushState(null, ""); } catch (e) {}
+  move();
+  saveHere();
+}
+function showState(s) {
+  view = "collection";
+  formMode = null;
+  activeTab = s.tab;
+  searchText = s.q || "";
+  typeFilter = s.type;
+  Object.assign(typeFilterBy, s.types);
+  wineOpenId = s.wine;
+  selectedId = s.wine;
+  wineOpenSections = new Set(s.parts);
+  detailConfirmDelete = false;
+  notesKind = s.kind;
+  Object.assign(notesGroupBy, s.groups);
+  notesOpenId = s.note;
+  todayOpen = s.today;
+  pendingScroll = s.y;
+  render({ restoreScroll: true });
+}
+/* 퀴즈 창에서 건너온 노트에서 다른 곳으로 더 가면, 그 노트 화면도 보통 한 칸으로 남긴다 */
+function leaveQuizReturn() {
+  if (!quizReturn) return;
+  quizReturn = null;
+  historyDepth = 0;
+}
 function pushLayer() {
-  try { history.pushState({ wineLayer: historyDepth + 1 }, ""); historyDepth += 1; } catch (e) {}
+  saveHere();
+  try { history.pushState({ layer: true }, ""); historyDepth += 1; } catch (e) {}
 }
 /* close via history when a layer was pushed; popstate then does the actual close */
 function popLayer(fallback) {
@@ -3445,23 +3534,25 @@ function confirmDiscard() {
 function requestClose() {
   if (view === "form") { if (confirmDiscard()) popLayer(closeForm); }
 }
-window.addEventListener("popstate", function () {
+window.addEventListener("popstate", function (event) {
   if (ignoreNextPop) { ignoreNextPop = false; return; }
   historyDepth = Math.max(0, historyDepth - 1);
+  if (lightboxOpen) { hideLightbox(); return; }
   if (quizOpen) { closeQuizDom(); render({ keepScroll: true }); return; }
-  if (quizReturn) {
+  if (view === "form") {
+    if (!confirmDiscard()) { pushLayer(); return; }
+    closeForm();
+    return;
+  }
+  const back = quizReturn;
+  quizReturn = null;
+  if (loadState === "ready" && event.state && event.state.app) showState(event.state.app);
+  if (back) {
     /* 퀴즈 창에서 노트로 갔다가 뒤로: 풀던 창을 그대로 다시 연다 */
-    const back = quizReturn;
-    quizReturn = null;
     quizOpen = back.mode;
     quizPos = back.pos;
     pushLayer();
     renderQuizSheet(true);
-    return;
-  }
-  if (view === "form") {
-    if (!confirmDiscard()) { pushLayer(); return; }
-    closeForm();
   }
 });
 document.addEventListener("keydown", function (event) {
@@ -3484,10 +3575,23 @@ function keepWineRowInView(item, underRow) {
   const top = item.getBoundingClientRect().top;
   if (top < stick) window.scrollTo(0, window.scrollY + top - stick);
 }
+function switchTab(tab) {
+  tabScroll[activeTab] = window.scrollY;
+  if (isWineTab(activeTab)) typeFilterBy[activeTab] = typeFilter;
+  activeTab = tab;
+  searchText = "";
+  if (isWineTab(tab)) typeFilter = typeFilterBy[tab] || "all";
+  else { notesOpenId = null; pickRecent(); }
+  pendingScroll = tabScroll[tab] || 1;
+  render({ restoreScroll: true });
+}
 /* 노트 등에서 와인으로 갈 때: 와인 기록 탭으로 바꾸고, 필터를 풀고, 그 와인을 펼쳐서 간다 */
 function openWineInRecords(id) {
   const wine = getWine(id);
-  if (!wine) return;
+  if (wine) step(function () { goWine(wine); });
+}
+function goWine(wine) {
+  const id = wine.id;
   activeTab = isStored(wine) ? "stored" : "records";
   view = "collection";
   typeFilter = "all";
@@ -3526,9 +3630,9 @@ function closeForm() {
 }
 function openWineNote(noteId) {
   const note = allWineNotes.find(function (n) { return n.id === noteId; });
-  if (!note) return;
-  quizReturn = null;
-  dropLayers(historyDepth);
+  if (note) step(function () { goNote(note); });
+}
+function goNote(note) {
   pendingScroll = 1;
   formMode = null;
   view = "collection";
@@ -3655,6 +3759,7 @@ appEl.addEventListener("click", function (event) {
   if (action === "retry-load") reloadFresh();
   else if (action === "toggle-wine") {
     const id = target.getAttribute("data-id");
+    if (isWide()) { if (wineOpenId === id) return; notesOpenId = null; firstPicked = ""; }
     wineOpenId = wineOpenId === id ? null : id;
     if (wineOpenId) rememberRecent("wine", wineOpenId);
     selectedId = wineOpenId;
@@ -3688,17 +3793,7 @@ appEl.addEventListener("click", function (event) {
   else if (action === "revert-wine") revertSelected();
   else if (action === "tab") {
     const tab = target.getAttribute("data-tab");
-    if (quizReturn) { quizReturn = null; dropLayers(historyDepth); }
-    if (tab !== activeTab) {
-      tabScroll[activeTab] = window.scrollY;
-      if (isWineTab(activeTab)) typeFilterBy[activeTab] = typeFilter;
-      activeTab = tab;
-      searchText = "";
-      if (isWineTab(tab)) typeFilter = typeFilterBy[tab] || "all";
-      else { notesOpenId = null; pickRecent(); }
-      pendingScroll = tabScroll[tab] || 1;
-      render({ restoreScroll: true });
-    }
+    if (tab !== activeTab) step(function () { switchTab(tab); });
   }
   else if (action === "type-filter") { typeFilter = target.getAttribute("data-type"); render({ keepScroll: true }); }
   else if (action === "clear-search") { searchText = ""; render({ keepScroll: true }); }
@@ -3720,6 +3815,7 @@ appEl.addEventListener("click", function (event) {
   }
   else if (action === "toggle-note") {
     const id = target.getAttribute("data-id");
+    if (isWide() && isSearching()) { if (notesOpenId === id) return; wineOpenId = null; selectedId = null; firstPicked = ""; }
     notesOpenId = notesOpenId === id ? null : id;
     if (notesOpenId) rememberNote(notesOpenId);
     render({ keepScroll: true });
