@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6ede4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#181113" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#631b28" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a0a0d" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-title" content="와인" />
     <link rel="icon" type="image/svg+xml" href="icon.svg" />
     <link rel="apple-touch-icon" href="icon-180.png" />
@@ -29,21 +29,27 @@
   --lh-s: 1.5;
   --lh-xs: 1.45;
   --lh-xxs: 1.4;
-  /* 색: 와인 라벨 종이 같은 따뜻한 크림 바탕 위에 흰 종이 카드(옅은 그림자), 포인트는 짙은 보르도, 장식 줄은 라벨의 금박 색 */
-  --bg: #f6ede4;
-  --surface: #fffdfb;
+  /* 색: 카리냥 노트의 단풍잎 사진에서 뽑았다. 배경은 물든 잎의 짙은 버건디, 글은 흰 카드 위에, 고른 것 · 먼저 누를 것은 잎의 분홍 하나 */
+  --bg: #631b28;
+  --surface: #ffffff;
   --surface-raised: #ffffff;
-  --text: #2c2023;
-  --dim: #716265;
-  --border: #ecdfd2; /* 카드 안에서 줄을 나누는 선 */
-  --card-line: #f0e4d8; /* 카드 테두리: 거의 안 보이게 */
-  --card-shadow: 0 1px 2px rgba(92, 48, 30, .05), 0 4px 16px rgba(92, 48, 30, .07);
-  --deco: #c6a15b; /* 맨 위 제목 양옆 두 줄(금박 색) */
+  --text: #221618; /* --text · --dim · --accent는 카드 안에서만 쓴다(짙은 배경에서는 안 보인다) */
+  --dim: #675659;
+  --border: #e9dddf;
   --shadow: rgba(60, 35, 40, .2);
-  --accent: #7c1f38;
-  --accent-strong: #7c1f38;
-  --accent-soft: #f6e2e0;
+  --accent: #9e2b40; /* 글 속 링크, 아래 탭의 고른 칸: 배경과 같은 계열의 진한 색 */
+  --accent-strong: #9e2b40;
+  --accent-soft: #fad6da;
   --on-accent: #ffffff;
+  --on-bg: #faebec; /* 배경 위에 바로 놓이는 글씨 */
+  --on-bg-dim: #d9c4c8;
+  --chip-bg: #74333f; /* 고르지 않은 알약 */
+  --chip-line: #8c4e59;
+  --chip-text: #f3e7e9;
+  --pick-bg: #f6aeb5; /* 고른 알약, 먼저 누를 버튼(오늘의 퀴즈) */
+  --pick-text: #320c12;
+  --bar: #e58a93; /* 펼친 줄 왼쪽 막대, 고른 사진 테두리: 흰 카드에서 보이게 분홍을 조금 진하게 */
+  --deco: #ea919a; /* 맨 위 제목 양옆 두 줄, 배경 위 버튼의 초점 표시 */
   --danger: #b42332;
   --wine-red: #782f3a;
   --wine-white: #c49a45;
@@ -52,8 +58,8 @@
   --wine-orange: #b66732;
   --wine-dessert: #956f24;
   --wine-fortified: #684149;
-  --photo-bg: #efe4d8;
-  --disclosure-bg: #faeeea; /* 펼친 제목 줄 배경 */
+  --photo-bg: #eee7e9;
+  --disclosure-bg: #f8f1f3; /* 펼친 제목 줄 배경 */
   --badge-bg: rgba(35, 22, 26, .74); /* 그리드 사진 위 날짜 배지 */
   --badge-text: #ffffff;
   --radius: 12px; /* 공통 뼈대: 작은 단추·칩 8px · 카드·판 12px · 큰 판 16px */
@@ -72,20 +78,26 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #181113;
-    --surface: #231a1c;
-    --surface-raised: #2b2123;
-    --text: #f3ebe6;
-    --dim: #b7a7a6;
-    --border: #3b2d2f;
-    --card-line: #3b2d2f;
-    --card-shadow: none;
-    --deco: #8d7345;
+    --bg: #1a0a0d;
+    --surface: #281519;
+    --surface-raised: #311c1f;
+    --text: #efe7e8;
+    --dim: #bca9ac;
+    --border: #472e33;
     --shadow: rgba(0, 0, 0, .5);
-    --accent: #ec9fae;
-    --accent-strong: #ec9fae;
-    --accent-soft: #40242c;
-    --on-accent: #2a1117;
+    --accent: #f6aeb5;
+    --accent-strong: #f6aeb5;
+    --accent-soft: #50262d;
+    --on-accent: #320c12;
+    --on-bg: #f4e1e3;
+    --on-bg-dim: #bca9ac;
+    --chip-bg: #281519;
+    --chip-line: #472e33;
+    --chip-text: #bca9ac;
+    --pick-bg: #56252e;
+    --pick-text: #f6aeb5;
+    --bar: #f6aeb5;
+    --deco: #a1454e;
     --danger: #ff9da8;
     --wine-red: #a14f5c;
     --wine-white: #d4ad5b;
@@ -94,8 +106,8 @@
     --wine-orange: #d98249;
     --wine-dessert: #bd9340;
     --wine-fortified: #98646d;
-    --photo-bg: #2e2325;
-    --disclosure-bg: #2f2124;
+    --photo-bg: #342326;
+    --disclosure-bg: #371f24;
     --badge-bg: rgba(10, 6, 8, .78);
     --badge-text: #ffffff;
   }
@@ -142,6 +154,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent);
   outline-offset: 2px;
 }
+:is(.notes-kinds, .type-filter, .state-panel) button:focus-visible, .quiz-btn:focus-visible, .recent-line:focus-visible, .quiz-close:focus-visible, .quiz-inner > .quiz-next:focus-visible { outline-color: var(--deco); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 .app-shell {
@@ -173,8 +186,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   min-height: 46px;
   border: 0;
   border-radius: var(--radius);
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--pick-bg);
+  color: var(--pick-text);
   font-weight: 700;
   padding: 0 18px;
   cursor: pointer;
@@ -193,17 +206,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   text-align: center;
   padding: 44px 16px;
 }
-.state-panel h2, .empty-state h2 { margin: 16px 0 6px; font-size: var(--fs-xl); line-height: var(--lh-xl); letter-spacing: -.02em; }
-.state-panel p, .empty-state p { max-width: 340px; margin: 0 0 22px; color: var(--dim); font-size: var(--fs-m); line-height: var(--lh-m); }
-.loader { width: 28px; height: 28px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; margin-bottom: 10px; }
+.state-panel h2, .empty-state h2 { margin: 16px 0 6px; color: var(--on-bg); font-size: var(--fs-xl); line-height: var(--lh-xl); letter-spacing: -.02em; }
+.state-panel p, .empty-state p { max-width: 340px; margin: 0 0 22px; color: var(--on-bg-dim); font-size: var(--fs-m); line-height: var(--lh-m); }
+.loader { width: 28px; height: 28px; border: 2px solid var(--chip-line); border-top-color: var(--bar); border-radius: 50%; animation: spin .8s linear infinite; margin-bottom: 10px; }
 @keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .loader { animation: none; border-color: var(--accent); } }
+@media (prefers-reduced-motion: reduce) { .loader { animation: none; border-color: var(--bar); } }
 .empty-bottle { position: relative; width: 74px; height: 110px; margin-bottom: 8px; filter: drop-shadow(0 8px 8px color-mix(in srgb, #000 14%, transparent)); }
-.bottle-neck { position: absolute; left: 29px; top: 0; width: 16px; height: 31px; background: var(--wine-red); border-radius: 3px 3px 0 0; }
+.bottle-neck { position: absolute; left: 29px; top: 0; width: 16px; height: 31px; background: var(--bar); border-radius: 3px 3px 0 0; } /* 짙은 배경에 묻히지 않게 분홍 병 */
 .bottle-neck::after { content: ""; position: absolute; left: -2px; top: 5px; width: 20px; height: 5px; background: #3e292d; border-radius: 2px; }
-.bottle-body { position: absolute; left: 15px; bottom: 0; width: 44px; height: 83px; background: var(--wine-red); border-radius: 14px 14px 6px 6px; }
+.bottle-body { position: absolute; left: 15px; bottom: 0; width: 44px; height: 83px; background: var(--bar); border-radius: 14px 14px 6px 6px; }
 .bottle-body::before { content: ""; position: absolute; inset: 8px auto 8px 8px; width: 5px; border-radius: 3px; background: color-mix(in srgb, #fff 16%, transparent); }
-.bottle-body::after { content: ""; position: absolute; left: 7px; top: 27px; width: 30px; height: 27px; background: #f2ece1; border-top: 4px solid #c9b995; border-radius: 2px; }
+.bottle-body::after { content: ""; position: absolute; left: 7px; top: 27px; width: 30px; height: 27px; background: #f2ece1; border-top: 4px solid var(--accent); border-radius: 2px; }
 .text-button { border: 0; background: transparent; color: var(--accent); font-weight: 700; cursor: pointer; padding: 8px 4px; }
 
 .summary-strip { display: grid; grid-template-columns: repeat(3, 1fr); padding: 18px 0; border-bottom: 1px solid var(--border); }
@@ -232,7 +245,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .status-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin-bottom: 10px; border-radius: var(--radius); background: color-mix(in srgb, var(--border) 58%, transparent); }
 .status-tabs button { min-height: 38px; border: 0; border-radius: 8px; background: transparent; color: var(--dim); font-size: var(--fs-s); font-weight: 700; cursor: pointer; }
 .status-tabs button.active { background: var(--surface); color: var(--accent); box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 10%, transparent); }
-.search-box { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--surface); border: 1px solid var(--card-line); border-radius: var(--radius); margin-bottom: 16px; }
+.search-box { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 16px; }
 .search-box > svg { width: 20px; height: 20px; fill: none; stroke: var(--dim); stroke-width: 1.8; }
 .search-box input { min-width: 0; flex: 1; align-self: stretch; border: 0; background: transparent; color: var(--text); outline: 0; font-size: var(--fs-m); }
 .search-box input::placeholder { color: var(--dim); }
@@ -345,7 +358,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   z-index: 20;
   min-height: 100%;
   overflow: visible;
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text);
 }
 .sheet-bar {
@@ -357,7 +370,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--bg);
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 .icon-button { width: 42px; height: 42px; display: grid; place-items: center; border: 0; background: transparent; border-radius: 50%; cursor: pointer; }
@@ -814,7 +827,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .bottom-nav button.active { color: var(--accent); } /* 고른 탭은 글자색만 바뀐다(배경 상자 없음) */
 /* 화면이 탭 줄보다 넓으면(태블릿 · 컴퓨터) 잘린 흰 띠로 보이지 않게 카드처럼 위쪽 모서리를 둥글린다 */
 @media (min-width: 768px) {
-  .bottom-nav { border: 1px solid var(--card-line); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; box-shadow: var(--card-shadow); }
+  .bottom-nav { border: 1px solid var(--border); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; }
 }
 .bottom-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -974,18 +987,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   align-items: center;
   gap: 6px;
   padding: 0 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--chip-line);
   border-radius: 999px;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--chip-bg);
+  color: var(--chip-text);
   font-size: var(--fs-s);
   font-weight: 700;
   cursor: pointer;
 }
-.type-filter button b { color: var(--dim); font-weight: 400; }
+.type-filter button b { font-weight: 400; }
 .type-filter button .wine-mark { width: 10px; height: 10px; }
-.type-filter button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-.type-filter button.active b { color: var(--accent); }
+.type-filter button.active { border-color: var(--pick-bg); background: var(--pick-bg); color: var(--pick-text); }
 @media (max-width: 420px) {
   .type-filter { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
 }
@@ -1033,25 +1045,23 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   flex: 0 0 auto;
   min-height: 44px;
   padding: 0 16px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--chip-line);
   border-radius: 999px;
-  background: var(--surface);
-  color: var(--dim);
+  background: var(--chip-bg);
+  color: var(--chip-text);
   font-size: var(--fs-s);
   line-height: var(--lh-s);
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
 }
-.notes-kinds button.active { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent); }
-.notes-kinds button b { margin-left: 4px; color: var(--dim); font-weight: 400; }
-.notes-kinds button.active b { color: var(--accent); }
+.notes-kinds button.active { border-color: var(--pick-bg); background: var(--pick-bg); color: var(--pick-text); }
+.notes-kinds button b { margin-left: 4px; font-weight: 400; }
 .fold-card {
   overflow: clip;
-  border: 1px solid var(--card-line);
+  border: 1px solid var(--border);
   border-radius: var(--card-radius);
   background: var(--surface);
-  box-shadow: var(--card-shadow);
 }
 .fold-head { padding: var(--card-pad); border-bottom: 1px solid var(--border); }
 .fold-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -1079,13 +1089,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .fold-sign { flex: 0 0 auto; display: grid; place-items: center; width: 24px; height: 24px; color: var(--dim); }
 .fold-sign svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 /* 펼친 노트 줄: 카드 폭 전체 배경 + 펼친 범위 왼쪽 끝 컬러바 */
-.note-item.open { box-shadow: inset 3px 0 0 var(--accent); }
+.note-item.open { box-shadow: inset 3px 0 0 var(--bar); }
 .note-item.open > .fold-row {
   position: sticky;
   top: var(--stick);
   z-index: 3;
   background: var(--disclosure-bg);
-  box-shadow: inset 3px 0 0 var(--accent), 0 1px 0 var(--border);
+  box-shadow: inset 3px 0 0 var(--bar), 0 1px 0 var(--border);
 }
 .note-content { padding: 16px var(--card-pad) var(--card-pad); }
 /* 전체 보기에서 묶음이 바뀌는 곳의 회색 이름표 */
@@ -1151,7 +1161,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
    제목을 바꾸면 CLAUDE.md "Screen title"의 방법으로 다시 만든다 */
 @font-face { font-family: "Wine Title"; font-weight: 700; font-display: block; src: url(data:font/woff2;base64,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) format("woff2"); }
 
-/* 화면 맨 위 제목: 가운데, 와인 라벨 같은 명조 굵은 글씨에 글자 사이를 띄우고 양옆에 금빛 두 줄 장식. 위에 고정하지 않는다 */
+/* 화면 맨 위 제목: 가운데, 와인 라벨 같은 명조 굵은 글씨에 글자 사이를 띄우고 양옆에 분홍 두 줄 장식. 위에 고정하지 않는다 */
 .brand-page, .notes-page { padding-top: env(safe-area-inset-top); }
 .brand-row { display: flex; justify-content: center; margin: 0 0 12px; padding: 12px 0 0; }
 .brand-row h1 {
@@ -1159,7 +1169,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   align-items: center;
   gap: 12px;
   margin: 0;
-  color: var(--text);
+  color: var(--on-bg);
   font-family: "Wine Title", "Noto Serif KR", "Nanum Myeongjo", serif;
   font-size: var(--fs-xl);
   line-height: var(--lh-xl);
@@ -1181,8 +1191,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   padding: 8px 18px;
   background: var(--bg);
 }
-.type-filter button { min-height: 44px; gap: 4px; padding: 0 16px; color: var(--dim); }
-.type-filter button.active { border-color: var(--accent-soft); }
+.type-filter button { min-height: 44px; gap: 4px; padding: 0 16px; }
 .wine-card .results-bar { margin: 6px 0 0; }
 .wine-card .results-bar > span { min-width: 0; }
 .wine-card .wine-list { display: block; margin: 0; }
@@ -1232,13 +1241,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* 와인 기록: ＋ 줄을 펼치면 안쪽 내용이 그 자리에서 열린다 (첫 단계: 카드 폭 배경 + 컬러바, 안쪽 단계: 회색 안내선) */
 .brand-page { --stick: 60px /* 알약 줄: 위아래 8 + 누르는 높이 44 */; }
 .wine-item { scroll-margin-top: var(--stick); }
-.wine-item.open { box-shadow: inset 3px 0 0 var(--accent); }
+.wine-item.open { box-shadow: inset 3px 0 0 var(--bar); }
 .wine-card .wine-item.open > .wine-row {
   position: sticky;
   top: var(--stick);
   z-index: 3;
   background: var(--disclosure-bg);
-  box-shadow: inset 3px 0 0 var(--accent), 0 1px 0 var(--border);
+  box-shadow: inset 3px 0 0 var(--bar), 0 1px 0 var(--border);
 }
 .wine-row-side .fold-sign { width: 20px; height: 20px; }
 /* 펼친 내용의 간격: 제목 줄 → 첫 내용 16px, 부분 사이 16px, 글로 끝나면 아래 20px, 줄 목록(안쪽 ＋ 줄)으로 끝나면 그 줄이 끝까지 닿는다 */
@@ -1266,7 +1275,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   margin: 0 calc(-1 * var(--card-pad));
   padding: 12px var(--card-pad);
   background: var(--disclosure-bg);
-  box-shadow: inset 3px 0 0 var(--accent), 0 1px 0 var(--border);
+  box-shadow: inset 3px 0 0 var(--bar), 0 1px 0 var(--border);
 }
 .wine-section-body { margin: 16px 0; padding: 0 0 0 16px; border-left: 2px solid var(--border); }
 .wine-section-body .scores-list { border-top: 0; }
@@ -1417,7 +1426,7 @@ main.is-searching #tab-body > .fold-card:first-child { margin-top: 16px; }
 }
 .wine-tile-photo { position: relative; display: block; aspect-ratio: 5 / 7; border-radius: 8px; overflow: hidden; background: var(--photo-bg); box-shadow: 0 1px 3px var(--shadow); }
 .wine-tile-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 55%; }
-.wine-tile.open .wine-tile-photo { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wine-tile.open .wine-tile-photo { outline: 3px solid var(--bar); outline-offset: 2px; }
 .tile-day { position: absolute; left: 8px; top: 8px; padding: 0 8px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; font-variant-numeric: tabular-nums; }
 .wine-tile-name { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
 .wine-tile .local-badge { justify-self: start; }
@@ -1450,12 +1459,11 @@ main.is-searching #tab-body > .fold-card:first-child { margin-top: 16px; }
     max-height: calc(100dvh - 32px - 59px - env(safe-area-inset-bottom));
     overflow: auto;
     overscroll-behavior: contain;
-    border: 1px solid var(--card-line);
+    border: 1px solid var(--border);
     border-radius: var(--card-radius);
     background: var(--surface);
-    box-shadow: var(--card-shadow);
-  }
-  .detail-pane:has(.pane-head:not(.is-today)) { box-shadow: inset 3px 0 0 var(--accent), var(--card-shadow); }
+    }
+  .detail-pane:has(.pane-head:not(.is-today)) { box-shadow: inset 3px 0 0 var(--bar); }
   .pane-head { padding: var(--card-pad) var(--card-pad) 0; }
   .pane-head.is-today { padding-top: 0; }
   .pane-head h2 { margin: 0; font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; }
@@ -1477,67 +1485,71 @@ main.is-searching #tab-body > .fold-card:first-child { margin-top: 16px; }
   .stored-card .wine-item.open > .wine-row .wine-thumb { width: 64px; height: 88px; }
 }
 
-/* 보관(아직 안 마신 병) 화면은 '셀러' 색: 바탕은 올리브 잎처럼 노란빛 도는 옅은 초록, 포인트는 병 유리 같은 짙은 초록.
-   기록(마신 와인)은 그대로 크림 바탕 + 보르도. 모양은 같고 색만 바뀐다 */
+/* 보관(아직 안 마신 병) 화면은 배경만 다르다: 같은 단풍잎 사진 속 그늘진 초록 잎. 기록(마신 와인)과 헷갈리지 않게 한 것이고,
+   밝은 색(분홍)과 모양은 같다 */
 html[data-tab="stored"] {
-  --bg: #eaeee2;
-  --surface: #fdfefb;
-  --surface-raised: #ffffff;
-  --text: #222a25;
-  --dim: #59645c;
-  --border: #dbe2d1;
-  --card-line: #dfe6d6;
-  --card-shadow: 0 1px 2px rgba(40, 60, 40, .05), 0 4px 16px rgba(40, 60, 40, .07);
-  --deco: #b5a45a;
+  --bg: #1d3819;
+  --text: #172216;
+  --dim: #586756;
+  --border: #dfe9dd;
   --shadow: rgba(30, 50, 40, .2);
-  --accent: #2b5843;
-  --accent-strong: #2b5843;
-  --accent-soft: #dae7d9;
-  --photo-bg: #e1e7d8;
-  --disclosure-bg: #e8f0e5;
+  --accent: #2b6222;
+  --accent-strong: #2b6222;
+  --on-bg-dim: #c7d9c4;
+  --chip-bg: #314d2d;
+  --chip-line: #4a6746;
+  --chip-text: #e9f3e7;
+  --pick-text: #11320c;
+  --photo-bg: #e8eee7;
+  --disclosure-bg: #f2f8f1;
 }
 @media (prefers-color-scheme: dark) {
   html[data-tab="stored"] {
-    --bg: #101512;
-    --surface: #19201c;
-    --surface-raised: #202823;
-    --text: #eaf0eb;
-    --dim: #a6b4ab;
-    --border: #2d3932;
-    --card-line: #2d3932;
-    --card-shadow: none;
-    --deco: #857a47;
+    --bg: #0c1a0a;
+    --surface: #182815;
+    --surface-raised: #1e311c;
+    --text: #e8efe7;
+    --dim: #abbca9;
+    --border: #32472e;
     --shadow: rgba(0, 0, 0, .5);
-    --accent: #8fcfb2;
-    --accent-strong: #8fcfb2;
-    --accent-soft: #1e3429;
-    --photo-bg: #212a25;
-    --disclosure-bg: #20302a;
+    --accent: #f6aeb5;
+    --accent-strong: #f6aeb5;
+    --accent-soft: #274922;
+    --on-accent: #11320c;
+    --on-bg-dim: #abbca9;
+    --chip-bg: #182815;
+    --chip-line: #32472e;
+    --chip-text: #abbca9;
+    --pick-bg: #264b20;
+    --pick-text: #f6aeb5;
+    --photo-bg: #253423;
+    --disclosure-bg: #22371f;
   }
 }
 
 /* 오늘의 퀴즈: 사전 맨 위 반씩 나눈 버튼 둘(아이콘 + 굵은 이름 + 아래 줄)과 화면 전체를 덮는 창. 아트 · 클래식 · 역사 · 경제노트 · 차 노트와 같은 모양 */
 .quiz-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
-.quiz-btn { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 64px; padding: 12px 16px; border: 1px solid var(--card-line); border-radius: 12px; background: var(--surface); color: var(--text); font-size: var(--fs-m); line-height: 1.4; text-align: left; cursor: pointer; box-shadow: var(--card-shadow); }
+.quiz-btn { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 64px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: var(--fs-m); line-height: 1.4; text-align: left; cursor: pointer; }
 .quiz-btn svg { flex: none; color: var(--dim); }
-.quiz-btn.is-go { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent); box-shadow: none; }
-.quiz-btn.is-go svg, .quiz-btn.is-done svg { color: var(--accent); }
+.quiz-btn.is-go { border-color: var(--pick-bg); background: var(--pick-bg); color: var(--pick-text); }
+.quiz-btn.is-go svg { color: inherit; }
+.quiz-btn.is-done svg { color: var(--accent); }
 .quiz-btn-text { display: flex; flex-direction: column; min-width: 0; }
 .quiz-btn-text strong { font-weight: 700; }
 .quiz-btn-text span { font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
 .quiz-btn:not(.is-go) .quiz-btn-text span { color: var(--dim); }
 /* 이어서 보기: 마지막으로 펼쳐 본 노트나 와인 하나. 사전 목록이 밀려나지 않게 한 줄만 둔다 */
-.recent-line { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 12px; margin: -8px 0 16px; padding: 8px 12px 8px 16px; border: 1px solid var(--card-line); border-radius: 12px; background: var(--surface); color: var(--text); font-size: var(--fs-m); line-height: 1.4; text-align: left; cursor: pointer; box-shadow: var(--card-shadow); }
+.recent-line { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 12px; margin: -8px 0 16px; padding: 8px 12px 8px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: var(--fs-m); line-height: 1.4; text-align: left; cursor: pointer; }
 .recent-line span { flex: none; color: var(--dim); font-size: var(--fs-s); }
 .recent-line strong { flex: 1; min-width: 0; overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .recent-line svg { flex: none; color: var(--dim); }
 .quiz-sheet { position: fixed; inset: 0; z-index: 90; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); color: var(--text); padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
 .quiz-inner { max-width: 560px; margin: 0 auto; padding: 12px 16px 32px; }
 .quiz-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
-.quiz-bar h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; }
-.quiz-count { color: var(--dim); font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
-.quiz-close { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--dim); cursor: pointer; }
-.quiz-card { padding: 16px; border: 1px solid var(--card-line); border-radius: 12px; background: var(--surface); line-height: 1.7; box-shadow: var(--card-shadow); }
+.quiz-bar h2 { flex: 1; min-width: 0; margin: 0; color: var(--on-bg); font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; }
+.quiz-count { color: var(--on-bg-dim); font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
+.quiz-close { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--on-bg-dim); cursor: pointer; }
+.quiz-card { padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); line-height: 1.7; }
 .quiz-tag { display: inline-block; margin-bottom: 8px; padding: 0 8px; border-radius: 999px; background: var(--disclosure-bg); color: var(--dim); font-size: var(--fs-s); font-weight: 700; }
 .quiz-ask { margin: 0 0 8px; color: var(--dim); font-size: var(--fs-s); }
 .quiz-text { margin: 0 0 16px; font-size: var(--fs-m); line-height: 1.9; }
@@ -1556,9 +1568,10 @@ html[data-tab="stored"] {
 .quiz-src { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font-size: var(--fs-s); line-height: var(--lh-s); text-align: left; cursor: pointer; }
 .quiz-num { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--border); color: var(--dim); font-size: var(--fs-s); }
 .quiz-next { display: block; width: 100%; min-height: 48px; margin-top: 16px; padding: 8px 16px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: var(--fs-m); font-weight: 700; cursor: pointer; }
-.quiz-score { margin: 8px 0 16px; font-size: var(--fs-xl); line-height: 1.4; font-weight: 700; }
+.quiz-inner > .quiz-next { background: var(--pick-bg); color: var(--pick-text); } /* 결과의 닫기: 카드 밖이라 배경 위에 놓인다 */
+.quiz-score { margin: 8px 0 16px; color: var(--on-bg); font-size: var(--fs-xl); line-height: 1.4; font-weight: 700; }
 /* 퀴즈 기록: 최근 7일(다 푼 날 채운 동그라미 + ✓, 조금 푼 날 진한 테두리) → 숫자 셋 → 정답률 → 분야별 → 많이 틀린 단원 → 지난 퀴즈 → 틀린 문제 */
-.quiz-week { margin-bottom: 16px; padding: 16px; border: 1px solid var(--card-line); border-radius: 12px; background: var(--surface); box-shadow: var(--card-shadow); }
+.quiz-week { margin-bottom: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .quiz-week-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; color: var(--dim); font-size: var(--fs-s); }
 .quiz-week-top b { color: var(--text); font-size: var(--fs-m); font-weight: 700; font-variant-numeric: tabular-nums; }
 .quiz-week ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 12px 0 0; padding: 0; list-style: none; }
@@ -1567,14 +1580,14 @@ html[data-tab="stored"] {
 .quiz-week .is-part i { border: 2px solid var(--accent); }
 .quiz-week .is-full i { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .quiz-week .is-today { color: var(--text); font-weight: 700; }
-.quiz-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--card-line); border-radius: 12px; background: var(--surface); box-shadow: var(--card-shadow); }
+.quiz-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .quiz-sum div { min-width: 0; padding: 16px 8px; border-left: 1px solid var(--border); text-align: center; }
 .quiz-sum div:first-child { border-left: 0; }
 .quiz-sum b { display: block; font-size: var(--fs-xl); line-height: 1.4; font-weight: 700; font-variant-numeric: tabular-nums; }
 .quiz-sum span { color: var(--dim); font-size: var(--fs-s); }
-.quiz-h { margin: 24px 0 8px; font-size: var(--fs-m); line-height: var(--lh-m); font-weight: 700; }
-.quiz-empty { margin: 12px 0 0; color: var(--dim); font-size: var(--fs-s); }
-.quiz-list { overflow: hidden; border: 1px solid var(--card-line); border-radius: 12px; background: var(--surface); box-shadow: var(--card-shadow); }
+.quiz-h { margin: 24px 0 8px; color: var(--on-bg); font-size: var(--fs-m); line-height: var(--lh-m); font-weight: 700; }
+.quiz-empty { margin: 12px 0 0; color: var(--on-bg-dim); font-size: var(--fs-s); }
+.quiz-list { overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .quiz-row, .quiz-day { width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border: 0; border-top: 1px solid var(--border); background: none; color: var(--text); font-size: var(--fs-s); line-height: 1.6; text-align: left; cursor: pointer; }
 .quiz-list > :first-child { border-top: 0; }
 div.quiz-row { cursor: default; }
@@ -2890,7 +2903,7 @@ function syncThemeColor() {
   const stored = activeTab === "stored" && loadState === "ready" && view !== "form";
   document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
     const dark = /dark/.test(meta.getAttribute("media") || "");
-    meta.setAttribute("content", stored ? (dark ? "#101512" : "#eaeee2") : (dark ? "#181113" : "#f6ede4")); /* 두 화면의 --bg와 같은 값 */
+    meta.setAttribute("content", stored ? (dark ? "#0c1a0a" : "#1d3819") : (dark ? "#1a0a0d" : "#631b28")); /* 두 화면의 --bg와 같은 값 */
   });
 }
 function collectionHTML() {
