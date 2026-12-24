@@ -154,7 +154,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent);
   outline-offset: 2px;
 }
-:is(.notes-kinds, .type-filter, .state-panel) button:focus-visible, .quiz-btn:focus-visible, .recent-line:focus-visible, .quiz-close:focus-visible, .quiz-inner > .quiz-next:focus-visible { outline-color: var(--deco); }
+:is(.notes-kinds, .type-filter, .state-panel) button:focus-visible, .quiz-btn:focus-visible, .quiz-close:focus-visible, .quiz-inner > .quiz-next:focus-visible { outline-color: var(--deco); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 .app-shell {
@@ -1538,11 +1538,6 @@ html[data-tab="stored"] {
 .quiz-btn-text strong { font-weight: 700; }
 .quiz-btn-text span { font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
 .quiz-btn:not(.is-go) .quiz-btn-text span { color: var(--dim); }
-/* 이어서 보기: 마지막으로 펼쳐 본 노트나 와인 하나. 사전 목록이 밀려나지 않게 한 줄만 둔다 */
-.recent-line { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 12px; margin: -8px 0 16px; padding: 8px 12px 8px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: var(--fs-m); line-height: 1.4; text-align: left; cursor: pointer; }
-.recent-line span { flex: none; color: var(--dim); font-size: var(--fs-s); }
-.recent-line strong { flex: 1; min-width: 0; overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.recent-line svg { flex: none; color: var(--dim); }
 .quiz-sheet { position: fixed; inset: 0; z-index: 90; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); color: var(--text); padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
 .quiz-inner { max-width: 560px; margin: 0 auto; padding: 12px 16px 32px; }
 .quiz-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
@@ -1955,7 +1950,6 @@ function loadData() {
     }
     wines = mergedWines();
     loadState = "ready";
-    pickRecent();
     try {
       sessionStorage.removeItem(RELOAD_KEY);
       const tab = sessionStorage.getItem(TAB_KEY);
@@ -2315,36 +2309,6 @@ function quizButtonsHTML() {
     + "</div>";
 }
 
-/* 이어서 보기: 마지막으로 펼쳐 본 노트나 와인 하나를 이 기기에만 기억한다(localStorage wine-recent-v1).
-   펼치는 순간 화면이 밀리지 않게, 앱을 열 때와 탭을 바꿀 때만 줄을 새로 고른다 */
-const RECENT_KEY = "wine-recent-v1";
-let recentLine = null;
-function rememberRecent(kind, id) {
-  try { localStorage.setItem(RECENT_KEY, JSON.stringify({ kind: kind, id: String(id) })); } catch (e) {}
-}
-function rememberNote(noteId) {
-  const note = allWineNotes.find(function (n) { return n.id === noteId; });
-  if (note) rememberRecent("note", note.kind + ":" + note.title);
-}
-function pickRecent() {
-  recentLine = null;
-  try { recentLine = JSON.parse(localStorage.getItem(RECENT_KEY) || "null"); } catch (e) {}
-}
-function recentLineHTML() {
-  if (!recentLine) return "";
-  const note = recentLine.kind === "note" ? noteByKey(recentLine.id) : null;
-  const wine = recentLine.kind === "wine" ? getWine(recentLine.id) : null;
-  const name = note ? note.title : wine ? wineTitle(wine) : "";
-  if (!name) return "";
-  return '<button type="button" class="recent-line" data-action="open-recent"><span>이어서 보기</span><strong>' + esc(name) + "</strong>" + QUIZ_ICON.GO + "</button>";
-}
-function openRecent() {
-  const line = recentLine;
-  if (!line) return;
-  if (line.kind === "wine") { openWineInRecords(line.id); return; }
-  const note = noteByKey(line.id);
-  if (note) openWineNote(note.id);
-}
 function openQuiz(mode) {
   quizOpen = mode;
   quizDate = localDateKey(new Date());
@@ -2559,7 +2523,6 @@ function quizGoNote(key) {
   searchText = "";
   notesGroupBy[note.kind] = note.kind === "basics" ? note.group || "all" : "all";
   notesOpenId = note.id;
-  rememberNote(note.id);
   pendingScroll = 1;
   render({ restoreScroll: true });
   window.setTimeout(function () {
@@ -3156,7 +3119,7 @@ function notesBodyHTML() {
     return '<div class="fold-card"><div class="no-results"><p>노트를 불러오지 못했습니다.</p>'
       + '<button class="text-button" data-action="retry-load">다시 시도</button></div></div>';
   }
-  return quizButtonsHTML() + recentLineHTML() + (isWide() ? "" : todayCardHTML())
+  return quizButtonsHTML() + (isWide() ? "" : todayCardHTML())
     + '<div class="notes-kinds" id="notes-kinds" role="group" aria-label="사전 묶음">' + notesKindsHTML() + "</div>"
     + '<section class="notes-results" id="notes-results">' + notesResultsHTML() + "</section>";
 }
@@ -3630,7 +3593,7 @@ function render(options) {
 function rememberCollectionScroll() { collectionScroll = Math.max(1, window.scrollY); }
 
 /* ---- 휴대폰 뒤로 가기 ----
-   화면을 옮길 때마다(탭, 글 속 노트 이름, 노트 속 와인, 이어서 보기) 방문 기록을 한 칸씩 쌓는다(step).
+   화면을 옮길 때마다(탭, 글 속 노트 이름, 노트 속 와인) 방문 기록을 한 칸씩 쌓는다(step).
    뒤로 가면 앞 화면의 탭 · 검색어 · 펼친 줄 · 스크롤이 그대로 돌아온다(showState).
    위에 뜨는 창(퀴즈 · 수정 · 사진)은 따로 센다(pushLayer, historyDepth): 뒤로 가면 창만 닫힌다 */
 function here() {
@@ -3746,7 +3709,7 @@ function switchTab(tab) {
   activeTab = tab;
   searchText = "";
   if (isWineTab(tab)) typeFilter = typeFilterBy[tab] || "all";
-  else { notesOpenId = null; pickRecent(); }
+  else notesOpenId = null;
   pendingScroll = tabScroll[tab] || 1;
   render({ restoreScroll: true });
 }
@@ -3763,7 +3726,6 @@ function goWine(wine) {
   typeFilterBy[activeTab] = "all";
   searchText = "";
   wineOpenId = String(id);
-  rememberRecent("wine", wineOpenId);
   selectedId = wineOpenId;
   wineOpenSections.clear();
   detailConfirmDelete = false;
@@ -3807,7 +3769,6 @@ function goNote(note) {
   searchText = "";
   notesGroupBy[note.kind] = note.kind === "basics" ? note.group || "all" : "all";
   notesOpenId = note.id;
-  rememberNote(note.id);
   render({ restoreScroll: true });
   window.setTimeout(function () {
     const el = document.getElementById("note-" + note.id);
@@ -3926,7 +3887,6 @@ appEl.addEventListener("click", function (event) {
     const id = target.getAttribute("data-id");
     if (isWide()) { if (wineOpenId === id) return; notesOpenId = null; firstPicked = ""; }
     wineOpenId = wineOpenId === id ? null : id;
-    if (wineOpenId) rememberRecent("wine", wineOpenId);
     selectedId = wineOpenId;
     wineOpenSections.clear();
     detailConfirmDelete = false;
@@ -3966,7 +3926,6 @@ appEl.addEventListener("click", function (event) {
   else if (action === "today-next") { todayOffset += 1; render({ keepScroll: true }); }
   else if (action === "quiz-open") openQuiz("play");
   else if (action === "quiz-record") openQuiz("record");
-  else if (action === "open-recent") openRecent();
   else if (action === "toggle-today") { todayOpen = !todayOpen; render({ keepScroll: true }); }
   else if (action === "note-group") {
     notesKind = target.getAttribute("data-kind") || notesKind;
@@ -3982,7 +3941,6 @@ appEl.addEventListener("click", function (event) {
     const id = target.getAttribute("data-id");
     if (isWide() && isSearching()) { if (notesOpenId === id) return; wineOpenId = null; selectedId = null; firstPicked = ""; }
     notesOpenId = notesOpenId === id ? null : id;
-    if (notesOpenId) rememberNote(notesOpenId);
     render({ keepScroll: true });
     keepNoteRowInView(document.getElementById("note-" + id));
   }
