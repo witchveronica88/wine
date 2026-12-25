@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TYPES = {"red", "white", "sparkling", "rose", "orange", "dessert", "fortified"}
+TYPES = {"red", "white", "sparkling", "rose", "orange", "dessert", "fortified", "whisky"}
 TASTE = ["sweetness", "acidity", "tannin", "body", "finish_intensity"]
 # every record has exactly these fields, in this order (see CLAUDE.md "입력 규칙")
 FIELDS = [
@@ -22,6 +22,8 @@ FIELDS = [
     "scores", "buy_verdict", "exchange_rate_date", "info_notes",
     "created_at", "updated_at",
 ]
+# 위스키(wine_type "whisky")에만 더 있는 칸. 와인에는 넣지 않는다
+WHISKY_FIELDS = ["whisky_style", "age", "cask", "smoky", "still_open"]
 # consumed_date may be "" for a bottle not drunk yet (보관 중)
 REQUIRED = ["id", "name", "wine_type", "created_at", "updated_at"]
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -40,7 +42,9 @@ def note_names(notes):
     """kind -> list of normalized names (title, English name, aliases)."""
     varieties = [n for r in notes["varietyRows"] for n in [r[0], r[1], *r[3]]]
     regions = [n for r in notes["regionRows"] for n in [r[1], r[2], *r[4]]]
-    return {"grapes": [norm(n) for n in varieties if len(norm(n)) > 1],
+    whisky = [n for r in notes["basicRows"] if r[1] == "위스키" for n in [r[2], *(r[4] if len(r) > 4 else [])]]
+    return {"whisky": [norm(n) for n in whisky if len(norm(n)) > 1],
+            "grapes": [norm(n) for n in varieties if len(norm(n)) > 1],
             "region": [norm(n) for n in regions if len(norm(n)) > 1]}
 
 
@@ -62,8 +66,10 @@ def main():
     seen = set()
     for wine in wines:
         label = "#%s %s" % (wine.get("id", "?"), wine.get("name", "(no name)"))
-        missing = [k for k in FIELDS if k not in wine]
-        unknown = [k for k in wine if k not in FIELDS]
+        whisky = wine.get("wine_type") == "whisky"
+        fields = FIELDS + WHISKY_FIELDS if whisky else FIELDS
+        missing = [k for k in fields if k not in wine]
+        unknown = [k for k in wine if k not in fields]
         if missing:
             problems.append("%s: missing fields %s" % (label, missing))
         if unknown:
@@ -85,7 +91,18 @@ def main():
             warnings.append("%s: has place/rating/comment but no consumed_date (still 보관?)" % label)
         if wine.get("wine_type") not in TYPES:
             problems.append("%s: wine_type must be one of %s" % (label, sorted(TYPES)))
-        for key in TASTE:
+        if whisky:
+            if not wine.get("whisky_style"):
+                problems.append("%s: whisky_style (종류) is required for a whisky" % label)
+            if wine.get("age") and not re.match(r"^\d+년$", str(wine["age"])):
+                problems.append("%s: age is '12년', or \"\" when the label has none" % label)
+            if not isinstance(wine.get("still_open"), bool):
+                problems.append("%s: still_open must be true or false" % label)
+            elif wine["still_open"] and not consumed:
+                problems.append("%s: still_open needs consumed_date (the day it was opened)" % label)
+            if wine.get("acidity") is not None or wine.get("tannin") is not None:
+                problems.append("%s: a whisky has no acidity/tannin (null); use smoky" % label)
+        for key in TASTE + (["smoky"] if whisky else []):
             value = wine.get(key)
             if value is not None and value not in (1, 2, 3, 4, 5):
                 problems.append("%s: %s must be 1-5 or null" % (label, key))
@@ -124,6 +141,11 @@ def main():
         for key in ("aroma", "taste"):
             if CAVEAT.search(str(wine.get(key) or "")):
                 problems.append("%s: %s mentions its source; put that in basis_note" % (label, key))
+        if whisky:
+            # 위스키의 종류는 사전의 위스키 묶음 노트로 이어져야 한다. 품종 · 산지 노트는 보지 않는다
+            if not any(n in norm(wine.get("whisky_style") or "") for n in names["whisky"]):
+                warnings.append("%s: whisky_style has no study note: %s" % (label, wine.get("whisky_style")))
+            continue
         if wine.get("region") and not any(n in norm(wine["region"]) for n in names["region"]):
             warnings.append("%s: region has no study note: %s" % (label, wine["region"]))
         for grape in unlinked_grapes(str(wine.get("grapes") or ""), names["grapes"]):
@@ -138,7 +160,8 @@ def main():
         print("\n".join(problems))
         sys.exit(1)
     stored = sum(1 for w in wines if not w.get("consumed_date"))
-    print("ok: %d wines (%d stored), next id %d" % (len(wines), stored, max(seen) + 1))
+    whiskies = sum(1 for w in wines if w.get("wine_type") == "whisky")
+    print("ok: %d wines (%d stored%s), next id %d" % (len(wines), stored, ", %d whisky" % whiskies if whiskies else "", max(seen) + 1))
 
 
 if __name__ == "__main__":

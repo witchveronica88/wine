@@ -1,6 +1,6 @@
 # Wine
 
-A personal wine-tasting log served by GitHub Pages at https://witchveronica88.github.io/wine/.
+A personal wine-tasting log (with a few whiskies, see "위스키") served by GitHub Pages at https://witchveronica88.github.io/wine/.
 The UI is in Korean. Write user-facing text in Korean, matching the tone of the existing records.
 
 ## Publishing changes
@@ -17,7 +17,7 @@ Browsers may keep the previous `index.html` for up to 10 minutes after a deploy 
 
 - `index.html`: the whole app (CSS + vanilla JS, no build step). At startup it loads `data/wines.json` and `data/notes.json` with `fetch`.
 - `data/wines.json`: every wine record, shared across devices. This is the source of truth.
-- The 2027 plan page (`witchveronica88/hanja`, `2027/index.html`) also reads `data/wines.json`: `consumed_date` and `name_ko` become 마신 와인 on its calendar. If you move the file or rename either field, change `LOGS` there too. It also reads the quiz record `wine-quiz-v1` to check off 와인 on the day all five questions are answered.
+- The 2027 plan page (`witchveronica88/hanja`, `2027/index.html`) also reads `data/wines.json`: `consumed_date` and `name_ko` become 마신 와인 on its calendar (whiskies too, since they are in the same file). If you move the file or rename either field, change `LOGS` there too. It also reads the quiz record `wine-quiz-v1` to check off 와인 on the day all five questions are answered.
 - `data/notes.json`: the study-note index. `varietyRows` (품종, `[title, english, summary, aliases, "레드"|"화이트"]`), `regionRows` (산지, `[page, title, subtitle, summary, aliases, country]`) and `basicRows` (개념, `[page, group, title, summary, aliases]`, aliases optional; `page` is the `assets/notes/basics/p-NN.webp` number). All three live in the 사전 tab. Keep one note per subject: a grape lives only in 품종, so 개념 has no grape entries.
 - `photos/NNN.webp` and `photos/NNN-thumb.webp`: the bottle photo for wine id NNN, zero-padded to 3 digits. The thumb is what the 기록 photo grid (a 5:7 tile) and the list rows (보관 80×112 on phones, 96×134 on tablets; search results 52×72 / 64×88) show, so it should be mostly label: when the photo shows a lot of table, glasses or hands, crop the thumb tighter around the label than the full photo. The thumb is always a 5:7 portrait (about 229×320), because the grid tile and the list photo are 5:7: a square or very tall thumb gets cut to its middle and shows only the bottle neck. `tools/check.py` warns when a thumb is not 5:7.
 - `assets/notes/<kind>/p-NN.webp`: study-note page images. **Not in the repo yet.** The app keeps each page image hidden until it has actually loaded, so nothing shows (no empty box, no flash) while the files are missing.
@@ -64,7 +64,7 @@ Every record has exactly these fields, in this order (`tools/check.py` enforces 
 | | `country`, `region` | Korean. Use the names in `data/notes.json` so they link (see "Links from a wine to its notes") |
 | | `grapes` | Korean names with percentages when known: `카베르네 소비뇽 85% · 시라 10% · 카르메네르 5%` |
 | | `vintage` | `"2023"`, or `""` for NV / unknown |
-| | `wine_type` | `red`, `white`, `sparkling`, `rose`, `orange`, `dessert` or `fortified` |
+| | `wine_type` | `red`, `white`, `sparkling`, `rose`, `orange`, `dessert`, `fortified` or `whisky` (see "위스키" below) |
 | | `alcohol_percent`, `volume_ml` | `"13.5%"`, `750` |
 | | `photo_url`, `photo_thumbnail_url` | `photos/NNN.webp`, `photos/NNN-thumb.webp` (made by `tools/add_photo.py`) |
 | 내 기록 (owner) | `consumed_date` | `YYYY-MM-DD` the day it was drunk, or `""` while the bottle is still kept (보관 중). When a stored bottle is drunk later, fill it in (and place, rating, comment) and bump `updated_at` |
@@ -81,6 +81,26 @@ Every record has exactly these fields, in this order (`tools/check.py` enforces 
 | | `exchange_rate_date` | `YYYY-MM-DD` the prices were converted at, or `null` |
 | 조사 메모 (research) | `info_notes` | `• ` lines, one fact each (producer story, vineyard, vintage, method, serving). Don't repeat the 병 정보 |
 | system | `created_at`, `updated_at` | ISO timestamps. Bump `updated_at` on every edit |
+
+### 위스키 (owner decision 2026-12-25: the owner drinks little whisky, so it lives in this site, not in its own)
+
+A whisky is a record in `data/wines.json` with `wine_type: "whisky"`, the same photos and the same steps. It has all the fields above plus five that wines never have (`tools/check.py` enforces both). Put them where they are listed here:
+
+| field | after | rule |
+| --- | --- | --- |
+| `whisky_style` | `grapes` | 종류, required: `싱글 몰트`, `블렌디드`, `블렌디드 몰트`, `버번`, `아이리시` … It must contain a name from the 위스키 notes so it links |
+| `age` | `whisky_style` | `"12년"` as on the label, or `""` when the label has none |
+| `cask` | `age` | what it aged in: `버번 캐스크 · 셰리 캐스크` |
+| `still_open` | `purchase_place` | `true` while an opened bottle is still at home (마시는 중), otherwise `false`. When the owner says it is finished, set `false` |
+| `smoky` | `tannin` | 1–5 (1 = no smoke), or `null` |
+
+- Fields used differently: `grapes` is the grain (원료: `보리 맥아`, `옥수수 70% · 밀 16% · 맥아 14%`), `vintage` is `""` (a year only when the label prints a distilled or bottled year), `acidity` and `tannin` are `null`, `region` is the whisky region (`스페이사이드`, `켄터키`) and `country` is `스코틀랜드`, not 영국. In `scores`, `vintage` is `통산`, `""` or the release year.
+- `consumed_date` is the first day it was drunk. A glass at a bar: `consumed_date` + `still_open: false`. A bottle at home, unopened: no `consumed_date`. Opened and not finished: `consumed_date` + `still_open: true`; the owner doesn't have to say it, but ask once when it isn't clear whether a bottle is left.
+- `buy_verdict` follows the same rules. Whisky is taxed far more than wine in Korea (주세 72%, note 수입 위스키 가격), so don't use the wine multiplier for `예상`; compare with Korean prices of similar bottles, or leave it out.
+- On screen: a 위스키 pill at the end of the type pills in 기록 and 보관 (like every type, only once there is a bottle), and the title says "마신 위스키" / "보관 중인 위스키" while it is picked. 전체 holds wines and whiskies together. A `still_open` bottle is in both 기록 (by its first day) and 보관, where its last gray line is "**마시는 중** · 26.12.24부터" instead of 들인 날, and its 마신 날 says "2026.12.24 · 아직 마시는 중".
+- The gray line is 위스키 · age · country; the age is left out when the name already has it (`wineMeta`). Facts: 구매 · 적정가격 · 생산자 · 지역 · 종류 · 원료 · 캐스크 · 도수 · 용량 · 마신 날 · 마신 곳. The 구조 bars are 단맛 · 스모키 · 바디 · 여운. Everything else is the same as a wine.
+- Notes: the 개념 group `위스키` in `basicRows` (its own pill, last). An opened whisky note lists the whiskies whose 종류 · 지역 · 원료 · 캐스크 name it (`whiskyNotesOf`), and the collapsed row says "기록 2병". Its aliases hold region names (스페이사이드 → 스카치 위스키).
+- Whisky notes are linked only inside whisky records and whisky notes (`ctx.whisky` in `linkAllNotes`), so words like 피트 or 버번 never turn into links in wine text. They are quizzed like other 개념 notes, but 오늘의 와인 상식 leaves them out.
 
 ### Steps
 
@@ -142,8 +162,8 @@ Tablets (the owner chose option B):
 
 ### Screen title (화면 맨 위 제목)
 
-- Every screen starts with a centered title in `.brand-row` (`screenTitle`): 사전 "와인 노트" (the app name), 보관 "보관 중인 와인", 기록 "마신 와인", so it is always clear which list is on screen. `--fs-xl` (20px) bold with `.04em` letter spacing, in `--on-bg`, and a 3px double line in `--deco` (pink) on both sides. About 16px above and 12px below.
-- The title is set in a serif like a wine label: `"Wine Title"`, a 2.6KB font inlined in `index.html` that holds only the letters of the three titles (Noto Serif KR Bold, SIL OFL 1.1). When a title gets a new letter, rebuild it with every title letter: `pip install fonttools brotli`, then `pyftsubset <NotoSerifKR-Bold> --text='와인 노트보관중마신' --layout-features='' --flavor=woff2 --no-hinting`, and paste the base64 into `@font-face`. Nothing else uses this font (it has no other letters); everything else is Pretendard.
+- Every screen starts with a centered title in `.brand-row` (`screenTitle`): 사전 "와인 노트" (the app name), 보관 "보관 중인 와인", 기록 "마신 와인" (위스키 instead of 와인 while the 위스키 pill is picked), so it is always clear which list is on screen. `--fs-xl` (20px) bold with `.04em` letter spacing, in `--on-bg`, and a 3px double line in `--deco` (pink) on both sides. About 16px above and 12px below.
+- The title is set in a serif like a wine label: `"Wine Title"`, a 2.6KB font inlined in `index.html` that holds only the letters of the titles (Noto Serif KR Bold, SIL OFL 1.1). When a title gets a new letter, rebuild it with every title letter: `pip install fonttools brotli`, then `pyftsubset <NotoSerifKR-Bold> --text='와인 노트보관중마신위스키' --layout-features='' --flavor=woff2 --no-hinting`, and paste the base64 into `@font-face`. Nothing else uses this font (it has no other letters); everything else is Pretendard.
 - The title is not sticky. It scrolls away and only the tab row stays at the top.
 - There is no in-app add, edit or delete. The owner asks Claude, and Claude changes `data/wines.json` (and `photos/`) in the repo. An opened wine only shows "원래 기록으로 되돌리기" / "이 기기에서 지우기" for leftover device-only changes from before.
 
@@ -209,14 +229,14 @@ Quiz questions (`data/quiz.json`, checked by `tools/quiz.py`, which `tools/check
 - Never write a new sentence for a question, never change a note sentence for a quiz, and never quiz contradictory or unknown content.
 - `explain` has one entry per option, in option order: `{note: "kind:title", item, quote}` where `quote` is that note item word for word (the source sentence for the right blank answer, the option note's 특징/뜻 otherwise).
 - `id` is a permanent number (the owner says "퀴즈 12번", and the browser stores answers by it): never renumber or reuse one. To drop a question keep it with `"retired": true`.
-- Adding: after notes are added, `python3 tools/quiz.py add` makes questions only from note text not used yet and appends them with the next numbers; read new ones with `python3 tools/quiz.py show N` before uploading.
+- Adding: after notes are added, `python3 tools/quiz.py add` makes questions only from note text not used yet (and never the same answer twice for one note) and appends them with the next numbers; read new ones with `python3 tools/quiz.py show N` before uploading.
 - Editing a note sentence: every question that quotes it then fails the check. Fix those questions in the same change (copy the new sentence into `text`/`quote`, keep the id), or retire them if the question no longer works.
 - `python3 tools/quiz.py check` (and so `tools/check.py`) fails when a question's text or quote differs from the note, the answer is not among the 4 different options, a wrong option appears in the source note, or an id repeats.
 
-Search (통합 검색): every tab has the same search box ("와인 · 품종 · 산지 · 개념 검색"), and it always searches everything at once. While there is a query, the pill row and the tab's card are replaced by one card per kind that has hits, in tab order, each starting with a gray label ("와인 기록 · 2병", "품종 · 3종", "산지 · 1곳", "개념 · n개"). Search also looks inside the note details. Rows in the results open in place like everywhere else. Clearing the box or switching bottom tabs ends the search.
+Search (통합 검색): every tab has the same search box ("와인 · 품종 · 산지 · 개념 검색"), and it always searches everything at once. While there is a query, the pill row and the tab's card are replaced by one card per kind that has hits, in tab order, each starting with a gray label ("와인 기록 · 2병", "위스키 기록" or "와인 · 위스키 기록" when whiskies are among them, "품종 · 3종", "산지 · 1곳", "개념 · n개"). Search also looks inside the note details. Rows in the results open in place like everywhere else. Clearing the box or switching bottom tabs ends the search.
 
 사전 (the note tab; `dictPills`, `noteTabs` in `index.html`). It holds three kinds of notes: 품종 (`varieties`), 산지 (`regions`) and 개념 (`basics`).
-- The pill row, with counts: 품종 · 산지 · 종류 · 맛과 향 · 마시기 · 용어. The last four are the 개념 groups (the `group` in each `basicRows` entry). There is no 전체 pill. The app opens 사전 on 품종.
+- The pill row, with counts: 품종 · 산지 · 종류 · 맛과 향 · 마시기 · 용어 · 위스키. The last five are the 개념 groups (the `group` in each `basicRows` entry). There is no 전체 pill. The app opens 사전 on 품종.
 - 품종 and 산지 show all their notes, split by gray group labels (like the year label in 와인 기록): 품종 by 레드 · 화이트, 산지 by country in note order. The group comes from the row itself (variety color, region country); `whiteVarieties` and `regionCountry` in `index.html` are only fallbacks for an older notes.json. A 개념 pill shows only that group, with no label.
 - One level of note ＋ rows.
 - Switching bottom tabs closes the open note.

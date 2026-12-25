@@ -262,7 +262,8 @@ def add():
             q = make_which(notes, note, rng)
             if q:
                 which.append(q)
-        used_answers = set()
+        # 같은 노트에서 같은 답은 한 번만(전에 만든 문제까지 센다)
+        used_answers = {q["answer"] for q in qs if q["type"] == "blank" and q["note"] == key}
         for label, text in note["items"]:
             if (key, label) in used_items:
                 continue
