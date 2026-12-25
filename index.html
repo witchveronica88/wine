@@ -1392,7 +1392,7 @@ main.is-searching #tab-body > .fold-card:first-child { margin-top: 16px; }
 }
 .drunk-row:active { background: var(--disclosure-bg); }
 .drunk-date { color: var(--dim); font-size: var(--fs-s); line-height: var(--lh-m); font-variant-numeric: tabular-nums; white-space: nowrap; }
-/* 보관 중 표시: 날짜 자리에 진한 굵은 글씨 (회색 날짜와 구분) */
+/* 보관 중 · 마실 시기 표시: 진한 굵은 글씨 (회색 날짜와 구분) */
 .wine-row-meta .is-opened,
 .wine-row-date.is-stored,
 .drunk-date.is-stored { color: var(--text); font-weight: 700; }
@@ -2772,6 +2772,20 @@ function detailPaneHTML() {
   }
   return html + "</aside>";
 }
+/* 보관 목록의 '마실 시기': 시기 글(drink_window) 맨 앞의 연도를 올해와 견줘 한마디로 줄인다.
+   아직 이르면 "2029년부터", 마시기 좋은 때면 "2027년까지", 지났으면 "되도록 빨리". 연도가 없는 글은 "사고 1년 안"처럼 앞부분만 */
+function drinkWhen(wine) {
+  const text = String(wine.drink_window || "");
+  const years = text.match(/^(\d{4})(?:~(\d{4}))?년/);
+  if (years) {
+    const now = new Date().getFullYear();
+    const last = Number(years[2] || years[1]);
+    if (years[2] && Number(years[1]) > now) return years[1] + "년부터";
+    return last < now ? "되도록 빨리" : last + "년까지";
+  }
+  if (/^(되도록|사면) /.test(text)) return "되도록 빨리";
+  return (text.match(/^(?:사고|빈티지에서) .+? 안/) || [""])[0];
+}
 function wineRowHTML(wine, withYear, hideStoredMark) {
   const thumb = wine.photo_thumbnail_url || wine.photo_url
     ? '<img src="' + esc(wine.photo_thumbnail_url || wine.photo_url) + '" loading="lazy" decoding="async" alt="" />'
@@ -2779,14 +2793,17 @@ function wineRowHTML(wine, withYear, hideStoredMark) {
   const ariaLabel = (wine.vintage ? vintageLabel(wine.vintage) + " " : "") + wineTitle(wine);
   const original = wineOriginalName(wine);
   const isOpen = wineOpenId === String(wine.id);
+  /* 그 자리에서 펼치면 바로 아래 '맛있게 마시는 법'에 시기가 나오니 제목 줄에서는 뺀다 */
+  const when = isStored(wine) && hideStoredMark && !(isOpen && !isWide()) ? drinkWhen(wine) : "";
   return '<article class="wine-item' + (isOpen ? " open" : "") + '" id="wine-' + esc(wine.id) + '">'
     + '<button class="wine-row" data-action="toggle-wine" data-id="' + esc(wine.id) + '" aria-expanded="' + isOpen + '" aria-label="' + esc(ariaLabel) + '">'
     + '<span class="wine-thumb">' + thumb + "</span>"
     + '<span class="wine-row-copy"><strong class="wine-row-name">' + esc(wineTitle(wine)) + "</strong>"
     + (original ? '<span class="wine-row-orig">' + esc(original) + "</span>" : "")
     + '<span class="wine-row-meta">' + esc(wineMeta(wine)) + localBadgeHTML(wine) + "</span>"
-    /* 보관 탭: 사진을 크게 두는 대신 들인 날은 이름 아래 회색 줄로, 오른쪽에는 ＋만 */
+    /* 보관 탭: 사진을 크게 두는 대신 들인 날과 마실 시기는 이름 아래 줄로, 오른쪽에는 ＋만 */
     + (isStored(wine) && hideStoredMark ? '<span class="wine-row-meta">들인 날 ' + esc(shortDate(String(wine.created_at || "").slice(0, 10), true)) + "</span>" : "")
+    + (when ? '<span class="wine-row-meta">마실 시기 <b class="is-opened">' + esc(when) + "</b></span>" : "")
     + (isStillOpen(wine) && hideStoredMark ? '<span class="wine-row-meta"><b class="is-opened">마시는 중</b> · ' + esc(shortDate(wine.consumed_date, true)) + "부터</span>" : "") + "</span>"
     + '<span class="wine-row-side">' + (hideStoredMark ? "" : isStored(wine) ? '<span class="wine-row-date is-stored">보관</span>' : '<span class="wine-row-date">' + esc(shortDate(wine.consumed_date, withYear)) + "</span>")
     + '<span class="fold-sign">' + (isOpen ? ICON_MINUS : ICON_PLUS) + "</span></span>"
