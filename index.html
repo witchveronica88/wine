@@ -2743,7 +2743,7 @@ function pickFirst() {
   wineOpenId = isWine ? firstPicked : null;
   notesOpenId = row && !isWine ? firstPicked : null;
   selectedId = wineOpenId;
-  wineOpenSections.clear();
+  startWineSections();
   detailConfirmDelete = false;
   return Boolean(row || had);
 }
@@ -3244,6 +3244,11 @@ function wineSectionHTML(wine, key, title, summary, inner) {
     + (isOpen ? '<div class="wine-section-body">' + inner + "</div>" : "")
     + "</section>";
 }
+/* 와인을 새로 펼칠 때의 안쪽 줄: 아직 안 딴 병은 따기 전에 볼 '맛있게 마시는 법'을 펼쳐 두고, 마신 와인은 모두 접어 둔다 */
+function startWineSections() {
+  const wine = wineOpenId ? getWine(wineOpenId) : null;
+  wineOpenSections = new Set(wine && isStored(wine) ? ["serve"] : []);
+}
 function wineBodyHTML(wine) {
   const whisky = isWhisky(wine);
   const rateDate = wine.exchange_rate_date ? formatFullDate(wine.exchange_rate_date) : null;
@@ -3309,6 +3314,15 @@ function wineBodyHTML(wine) {
   if (wine.personal_notes) {
     sections += wineSectionHTML(wine, "mine", "내 메모", "", '<p class="wine-prose">' + linkAllNotes(wine.personal_notes, linkContext("", whisky)) + "</p>");
   }
+  /* 맛있게 마시는 법: 마실 시기 · 온도 · 브리딩 · 디캔팅 · 음식. 이 와인 자료가 아니라 일반 기준으로 적은 것은 맨 아래 회색 줄이 알려 준다 */
+  const serveCtx = linkContext("", whisky);
+  const serveRows = [["시기", wine.drink_window], ["온도", wine.serve_temp], [whisky ? "마시기" : "브리딩", wine.breathing], ["디캔팅", wine.decanting], ["음식", wine.food_pairing]]
+    .filter(function (r) { return r[1]; })
+    .map(function (r) { return [r[0], linkAllNotes(r[1], serveCtx)]; });
+  if (serveRows.length > 0) {
+    sections += wineSectionHTML(wine, "serve", "맛있게 마시는 법", "", textItemsHTML(serveRows)
+      + (wine.serve_basis ? '<p class="wine-rate-date">' + esc(wine.serve_basis) + "</p>" : ""));
+  }
   /* 가격 근거: 구매 판단의 둘째 줄부터. "이름: 내용" 줄은 왼쪽 이름 칸 목록(국내 · 미국 · 예상 …), 이름이 없는 예전 줄은 글머리표 */
   if (verdictReasons.length > 0) {
     const verdictCtx = linkContext("", whisky);
@@ -3324,17 +3338,16 @@ function wineBodyHTML(wine) {
       + (verdictOther.length > 0 ? '<ul class="note-list">' + verdictOther.join("") + "</ul>" : "")
       + (rateDate ? '<p class="wine-rate-date">' + esc(rateDate) + " 환율 기준</p>" : ""));
   }
-  /* 펼친 줄(시음 노트 · 가격 근거 · 조사 메모)마다 글 속 노트 이름을 처음 한 번씩 잇는다 */
+  /* 펼친 줄(마시는 법 · 시음 노트 · 가격 근거 · 조사 메모)마다 글 속 노트 이름을 처음 한 번씩 잇는다 */
   const tastingCtx = linkContext("", whisky);
   const tastingRows = [];
   if (wine.aroma) tastingRows.push(["향", linkAllNotes(wine.aroma, tastingCtx)]);
   if (wine.taste) tastingRows.push(["맛", linkAllNotes(wine.taste, tastingCtx)]);
   if (wine.finish) tastingRows.push(["여운", linkAllNotes(wine.finish, tastingCtx)]);
-  /* 품종 노트와 같은 이름(구조 · 음식)을 쓰고, 맛 막대는 "구조" 항목으로 넣는다 */
+  /* 품종 노트와 같은 이름(구조)을 쓰고, 맛 막대는 "구조" 항목으로 넣는다 */
   if (tasteMetrics.length > 0) {
     tastingRows.splice(Math.min(2, tastingRows.length), 0, ["구조", '<div class="taste-bars' + (whisky ? " is-whisky" : "") + '">' + tasteMetrics.map(function (m) { return tasteBarHTML(m.label, m.value); }).join("") + "</div>"]);
   }
-  if (wine.food_pairing) tastingRows.push(["음식", linkAllNotes(wine.food_pairing, tastingCtx)]);
   if (tastingRows.length > 0) {
     sections += wineSectionHTML(wine, "tasting", "시음 노트", "", textItemsHTML(tastingRows)
       + (wine.basis_note ? '<p class="wine-rate-date">' + esc(wine.basis_note) + "</p>" : ""));
@@ -3767,7 +3780,7 @@ function goWine(wine) {
   searchText = "";
   wineOpenId = String(id);
   selectedId = wineOpenId;
-  wineOpenSections.clear();
+  startWineSections();
   detailConfirmDelete = false;
   render();
   const item = document.getElementById("tile-" + wineOpenId) || document.getElementById("wine-" + wineOpenId);
@@ -3928,7 +3941,7 @@ appEl.addEventListener("click", function (event) {
     if (isWide()) { if (wineOpenId === id) return; notesOpenId = null; firstPicked = ""; }
     wineOpenId = wineOpenId === id ? null : id;
     selectedId = wineOpenId;
-    wineOpenSections.clear();
+    startWineSections();
     detailConfirmDelete = false;
     render({ keepScroll: true });
     const tile = document.getElementById("tile-" + id);

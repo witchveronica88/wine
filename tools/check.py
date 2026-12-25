@@ -19,6 +19,7 @@ FIELDS = [
     "photo_url", "photo_thumbnail_url",
     "consumed_date", "place", "rating", "my_comment", "personal_notes", "price_krw", "purchase_place",
     "aroma", "taste", "finish", "food_pairing", *TASTE, "basis_note",
+    "drink_window", "serve_temp", "breathing", "decanting", "serve_basis",
     "scores", "buy_verdict", "exchange_rate_date", "info_notes",
     "created_at", "updated_at",
 ]
@@ -31,6 +32,12 @@ CAVEAT = re.compile(r"(빈티지\s*자료|기술\s*자료|자료(를)?\s*기준)
 # 구매 판단은 값만 다룬다. 점수 · 평점 이야기는 점수 칸에
 SCORE_TALK = re.compile(r"(Vivino|비비노|점수|평점|평가|\d\s*점|파커|Parker|Suckling|Decanter|디캔터)", re.I)
 VERDICT_LINE = re.compile(r"^• [^:：]{1,6}: .+")
+# 맛있게 마시는 법: 와인은 네 칸을 모두 채운다(위스키는 breathing에 마시는 방법만). 연도나 온도가 글 맨 앞에 온다
+SERVE = ["drink_window", "serve_temp", "breathing", "decanting"]
+WINDOW = re.compile(r"^(\d{4})(?:~(\d{4}))?년|^(사고|사면|빈티지에서|되도록) ")
+TEMP = re.compile(r"^(\d{1,2})(?:~(\d{1,2}))?도")
+# 마시는 온도 · 시기 · 디캔팅은 조사 메모에 또 적지 않는다(보관 온도, 양조 온도는 괜찮다)
+SERVE_TALK = re.compile(r"(디캔팅|서빙|음용|(도|°C)(로|에서)[^.]{0,8} 마시|년까지 마시|지금 마셔)")
 SEPARATORS = r"[\s·.,()\-_/]"
 
 
@@ -141,6 +148,25 @@ def main():
         for key in ("aroma", "taste"):
             if CAVEAT.search(str(wine.get(key) or "")):
                 problems.append("%s: %s mentions its source; put that in basis_note" % (label, key))
+        for key in SERVE:
+            text = str(wine.get(key) or "")
+            if not text:
+                if not whisky:
+                    problems.append("%s: %s is required (맛있게 마시는 법)" % (label, key))
+                continue
+            if not text.endswith("다."):
+                problems.append("%s: %s must be a sentence ending in '~다.'" % (label, key))
+            if CAVEAT.search(text):
+                problems.append("%s: %s mentions its source; put that in serve_basis" % (label, key))
+        for key, pattern in (("drink_window", WINDOW), ("serve_temp", TEMP)):
+            text = str(wine.get(key) or "")
+            found = pattern.match(text)
+            if text and not found:
+                problems.append("%s: %s must start with the years / the temperature: %s" % (label, key, text))
+            elif found and found.group(2) and int(found.group(1)) >= int(found.group(2)):
+                problems.append("%s: %s range runs backwards: %s" % (label, key, text))
+        if SERVE_TALK.search(str(wine.get("info_notes") or "")):
+            warnings.append("%s: info_notes talks about serving; move it to 맛있게 마시는 법" % label)
         if whisky:
             # 위스키의 종류는 사전의 위스키 묶음 노트로 이어져야 한다. 품종 · 산지 노트는 보지 않는다
             if not any(n in norm(wine.get("whisky_style") or "") for n in names["whisky"]):

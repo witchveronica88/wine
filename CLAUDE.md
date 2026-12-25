@@ -49,7 +49,7 @@ If something is missing, leave the field empty. Don't ask again for optional fie
 
 ### What you fill in
 
-Read the label first (name, producer, vintage, region, alcohol, volume), then research the rest. Prefer sources for the same vintage; when you have to use another vintage or a general source, say so once in `basis_note`. Convert foreign prices to KRW and record the date in `exchange_rate_date`.
+Read the label first (name, producer, vintage, region, alcohol, volume), then research the rest. Prefer sources for the same vintage; when you have to use another vintage or a general source, say so once in `basis_note`. Every wine also gets 맛있게 마시는 법 (owner request 2026-12-25): look for the producer's sheet, a shop page and critics' drinking years for it; what you can't find comes from the general guide in the 사전 notes (서빙 온도 · 브리딩·에어링 · 디캔팅) and is named in `serve_basis`. Never invent a number. Convert foreign prices to KRW and record the date in `exchange_rate_date`.
 
 ### Fields, by where they show
 
@@ -73,13 +73,18 @@ Every record has exactly these fields, in this order (`tools/check.py` enforces 
 | | `my_comment` | the owner's one-line review, in their words |
 | | `personal_notes` | the owner's memo (food, company, situation) |
 | | `price_krw`, `purchase_place` | what the owner paid and where, or `null` / `""`. A gift is `purchase_place: "선물"` with `price_krw: null` |
-| 시음 노트 (research) | `aroma`, `taste`, `finish`, `food_pairing` | one to three plain sentences each, ending in "~다." No source talk inside the text |
+| 시음 노트 (research) | `aroma`, `taste`, `finish`, `food_pairing` | one to three plain sentences each, ending in "~다." No source talk inside the text. `food_pairing` shows as 음식 in 맛있게 마시는 법, so it doesn't repeat the temperature |
 | | `sweetness`, `acidity`, `tannin`, `body`, `finish_intensity` | 1–5, or `null` |
 | | `basis_note` | one sentence when the tasting text isn't from this vintage: `향·맛은 다른 빈티지 자료 기준이다.` |
+| 맛있게 마시는 법 (research) | `drink_window` | when to drink it, the years first: `2029~2048년에 마시기 가장 좋다. 빠르면 2026년부터 마셔도 된다.`, `2028년까지 마시기 좋다.`, with no vintage `사고 1년 안에 마시는 게 좋다.`, past its time `되도록 빨리 마시는 게 좋다.` Write years, never "지금" (it goes stale). When critics differ, the main range first, then the longer end |
+| | `serve_temp` | the number first: `16~18도로 마신다.`, `8~10도로 차게 마신다.` |
+| | `breathing` | how long ahead to open it: `마시기 1시간 전에 따서 잔에 따라 둔다.` or `따서 바로 마신다.` For sweet wines also how long an opened bottle keeps: `남으면 냉장고에 두고 2주 안에 마신다.` |
+| | `decanting` | `디캔터가 있으면 30분이면 충분하다.`, `꼭 하지 않아도 된다.`, `필요 없다.`; sparkling `하지 않는다. 기포가 빠진다.` |
+| | `serve_basis` | one sentence naming the items that did not come from a source about this wine, and what they came from: `시기·디캔팅은 이 와인 자료가 없어 일반 기준으로 적었다.` `""` when every item has its own source. Opening a white, rosé or sparkling wine right away without decanting is the default and needs no mention |
 | 점수 (research) | `scores` | list of `{source, vintage, score, ratingCount, note}`, all strings. `vintage` is a year, `통산` or `미상` |
 | 구매 판단 (research) | `buy_verdict` | lines starting with `• `, about prices only: no scores, ratings or reviews (those live in `scores`; `tools/check.py` refuses them). Every line is `• 이름: 내용`, short noun phrases like the other basic facts (no "~다" sentence up top). The owner records a wine after buying it (whether to buy is asked in chat), so the record answers "how much is this wine" rather than "should I buy it". Line 1, when there is one, is `• 적정가격: 국내 3만원 이하` (a fair price), the only price shown up top, as the basic fact right after the owner's 구매 price. Everything else is evidence (가격 근거), one price or one price reason each, starting with `• 시세: 국내 3만8,900원(데일리샷)` (what it sells for now; with no Korean price `• 시세: 국내 판매 못 찾음, 예상 4만~5만원(세금·유통비 포함)`, abroad `• 시세: 조지아 면세점 16.99유로(약 2만6천원)`). A gift or a restaurant bottle abroad has no 적정가격 and starts with 시세. Names (up to 4 characters, to fit the label column): `시세`, `국내` (a Korean shop price, with the shop), a country or `유럽` (a foreign shop price, always with KRW: `미국: 35~44달러, 약 4만7천~5만9천원`), `직구`, `면세점`, `가게` / `식당` (abroad), `예상`, `참고`. Prices abroad and in Korea differ, so when no Korean price was found add `예상`: foreign retail × about 1.5–2, written `예상: 국내라면 세금·유통비가 붙어 7만~10만원 선이다.` ("세금·유통비" links to the 개념 note 수입 와인 가격) |
 | | `exchange_rate_date` | `YYYY-MM-DD` the prices were converted at, or `null` |
-| 조사 메모 (research) | `info_notes` | `• ` lines, one fact each (producer story, vineyard, vintage, method, serving). Don't repeat the 병 정보 |
+| 조사 메모 (research) | `info_notes` | `• ` lines, one fact each (producer story, vineyard, vintage, method, storage). Don't repeat the 병 정보, and put temperature, decanting and drinking years only in 맛있게 마시는 법 (`tools/check.py` warns) |
 | system | `created_at`, `updated_at` | ISO timestamps. Bump `updated_at` on every edit |
 
 ### 위스키 (owner decision 2026-12-25: the owner drinks little whisky, so it lives in this site, not in its own)
@@ -96,6 +101,7 @@ A whisky is a record in `data/wines.json` with `wine_type: "whisky"`, the same p
 
 - Fields used differently: `grapes` is the grain (원료: `보리 맥아`, `옥수수 70% · 밀 16% · 맥아 14%`), `vintage` is `""` (a year only when the label prints a distilled or bottled year), `acidity` and `tannin` are `null`, `region` is the whisky region (`스페이사이드`, `켄터키`) and `country` is `스코틀랜드`, not 영국. In `scores`, `vintage` is `통산`, `""` or the release year.
 - `consumed_date` is the first day it was drunk. A glass at a bar: `consumed_date` + `still_open: false`. A bottle at home, unopened: no `consumed_date`. Opened and not finished: `consumed_date` + `still_open: true`; the owner doesn't have to say it, but ask once when it isn't clear whether a bottle is left.
+- 맛있게 마시는 법: `breathing` says how to drink it (니트, 물 몇 방울, 얼음, 하이볼) and shows under the label 마시기. `drink_window`, `serve_temp`, `decanting` and `serve_basis` are usually `""`.
 - `buy_verdict` follows the same rules. Whisky is taxed far more than wine in Korea (주세 72%, note 수입 위스키 가격), so don't use the wine multiplier for `예상`; compare with Korean prices of similar bottles, or leave it out.
 - On screen: a 위스키 pill at the end of the type pills in 기록 and 보관 (like every type, only once there is a bottle), and the title says "마신 위스키" / "보관 중인 위스키" while it is picked. 전체 holds wines and whiskies together. A `still_open` bottle is in both 기록 (by its first day) and 보관, where its last gray line is "**마시는 중** · 26.12.24부터" instead of 들인 날, and its 마신 날 says "2026.12.24 · 아직 마시는 중".
 - The gray line is 위스키 · age · country; the age is left out when the name already has it (`wineMeta`). Facts: 구매 · 적정가격 · 생산자 · 지역 · 종류 · 원료 · 캐스크 · 도수 · 용량 · 마신 날 · 마신 곳. The 구조 bars are 단맛 · 스모키 · 바디 · 여운. Everything else is the same as a wine.
@@ -251,7 +257,7 @@ Search (통합 검색): every tab has the same search box ("와인 · 품종 · 
 
 - In 지역 and 품종 facts the text stays as written, and only the part that names a note is shown in `--accent` color (no bold, no icon). Tapping it opens that note in 사전. Example: "토카이(토카이-헤저여)" → only "토카이" is colored.
 - Matching (`matchNotesInText`) checks each note's title, English name and aliases, ignoring spaces, "·", "-", "/" and brackets. When names overlap the longer one wins ("쁘띠 시라" beats "시라"), and each note is linked once, at its first appearance. The same matching decides which wines an opened note lists.
-- Links go both ways and everywhere text is shown (`linkAllNotes`): every 품종, 산지 and 개념 name found in a note's 특징/뜻 and details, and in a wine's 한줄평, 내 메모, 시음 노트, 적정가격 · 가격 근거 and 조사 메모, is colored the same way and opens its note. Rules:
+- Links go both ways and everywhere text is shown (`linkAllNotes`): every 품종, 산지 and 개념 name found in a note's 특징/뜻 and details, and in a wine's 한줄평, 내 메모, 맛있게 마시는 법, 시음 노트, 적정가격 · 가격 근거 and 조사 메모, is colored the same way and opens its note. Rules:
   - A note never links to itself, and within one block (one opened note, or one opened wine section) each note is linked only at its first appearance, so the text doesn't turn all colored.
   - Overlaps: the longer name wins; at equal length an exact note title beats an alias, then 품종/산지 beat 개념 (so "샴페인" opens the 개념 note, not 샹파뉴 via its alias).
   - Names shorter than two characters (개념 "색") are never matched.
@@ -272,7 +278,7 @@ An opened note and an opened wine use the same pieces, so the same kind of text 
 
 - **One-line summary** at the top of an opened wine: the owner's rating and `my_comment` (nothing when the owner gave neither), `--fs-m` regular, 16px above the next part. A note has no separate summary line: its `summary` is the first label-column item (특징 / 뜻).
 - **Label column** — one format for every labelled piece, prose or short fact: the label sits in a 64px left column (`--fs-s` gray bold, `word-break: keep-all` in case a longer label ever comes back), the content on the right in `--fs-m` regular, first lines on the same baseline, 16px between items, no dividers, no boxes.
-  - Text items (`textItemsHTML`, `.text-items`): note summary + details and the wine's 시음 노트.
+  - Text items (`textItemsHTML`, `.text-items`): note summary + details and the wine's 맛있게 마시는 법 and 시음 노트.
   - Short facts (`.wine-facts`): the wine's basic facts (생산자, 도수 …), 8px apart.
 - Anything inside an item stays in the right column in regular weight. The wine's 구조 item holds thin bars (6px) with gray `--fs-s` regular names (당도 · 산도 · 타닌 · 바디 · 여운) and gray numbers, so they never look like item labels.
 - **Bullets** (`.note-list`): one fact per bullet, accent markers.
@@ -290,10 +296,11 @@ Every opened wine uses the same order. Skip any part that has no data.
 1. Bottle photo: the full `photo_url` (not the label-crop thumb), 340px tall on phones (420px from 768px), with pinch zoom. Tapping it opens a full-screen lightbox with the full photo (pinch zoom, one finger pans once zoomed; 닫기 button, Esc or tapping outside closes it).
 2. 내 평가: the owner's ★ rating and `my_comment` on one line (the one-line summary format above). Shown only when the owner gave them. This spot is for the owner's own words; the researched price is the 적정가격 fact below.
 3. Basic facts, always visible: short facts in the label-column format above, no dividers. Order: 구매 (what the owner paid · where) · 적정가격 · 생산자 · 지역 · 품종 · 도수 · 용량 · 마신 날 (or 상태 for a stored bottle) · 마신 곳. 구매 and 적정가격 come first and side by side so the price shows as soon as the wine opens and the paid price can be compared with a fair price. 적정가격 is the first line of `buy_verdict` (an older record whose first line is a sentence with no name shows it as 가격); 시세 and the rest stay in 가격 근거. 나라 and 빈티지 are left out because the sticky wine row above already shows type · vintage · country. 지역 and 품종 link to their study notes. Short facts only, never prose.
-4. Inner ＋ rows, closed by default, in this order:
+4. Inner ＋ rows, closed by default (on a stored bottle 맛있게 마시는 법 starts open, because it is read before opening the bottle; `startWineSections`), in this order:
    - 내 메모 (`personal_notes`)
+   - 맛있게 마시는 법: label-column items in this order: 시기 (`drink_window`) · 온도 (`serve_temp`) · 브리딩 (`breathing`; 마시기 on a whisky) · 디캔팅 (`decanting`) · 음식 (`food_pairing`), then `serve_basis` as one gray `--fs-s` line
    - 가격 근거: the `buy_verdict` lines after 적정가격 (시세 first), `이름: 내용` lines in the label-column short-fact format (`.wine-facts`: 국내 · 미국 · 예상 …), then a gray "YYYY.MM.DD 환율 기준" line. A line with no name (older format) shows as a bullet. Left out when there are no such lines
-   - 시음 노트: label-column items in this order: 향 · 맛 · 구조 (the 당도 · 산도 · 타닌 · 바디 · 여운 bars) · 여운 · 음식 (`food_pairing`), then `basis_note` as one gray `--fs-s` line
+   - 시음 노트: label-column items in this order: 향 · 맛 · 구조 (the 당도 · 산도 · 타닌 · 바디 · 여운 bars) · 여운, then `basis_note` as one gray `--fs-s` line
    - 점수: one divider row per score: the source (`--fs-m` bold) on the left and the score (`--fs-m` bold, accent) on the right, then one gray `--fs-s` line "vintage · count · note". No big numbers.
    - 조사 메모 (`info_notes`) as bullets
    A collapsed inner row shows only its title (no counts or item lists). Inner rows follow the inner-level opened style: full-width background with the outer bar redrawn, sticky under the wine row, content indented 16px behind a 2px gray guide line.
