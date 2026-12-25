@@ -34,7 +34,8 @@ SCORE_TALK = re.compile(r"(Vivino|비비노|점수|평점|평가|\d\s*점|파커
 VERDICT_LINE = re.compile(r"^• [^:：]{1,6}: .+")
 # 맛있게 마시는 법: 와인은 네 칸을 모두 채운다(위스키는 breathing에 마시는 방법만). 연도나 온도가 글 맨 앞에 온다
 SERVE = ["drink_window", "serve_temp", "breathing", "decanting"]
-WINDOW = re.compile(r"^(\d{4})(?:~(\d{4}))?년|^(사고|사면|빈티지에서|되도록) ")
+# 보관 목록의 마실 시기와 정렬이 이 앞부분을 읽는다(index.html drinkWhen)
+WINDOW = re.compile(r"^(\d{4})(?:~(\d{4}))?년|^사고 (?:\d+~)?\d+(?:년(?: 반)?|개월) 안|^빈티지에서 \d+년 안|^(?:사면|되도록) ")
 TEMP = re.compile(r"^(\d{1,2})(?:~(\d{1,2}))?도")
 # 마시는 온도 · 시기 · 디캔팅은 조사 메모에 또 적지 않는다(보관 온도, 양조 온도는 괜찮다)
 SERVE_TALK = re.compile(r"(디캔팅|서빙|음용|(도|°C)(로|에서)[^.]{0,8} 마시|년까지 마시|지금 마셔)")

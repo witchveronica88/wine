@@ -2002,7 +2002,8 @@ let wineOpenId = null;
 let wineOpenSections = new Set(); /* an opened wine can have several inner sections open */
 let formMode = null; /* "edit" while the edit form is open */
 let searchText = "";
-let sortMode = "recent";
+const sortBy = { records: "recent", stored: "recent" }; /* 기록 · 보관 탭이 각자 고른 정렬 */
+function currentSort() { return sortBy[activeTab] || "recent"; }
 let typeFilter = "all";
 const typeFilterBy = {}; /* 기록 · 보관 탭이 각자 고른 종류 알약 */
 let collectionScroll = 1;
@@ -2701,6 +2702,7 @@ function wineMeta(wine) {
   return [typeLabels[wine.wine_type] || "", age, wine.vintage ? vintageLabel(wine.vintage) : "", wine.country].filter(Boolean).join(" · ");
 }
 function filteredWines() {
+  const sortMode = currentSort();
   const matched = tabWines().filter(function (wine) {
     return typeFilter === "all" || wine.wine_type === typeFilter;
   });
@@ -2772,19 +2774,33 @@ function detailPaneHTML() {
   }
   return html + "</aside>";
 }
-/* 보관 목록의 '마실 시기': 시기 글(drink_window) 맨 앞의 연도를 올해와 견줘 한마디로 줄인다.
-   아직 이르면 "2029년부터", 마시기 좋은 때면 "2027년까지", 지났으면 "되도록 빨리". 연도가 없는 글은 "사고 1년 안"처럼 앞부분만 */
+/* 보관 목록의 '마실 시기'와 마실 시기 순: 시기 글(drink_window) 맨 앞을 오늘과 견줘 한마디(label)와 차례(order)로 바꾼다.
+   차례는 때가 지난 병("되도록 빨리") → 마시기 좋은 병("2027년까지", 마감이 빠른 순) → 아직 이른 병("2029년부터") → 모르는 병.
+   연도가 없는 "사고 1년 반 안"은 들인 날에서 센다 */
+function yearPoint(year, month, day) { return year + (month - 1 + (day - 1) / 31) / 12; }
 function drinkWhen(wine) {
   const text = String(wine.drink_window || "");
+  const today = new Date();
+  const now = yearPoint(today.getFullYear(), today.getMonth() + 1, today.getDate());
   const years = text.match(/^(\d{4})(?:~(\d{4}))?년/);
+  const after = text.match(/^사고 (?:\d+~)?(\d+)(년|개월)( 반)? 안/);
+  let from = 0;
+  let end = 0;
+  let label = "";
   if (years) {
-    const now = new Date().getFullYear();
-    const last = Number(years[2] || years[1]);
-    if (years[2] && Number(years[1]) > now) return years[1] + "년부터";
-    return last < now ? "되도록 빨리" : last + "년까지";
+    from = years[2] ? Number(years[1]) : 0;
+    label = (years[2] || years[1]) + "년까지";
+    end = Number(years[2] || years[1]) + 1; /* 그해 마지막 날까지 */
+  } else if (after) {
+    const added = String(wine.created_at || "").slice(0, 10).split("-").map(Number);
+    label = after[0];
+    end = yearPoint(added[0], added[1], added[2]) + Number(after[1]) / (after[2] === "년" ? 1 : 12) + (after[3] ? 0.5 : 0);
+  } else if (!/^(되도록|사면) /.test(text)) {
+    return { label: (text.match(/^빈티지에서 .+? 안/) || [""])[0], order: 30000 };
   }
-  if (/^(되도록|사면) /.test(text)) return "되도록 빨리";
-  return (text.match(/^(?:사고|빈티지에서) .+? 안/) || [""])[0];
+  if (from > now) return { label: from + "년부터", order: 20000 + from };
+  if (end <= now) return { label: "되도록 빨리", order: end };
+  return { label: label, order: 10000 + end };
 }
 function wineRowHTML(wine, withYear, hideStoredMark) {
   const thumb = wine.photo_thumbnail_url || wine.photo_url
@@ -2794,7 +2810,7 @@ function wineRowHTML(wine, withYear, hideStoredMark) {
   const original = wineOriginalName(wine);
   const isOpen = wineOpenId === String(wine.id);
   /* 그 자리에서 펼치면 바로 아래 '맛있게 마시는 법'에 시기가 나오니 제목 줄에서는 뺀다 */
-  const when = isStored(wine) && hideStoredMark && !(isOpen && !isWide()) ? drinkWhen(wine) : "";
+  const when = isStored(wine) && hideStoredMark && !(isOpen && !isWide()) ? drinkWhen(wine).label : "";
   return '<article class="wine-item' + (isOpen ? " open" : "") + '" id="wine-' + esc(wine.id) + '">'
     + '<button class="wine-row" data-action="toggle-wine" data-id="' + esc(wine.id) + '" aria-expanded="' + isOpen + '" aria-label="' + esc(ariaLabel) + '">'
     + '<span class="wine-thumb">' + thumb + "</span>"
@@ -2840,6 +2856,7 @@ function typeFilterHTML() {
 }
 /* 와인 카드: 보관은 줄 목록 카드 하나, 기록은 병 사진 그리드. 첫 카드의 첫 줄 오른쪽에는 정렬 메뉴 */
 function wineCardsHTML(list) {
+  const sortMode = currentSort();
   /* 보관: 카드 하나. 줄 날짜는 들인 날(created_at), 오른쪽 정렬 메뉴도 있다 */
   if (activeTab === "stored") {
     if (list.length === 0) {
@@ -2848,6 +2865,7 @@ function wineCardsHTML(list) {
         + (typeFilter !== "all" ? '<button class="text-button" data-action="reset-filters">전체 보기</button>' : "") + "</div></div>";
     }
     const storedSorted = list.slice().sort(function (a, b) {
+      if (sortMode === "when") return drinkWhen(a).order - drinkWhen(b).order || String(b.created_at).localeCompare(String(a.created_at));
       if (sortMode === "name") return wineTitle(a).localeCompare(wineTitle(b), "ko-KR");
       if (sortMode === "rating") return (b.rating || 0) - (a.rating || 0) || String(b.created_at).localeCompare(String(a.created_at));
       return String(b.created_at).localeCompare(String(a.created_at));
@@ -2906,7 +2924,9 @@ function wineTileHTML(wine, badge) {
 }
 /* 평점이 하나도 없으면 평점 순은 의미가 없으니 뺀다 */
 function sortSelectHTML(firstLabel) {
+  const sortMode = currentSort();
   const options = [["recent", firstLabel || "최근 마신 순"]];
+  if (activeTab === "stored" && tabWines().some(function (w) { return drinkWhen(w).label; })) options.push(["when", "마실 시기 순"]);
   if (wines.some(function (w) { return w.rating !== null && w.rating !== undefined; })) options.push(["rating", "평점 높은 순"]);
   options.push(["name", "이름 순"]);
   return '<label class="sort-control"><span class="sr-only">정렬</span><select id="sort-select" aria-label="와인 기록 정렬">'
@@ -3907,7 +3927,9 @@ function bindViewEvents() {
   const sortSelect = document.getElementById("sort-select");
   if (sortSelect) {
     sortSelect.addEventListener("change", function () {
-      sortMode = sortSelect.value;
+      sortBy[activeTab] = sortSelect.value;
+      /* 가로 태블릿에서 앱이 대신 골라 둔 첫 줄은, 새 순서의 첫 줄로 다시 고른다 */
+      if (firstPicked && wineOpenId === firstPicked) { wineOpenId = null; selectedId = null; firstPicked = ""; }
       render({ keepScroll: true });
     });
   }
