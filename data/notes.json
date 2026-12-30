@@ -4365,6 +4365,11 @@
   }
  },
  "images": {
+  "basics:귀부 와인": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Botrytis_cinerea_on_wine_graps.jpg/500px-Botrytis_cinerea_on_wine_graps.jpg",
+   "credit": "Alexandre Dulaunoy, CC BY-SA 2.0",
+   "focus": "82% 50%"
+  },
   "basics:눈물·다리": {
    "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Wine_legs.jpg",
    "credit": "FlagSteward at English Wikipedia (Original text: FlagSteward (talk)), CC BY-SA 3.0"
@@ -4407,6 +4412,11 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/032_Destil%C2%B7leria_de_whisky_Tomatin%2C_b%C3%B3tes_al_celler.jpg/500px-032_Destil%C2%B7leria_de_whisky_Tomatin%2C_b%C3%B3tes_al_celler.jpg",
    "credit": "Enric, CC BY-SA 4.0"
   },
+  "basics:스크루캡": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Dissasembled_Stelvin_screwcap_from_wine_bottle.jpg/500px-Dissasembled_Stelvin_screwcap_from_wine_bottle.jpg",
+   "credit": "Wnissen, CC BY-SA 3.0",
+   "focus": "68% 50%"
+  },
   "basics:스파클링 와인": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Glass_of_sparkling_wine.jpg/500px-Glass_of_sparkling_wine.jpg",
    "credit": "JIP, CC BY-SA 4.0"
@@ -4414,6 +4424,14 @@
   "basics:아로마": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Wine_Aroma_Wheel.jpg/500px-Wine_Aroma_Wheel.jpg",
    "credit": "Aromaster, CC BY-SA 3.0"
+  },
+  "basics:아파시멘토": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Passito_z01.JPG/500px-Passito_z01.JPG",
+   "credit": "Zyance, CC BY 3.0"
+  },
+  "basics:오렌지 와인": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Orange_wine_1.jpg/500px-Orange_wine_1.jpg",
+   "credit": "Weingut Drei Herren, CC0"
   },
   "basics:오크 숙성": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Oak_Barrels_%283712964115%29.jpg/500px-Oak_Barrels_%283712964115%29.jpg",
@@ -4444,6 +4462,10 @@
   "basics:테루아": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Soil_Variations_-_Terroir_Explained_%284486553374%29.jpg/500px-Soil_Variations_-_Terroir_Explained_%284486553374%29.jpg",
    "credit": "Rexness, CC BY-SA 2.0"
+  },
+  "basics:프로세코": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/A_bottle_of_Prosecco.jpg/500px-A_bottle_of_Prosecco.jpg",
+   "credit": "Robertgombos, CC BY-SA 4.0"
   },
   "basics:피트": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Isle_of_Skye_-_Peat_Harvesting_%283721751896%29.jpg/500px-Isle_of_Skye_-_Peat_Harvesting_%283721751896%29.jpg",
@@ -4683,6 +4705,10 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/New_vineyard_planting_and_existing_vineyards_in_the_Langhe%2C_Piedmont_Italy.jpg/500px-New_vineyard_planting_and_existing_vineyards_in_the_Langhe%2C_Piedmont_Italy.jpg",
    "credit": "Andrea Stefanini, CC BY 2.0"
   },
+  "regions:한국": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Korea-Cheongju-Vineyard-01.jpg/500px-Korea-Cheongju-Vineyard-01.jpg",
+   "credit": "manray3, CC BY-SA 2.0"
+  },
   "regions:헤레스": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Jerez_de_la_Frontera_%281981%29_17.jpg/500px-Jerez_de_la_Frontera_%281981%29_17.jpg",
    "credit": "LBM1948, CC BY-SA 4.0"
@@ -4733,6 +4759,10 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Malbec_grapes_on_the_vine.jpg/500px-Malbec_grapes_on_the_vine.jpg",
    "credit": "Micah MacAllen, CC BY-SA 2.0"
   },
+  "varieties:머스캣 베일리 에이": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Japanese_wine_Muscat_Bailey-A.jpg/500px-Japanese_wine_Muscat_Bailey-A.jpg",
+   "credit": "jetalone, CC BY 2.0"
+  },
   "varieties:메를로": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Merlot_grapes_in_Bourg_vineyard.jpg/500px-Merlot_grapes_in_Bourg_vineyard.jpg",
    "credit": "michael clarke stuff, CC BY-SA 2.0",
@@ -4757,6 +4787,10 @@
   "varieties:비오니에": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Viognier_grape_cluster.JPG/500px-Viognier_grape_cluster.JPG",
    "credit": "Agne27, CC BY-SA 3.0"
+  },
+  "varieties:쁘띠 베르도": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/01_Petit_verdot.jpg/500px-01_Petit_verdot.jpg",
+   "credit": "Eric Hwang, CC BY 2.0"
   },
   "varieties:쁘띠 시라": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Petite_Sirah_in_bloom.jpg/500px-Petite_Sirah_in_bloom.jpg",
