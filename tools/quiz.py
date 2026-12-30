@@ -9,7 +9,7 @@ usage:
 문제 종류
 - which(어느 노트): 노트의 한 줄 설명(특징/뜻)을 그대로 보여 주고, 어느 품종·산지·개념인지 4개 중에서 고른다.
 - blank(빈칸): 노트 항목 글에서 다른 노트의 이름 하나를 ____로 비우고 4개 중에서 고른다.
-  틀린 보기는 같은 갈래(같은 색 품종, 같은 나라 산지, 같은 묶음 개념)의 노트이고,
+  틀린 보기는 같은 갈래(같은 색 품종, 같은 나라 산지, 같은 묶음 개념)의 노트이고(문제를 낸 노트 자신은 뺀다),
   문제를 낸 노트의 글에 한 번도 나오지 않는 이름만 쓴다(그래서 노트를 읽으면 답이 하나로 정해진다).
 번호(id)는 한 번 정하면 바꾸거나 다시 쓰지 않는다. 문제를 빼야 하면 "retired": true로 남긴다.
 """
@@ -134,6 +134,8 @@ def check(verbose=True):
             elif t.replace(BLANK, q.get("answer", "")) != text:
                 problems.append("%s: 빈칸에 답을 넣은 글이 노트 글과 다르다 (%s · %s)" % (tag, src, q.get("item")))
             akind = q.get("answerKind", "")
+            if akind + ":" + src.split(":", 1)[1] in [akind + ":" + o for o in opts] and akind == kind:
+                problems.append("%s: 문제를 낸 노트가 보기에 들어 있다" % tag)
             for o in opts:
                 if (akind + ":" + o) not in notes:
                     problems.append("%s: 보기 '%s'의 노트가 없다" % (tag, o))
@@ -219,7 +221,7 @@ GLOBAL_USE = {}  # 같은 낱말이 너무 자주 답이 되지 않게(한 낱�
 
 
 def make_blank(notes, src, label, text, rng, used_answers):
-    ftext = full_text(src)
+    ftext = full_text(src) + " " + " ".join(names(src))  # 문제를 낸 노트 자신도 보기로 쓰지 않는다
     for s, e, ans, nm in name_spans(notes, text):
         if nm != ans["title"] or ans["key"] == src["key"] or ans["title"] in used_answers or GLOBAL_USE.get(ans["title"], 0) >= 3:
             continue

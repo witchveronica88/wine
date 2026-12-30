@@ -61,8 +61,8 @@ Every record has exactly these fields, in this order (`tools/check.py` enforces 
 | | `name` | as printed on the label |
 | | `name_ko` | the Korean name, written the way Korean shops and importers write it: `그라모나 제싸미`. It is the row title; `name` shows under it in gray |
 | | `producer` | Korean name, then the original in brackets: `케이머스 빈야드(Caymus Vineyards)` |
-| | `country`, `region` | Korean. Use the names in `data/notes.json` so they link (see "Links from a wine to its notes") |
-| | `grapes` | Korean names with percentages when known: `카베르네 소비뇽 85% · 시라 10% · 카르메네르 5%` |
+| | `country`, `region` | Korean. Use the names in `data/notes.json` so they link (see "Links from a wine to its notes"). `region` goes from wide to narrow with the village in brackets, and doesn't repeat the country: `보르도 · 페삭 레오냥`, `카헤티 · 구르자아니(카치레티 마을)` |
+| | `grapes` | Korean names with percentages when known: `카베르네 소비뇽 85% · 쉬라 10% · 카르메네르 5%`, joined with " · ". When only another vintage's ratio is known, leave it out here and say it in `info_notes` |
 | | `vintage` | `"2023"`, or `""` for NV / unknown |
 | | `wine_type` | `red`, `white`, `sparkling`, `rose`, `orange`, `dessert`, `fortified` or `whisky` (see "위스키" below) |
 | | `alcohol_percent`, `volume_ml` | `"13.5%"`, `750` |
@@ -81,11 +81,21 @@ Every record has exactly these fields, in this order (`tools/check.py` enforces 
 | | `breathing` | how long ahead to open it: `마시기 1시간 전에 따서 잔에 따라 둔다.` or `따서 바로 마신다.` For sweet wines also how long an opened bottle keeps: `남으면 냉장고에 두고 2주 안에 마신다.` |
 | | `decanting` | `디캔터가 있으면 30분이면 충분하다.`, `꼭 하지 않아도 된다.`, `필요 없다.`; sparkling `하지 않는다. 기포가 빠진다.` |
 | | `serve_basis` | one sentence naming the items that did not come from a source about this wine, and what they came from: `시기·디캔팅은 이 와인 자료가 없어 일반 기준으로 적었다.` `""` when every item has its own source. Opening a white, rosé or sparkling wine right away without decanting is the default and needs no mention |
-| 점수 (research) | `scores` | list of `{source, vintage, score, ratingCount, note}`, all strings. `vintage` is a year, `통산` or `미상` |
-| 구매 판단 (research) | `buy_verdict` | lines starting with `• `, about prices only: no scores, ratings or reviews (those live in `scores`; `tools/check.py` refuses them). Every line is `• 이름: 내용`, short noun phrases like the other basic facts (no "~다" sentence up top). The owner records a wine after buying it (whether to buy is asked in chat), so the record answers "how much is this wine" rather than "should I buy it". Line 1, when there is one, is `• 적정가격: 국내 3만원 이하` (a fair price), the only price shown up top, as the basic fact right after the owner's 구매 price. Everything else is evidence (가격 근거), one price or one price reason each, starting with `• 시세: 국내 3만8,900원(데일리샷)` (what it sells for now; with no Korean price `• 시세: 국내 판매 못 찾음, 예상 4만~5만원(세금·유통비 포함)`, abroad `• 시세: 조지아 면세점 16.99유로(약 2만6천원)`). A gift or a restaurant bottle abroad has no 적정가격 and starts with 시세. Names (up to 4 characters, to fit the label column): `시세`, `국내` (a Korean shop price, with the shop), a country or `유럽` (a foreign shop price, always with KRW: `미국: 35~44달러, 약 4만7천~5만9천원`), `직구`, `면세점`, `가게` / `식당` (abroad), `예상`, `참고`. Prices abroad and in Korea differ, so when no Korean price was found add `예상`: foreign retail × about 1.5–2, written `예상: 국내라면 세금·유통비가 붙어 7만~10만원 선이다.` ("세금·유통비" links to the 개념 note 수입 와인 가격) |
+| 점수 (research) | `scores` | list of `{source, vintage, score, ratingCount, note}`, all strings. `vintage` is a year, `통산` (all vintages together, shown as "전체 빈티지"), `미상` (the wine has vintages but the source doesn't say which), or `""` for a wine without vintages. 100-point and 5-point scores are just the number (`92`, `4.2`); only other scales say so (`16/20`). A critic's drinking years go in `note` as `마실 시기 2025~2030년` |
+| 구매 판단 (research) | `buy_verdict` | lines starting with `• `, about prices only: no scores, ratings or reviews (those live in `scores`; `tools/check.py` refuses them). Every line is `• 이름: 내용`, short noun phrases like the other basic facts (no "~다" sentence up top). The owner records a wine after buying it (whether to buy is asked in chat), so the record answers "how much is this wine" rather than "should I buy it". Line 1, when there is one, is `• 적정가격: 국내 3만원 이하` (a fair price), the only price shown up top, as the basic fact right after the owner's 구매 price. Everything else is evidence (가격 근거), one price or one price reason each, starting with `• 시세: 국내 3만8,900원(데일리샷)` (what it sells for now; with no Korean price `• 시세: 국내 판매 못 찾음, 예상 4만~5만원(세금·유통비 포함)`, abroad `• 시세: 조지아 면세점 16.99유로(약 2만6천원)`). A gift or a restaurant bottle abroad has no 적정가격 and starts with 시세. Names (up to 4 characters, to fit the label column): `시세`, `국내` (a Korean shop price, with the shop), a country or `유럽` (a foreign shop price, always with KRW: `미국: 35~44달러, 약 4만7천~5만9천원`), `직구`, `면세점`, `가게` / `식당` (abroad), `예상`, `참고`. Prices abroad and in Korea differ, so when no Korean price was found add `예상`: foreign retail × about 1.5–2, written `예상: 국내라면 세금·유통비가 붙어 7만~10만원 선이다.` ("세금·유통비" links to the 개념 note 수입 와인 가격); when the 시세 line already holds the estimate, no separate 예상 line. Amounts read `2만5천원`, `4만9,900원`, `9,500원` |
 | | `exchange_rate_date` | `YYYY-MM-DD` the prices were converted at, or `null` |
 | 조사 메모 (research) | `info_notes` | `• ` lines, one fact each (producer story, vineyard, vintage, method, storage). Don't repeat the 병 정보, and put temperature, decanting and drinking years only in 맛있게 마시는 법 (`tools/check.py` warns) |
 | system | `created_at`, `updated_at` | ISO timestamps. Bump `updated_at` on every edit |
+
+### 글쓰기 (문장과 낱말)
+
+The owner asked for this check of every text on 2026-12-30: right facts, right spelling, natural Korean.
+
+- Facts: when sources disagree, use the producer's sheet of the same vintage; if none settles it, write the range (`15.5~16%`) or say so in `info_notes`. Drop a claim nobody confirms. What isn't known stays unknown (`못 찾았다`).
+- Short plain sentences: "A·B 향이 나고, C 향이 더해진다." No translation tone (~에 의해, ~되고 있다, 가장 ~ 중 하나, 핵심을 이루다), no jargon (뉘앙스, 미디엄 풀, 미들 팔릿, 3차 향, 핵과). Numbers such as 잔당 and 산도 go in `info_notes` as `잔당은 리터당 91g, 산도는 리터당 5.8g이다.`
+- One spelling everywhere: 과일(과실 ✕), 제비꽃(바이올렛 ✕), 쉬라(시라 ✕, except 쁘띠 시라), 감귤 향, 열대 과일, 블루치즈, 샤퀴테리, 리소토, 캐러멜, 계피(시나몬 ✕), 바비큐, 흰살생선, 토마토소스·크림소스, 소고기구이·양고기구이(붙여 씀), 달큼하다(달큰하다 ✕), 오래가다, 효모 앙금, 프랑스 오크통, 야생 효모, 카바(까바 ✕), 샤렐로, 레세르바(스페인)·리제르바(이탈리아), 푸토뇨시, 스크루캡, 페삭 레오냥, 코트 드 가스코뉴, 파소 로블스, 나파 밸리, 로열 토카이, 몬세라트산맥(산맥은 붙여 씀). A vintage is `2021년산`.
+- 국내 수입사, 국내 수입 라벨, never 한국 수입사: 한국 is a 산지 note, so the word would turn into a link.
+- A spell checker (바른한글, k-skill `korean-spell-check`) catches real mistakes, but it also flags every foreign name; judge each one.
 
 ### 위스키 (owner decision 2026-12-25: the owner drinks little whisky, so it lives in this site, not in its own)
 
@@ -197,6 +207,7 @@ Colors (색; the owner picked draft 1 of 4 on 2026-12-23, "카리냥 단풍잎�
 - The phone's status bar follows `--bg`: `syncThemeColor` repeats the four `--bg` values. Change them together with the two `theme-color` metas and `manifest.webmanifest`.
 - Every text must reach 4.5:1 against what is really behind it, in both modes and in 보관, also the text directly on the background. Measure again when a color changes (at the time of the change: 7.3 or more on the background, 5.4 or more everywhere).
 - Body text has `-0.01em` letter spacing.
+- A line never starts with "·" or "~": `keepMarks` puts a no-break mark (U+2060) before them in everything drawn on screen (not in the edit form).
 
 와인 기록:
 - Tabs are the wine-type filters (전체, 레드, 화이트 …) with counts, plain text with no colored dots.
@@ -231,7 +242,7 @@ Bottom tabs: 사전 · 보관 · 기록 (3 tabs; the old 홈 tab was merged into
 Quiz questions (`data/quiz.json`, checked by `tools/quiz.py`, which `tools/check.py` runs):
 - Two types, chosen for this note (there is no 연대기 here, so the tea note's ordering type is dropped):
   - `which` (어느 품종/산지/개념일까요): `text` is a note's 특징/뜻 line copied exactly; the 4 options are that note and 3 notes of the same 갈래 (same color for 품종, same country for 산지 when there are enough, else other 산지; same group for 개념). No option's name may appear in the text.
-  - `blank` (빈칸 채우기): `text` is one note item (특징/뜻 or a detail line) copied exactly with one other note's exact title replaced by `____`; `answerKind` is that note's kind. Wrong options are notes of the same kind and group whose names never appear anywhere in the source note, so reading the note gives exactly one answer. When a particle follows the blank, all options share the same final-consonant (받침) status. 쉬라/쉬라즈 and 진판델/프리미티보 are one grape, so they are never wrong options for each other. One word is a blank's answer at most 3 times.
+  - `blank` (빈칸 채우기): `text` is one note item (특징/뜻 or a detail line) copied exactly with one other note's exact title replaced by `____`; `answerKind` is that note's kind. Wrong options are notes of the same kind and group whose names never appear anywhere in the source note, so reading the note gives exactly one answer. The source note itself is never an option. When a particle follows the blank, all options share the same final-consonant (받침) status. 쉬라/쉬라즈 and 진판델/프리미티보 are one grape, so they are never wrong options for each other. One word is a blank's answer at most 3 times.
 - Never write a new sentence for a question, never change a note sentence for a quiz, and never quiz contradictory or unknown content.
 - `explain` has one entry per option, in option order: `{note: "kind:title", item, quote}` where `quote` is that note item word for word (the source sentence for the right blank answer, the option note's 특징/뜻 otherwise).
 - `id` is a permanent number (the owner says "퀴즈 12번", and the browser stores answers by it): never renumber or reuse one. To drop a question keep it with `"retired": true`.
@@ -243,7 +254,7 @@ Search (통합 검색): every tab has the same search box ("와인 · 품종 · 
 
 사전 (the note tab; `dictPills`, `noteTabs` in `index.html`). It holds three kinds of notes: 품종 (`varieties`), 산지 (`regions`) and 개념 (`basics`).
 - The pill row, with counts: 품종 · 산지 · 종류 · 맛과 향 · 마시기 · 용어 · 위스키. The last five are the 개념 groups (the `group` in each `basicRows` entry). There is no 전체 pill. The app opens 사전 on 품종.
-- 품종 and 산지 show all their notes, split by gray group labels (like the year label in 와인 기록): 품종 by 레드 · 화이트, 산지 by country in note order. The group comes from the row itself (variety color, region country); `whiteVarieties` and `regionCountry` in `index.html` are only fallbacks for an older notes.json. A 개념 pill shows only that group, with no label.
+- 품종 and 산지 show all their notes, split by gray group labels (like the year label in 와인 기록): 품종 by 레드 · 화이트, 산지 by country in note order (한국 is under 아시아, so the label doesn't repeat the note's name). The group comes from the row itself (variety color, region country); `whiteVarieties` and `regionCountry` in `index.html` are only fallbacks for an older notes.json. A 개념 pill shows only that group, with no label.
 - One level of note ＋ rows.
 - Switching bottom tabs closes the open note.
 - Only one note is open at a time. Opening a note from a wine record switches to 사전, picks its pill (품종, 산지 or the 개념 group), opens the note and scrolls to it.
@@ -255,10 +266,10 @@ Search (통합 검색): every tab has the same search box ("와인 · 품종 · 
 
 ### Links from a wine to its notes
 
-- In 지역 and 품종 facts the text stays as written, and only the part that names a note is shown in `--accent` color (no bold, no icon). Tapping it opens that note in 사전. Example: "토카이(토카이-헤저여)" → only "토카이" is colored.
-- Matching (`matchNotesInText`) checks each note's title, English name and aliases, ignoring spaces, "·", "-", "/" and brackets. When names overlap the longer one wins ("쁘띠 시라" beats "시라"), and each note is linked once, at its first appearance. The same matching decides which wines an opened note lists.
+- In 지역 and 품종 facts the text stays as written, and only the part that names a note is shown in `--accent` color (no bold, no icon). Tapping it opens that note in 사전. Example: "토카이(토카이-헤저여)" → only "토카이" is colored. The link is a `<span role="link">` (`noteLinkHTML`), never a `<button>`: a button is one solid box, so its particle would drop to the next line alone ("타닌 / 이 부드럽고").
+- Matching (`matchNotesInText`, `namePattern`, `isWholeName`) checks each note's title, English name and aliases. Where the name itself has a space, "·", "-", "/" or bracket, the text may differ there ("쁘띠시라" = "쁘띠 시라"); anywhere else a symbol between the letters means another word ("모카·바닐라" is not 카바), and so does starting in the middle of a word ("바토나주라고" is not 쥐라). A two-letter name also needs a particle or nothing after it (`NAME_TAIL`), so "카바르" is not 카바 and "나파레울리" is not 나파. When names overlap the longer one wins ("쁘띠 시라" beats "시라"), and each note is linked once, at its first appearance. The same matching decides which wines an opened note lists.
 - Links go both ways and everywhere text is shown (`linkAllNotes`): every 품종, 산지 and 개념 name found in a note's 특징/뜻 and details, and in a wine's 한줄평, 내 메모, 맛있게 마시는 법, 시음 노트, 적정가격 · 가격 근거 and 조사 메모, is colored the same way and opens its note. Rules:
-  - A note never links to itself, and within one block (one opened note, or one opened wine section) each note is linked only at its first appearance, so the text doesn't turn all colored.
+  - A note never links to itself, and within one block (one opened note, or one opened wine section) each note is linked only at its first appearance, so the text doesn't turn all colored. The open note and notes already linked still hold their place in the text, so a second "샴페인" never jumps to 샹파뉴 through its alias.
   - Overlaps: the longer name wins; at equal length an exact note title beats an alias, then 품종/산지 beat 개념 (so "샴페인" opens the 개념 note, not 샹파뉴 via its alias).
   - Names shorter than two characters (개념 "색") are never matched.
   - 지역 and 품종 facts keep their own matching above (one kind each).
