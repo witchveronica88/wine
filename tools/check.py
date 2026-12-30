@@ -177,7 +177,7 @@ def main():
             warnings.append("%s: region has no study note: %s" % (label, wine["region"]))
         for grape in unlinked_grapes(str(wine.get("grapes") or ""), names["grapes"]):
             warnings.append("%s: grape has no study note: %s" % (label, grape))
-    # 오늘의 퀴즈(data/quiz.json): 문제 글이 노트 글과 같은지, 답이 보기 안에 있는지, 번호가 겹치지 않는지
+    # 오늘의 퀴즈(data/quiz.json): 질문 · 보기 · 답 · 풀이의 꼴과, 근거로 삼은 노트 글이 그대로인지
     sys.path.insert(0, str(ROOT / "tools"))
     import quiz
     problems.extend(quiz.check(verbose=False))
