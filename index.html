@@ -1565,6 +1565,10 @@ html[data-tab="stored"] {
 .quiz-btn.is-go { border-color: var(--pick-bg); background: var(--pick-bg); color: var(--pick-text); }
 .quiz-btn.is-go svg { color: inherit; }
 .quiz-btn.is-done svg { color: var(--accent); }
+.quiz-btn:disabled { cursor: default; opacity: 1; }
+.quiz-btn:disabled strong { color: var(--dim); }
+.quiz-btn:disabled svg { opacity: .5; }
+.quiz-inner > .quiz-buttons { margin-top: 0; } /* 퀴즈 기록 맨 위: 새 문제 풀기 · 복습 풀기 */
 .quiz-btn-text { display: flex; flex-direction: column; min-width: 0; }
 .quiz-btn-text strong { font-weight: 700; }
 .quiz-btn-text span { font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
@@ -1609,6 +1613,8 @@ button.quiz-other b { color: var(--accent); }
 .quiz-num { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--border); color: var(--dim); font-size: var(--fs-s); }
 .quiz-next { display: block; width: 100%; min-height: 48px; margin-top: 16px; padding: 8px 16px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: var(--fs-m); font-weight: 700; cursor: pointer; }
 .quiz-inner > .quiz-next { background: var(--pick-bg); color: var(--pick-text); } /* 결과의 닫기: 카드 밖이라 배경 위에 놓인다 */
+.quiz-inner > .quiz-next.is-quiet { border: 1px solid var(--chip-line); background: var(--chip-bg); color: var(--chip-text); } /* 더 풀기 */
+.quiz-next.is-quiet + .quiz-next { margin-top: 8px; }
 .quiz-score { margin: 8px 0 16px; color: var(--on-bg); font-size: var(--fs-xl); line-height: 1.4; font-weight: 700; }
 /* 퀴즈 기록: 최근 7일(다 푼 날 채운 동그라미 + ✓, 조금 푼 날 진한 테두리) → 숫자 셋 → 정답률 → 분야별 → 많이 틀린 단원 → 지난 퀴즈 → 틀린 문제 */
 .quiz-week { margin-bottom: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
@@ -1638,6 +1644,7 @@ div.quiz-row { cursor: default; }
 .quiz-day svg { flex: none; color: var(--dim); }
 .quiz-day[aria-expanded="true"] { background: var(--disclosure-bg); }
 .quiz-day[aria-expanded="true"] svg { transform: rotate(180deg); }
+.quiz-older { width: 100%; min-height: 48px; padding: 12px 16px; border: 0; border-top: 1px solid var(--border); background: none; color: var(--accent); font-size: var(--fs-s); font-weight: 700; cursor: pointer; }
 .quiz-mark { flex: none; display: grid; width: 24px; height: 24px; place-items: center; border: 1px solid var(--border); border-radius: 50%; color: var(--dim); }
 .quiz-mark.is-ok { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .quiz-row-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -2258,15 +2265,24 @@ function initPinchZooms(scope) {
 /* ================= 오늘의 퀴즈 =================
    문제는 data/quiz.json(번호가 붙은 문제, tools/quiz.py가 검사). 하루 5문제, 같은 날에는 같은 문제.
    기록은 브라우저(localStorage wine-quiz-v1)에 두고, 2027 계획에 연결한 기기끼리는 똑같이 맞춘다(아래 '모든 기기에서 같은 퀴즈 기록'):
-   { days: { 날짜: { ids, review, answers: { 번호: 고른 보기 }, n: 그날 문제 수(ids보다 많을 때만) } },
-   items: { 번호: { streak, right, wrong, due, last } } }. 틀리면 다음 날, 맞히면 3일 · 1주 · 3주 · 60일 뒤에 복습으로 다시 나온다 */
+   { days: { 날짜: { ids, review, answers: { 번호: 고른 보기 }, n: 그날 문제 수(ids보다 많을 때만), extra: { 번호: 고른 보기 } } },
+   items: { 번호: { streak: 단계, right, wrong, due, last } } }.
+   extra는 퀴즈 기록에서 더 푼 답: 다시 나올 날과 정답률에는 세고, 오늘의 퀴즈 점수 · 연속 · 2027 계획의 체크에는 세지 않는다.
+   끝없이 되풀이한다(졸업 없음). 틀리면 다음 날, 그 뒤로 맞힐 때마다 7 · 30 · 90 · 180일 뒤, 처음 보고 맞힌 문제는 30일 뒤에 복습으로 다시 나온다 */
 let quizData = null;
 const QUIZ_KEY = "wine-quiz-v1";
 const QUIZ_PER_DAY = 5;
-const QUIZ_REVIEW_MAX = 2;
-const QUIZ_STEPS = [3, 7, 21, 60];
+const QUIZ_REVIEW_MAX = 3;
+const QUIZ_GAPS = [1, 7, 30, 90, 180]; /* 단계마다 다시 나올 때까지의 날 수(0단계는 틀린 문제). share.js도 이 값을 받아 쓴다(P27quiz의 gaps · first) */
+const QUIZ_FIRST = 2; /* 처음 보고 맞히면 가는 단계 */
+const QUIZ_PAST_DAYS = 14; /* 지난 퀴즈에 먼저 보이는 날 */
+const QUIZ_PAST_MORE = 30; /* '더 보기'를 누를 때마다 더 보이는 날 */
+const QUIZ_MORE = { new: "새 문제", review: "복습" };
 const QUIZ_KIND = { varieties: "품종", regions: "산지", basics: "개념" };
-let quizOpen = null; /* null | "play" | "record" */
+let quizOpen = null; /* null | "play" | "record" | "more"(퀴즈 기록에서 더 푸는 창) */
+let quizMore = null; /* 더 푸는 문제 { kind: "new" | "review", ids } */
+let quizOlder = 0; /* 지난 퀴즈에서 '더 보기'로 더 펼친 날 수 */
+let quizRecordTop = 0; /* 더 풀러 가기 전에 보던 퀴즈 기록의 자리 */
 let quizPos = 0;
 let quizDate = ""; /* 퀴즈 창을 연 날. 창을 연 채 자정이 지나도 풀던 퀴즈를 이어 푼다 */
 let quizReturn = null; /* 퀴즈 창에서 노트로 갔을 때: 뒤로 가면 이 창을 다시 연다 */
@@ -2301,27 +2317,19 @@ function quizHash(str) {
   h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
   return h >>> 0;
 }
-/* 오늘의 5문제: 복습할 때가 된 문제 2개까지 + 아직 안 푼 문제. 품종 · 산지 · 개념을 고루 섞고, 한 노트에서는 하루에 하나만 낸다.
-   새 문제는 갈래마다 쉬운 것(level 1)부터 낸다.
-   한 번 정한 날은 그대로 둔다. 다만 안 푼 문제가 더는 내지 않는 것이면 그 자리를 새 문제로 채운다.
-   어느 기기에서 채워도 같은 문제가 나오게, 날짜와 이미 든 문제만 보고 고른다 */
-function quizPickDay(s, today) {
-  const all = quizQuestions();
-  const old = s.days[today];
-  const ids = !old ? [] : old.ids.filter(function (id) { const q = quizById(id); return q && (old.answers[id] !== undefined || !quizClosed(q)); });
-  const started = ids.length > 0;
-  if (started && ids.length === old.ids.length && ids.length >= Math.min(QUIZ_PER_DAY, all.length)) return old;
-  const review = started ? old.review.filter(function (id) { return ids.indexOf(id) !== -1; }) : [];
-  if (!started) {
-    all.filter(function (q) { const it = s.items[q.id]; return it && it.due && it.due <= today; })
-      .sort(function (a, b) { return s.items[a.id].due.localeCompare(s.items[b.id].due) || a.id - b.id; })
-      .slice(0, QUIZ_REVIEW_MAX).forEach(function (q) { ids.push(q.id); review.push(q.id); });
-  }
-  const fresh = all.filter(function (q) { return !s.items[q.id] && ids.indexOf(q.id) === -1; })
-    .sort(function (a, b) { return (a.level || 2) - (b.level || 2) || quizHash(today + ":" + a.id) - quizHash(today + ":" + b.id); });
-  const used = ids.map(function (id) { return quizById(id).note; });
-  const kinds = Object.keys(QUIZ_KIND), first = quizHash(today) % kinds.length;
+/* 다시 나올 차례: 덜 아는 문제(틀린 것, 그다음 한 번 맞힌 것)부터, 같으면 오래 기다린 것부터 */
+function quizByNeed(s) {
+  return function (a, b) {
+    const x = s.items[a.id], y = s.items[b.id];
+    return Math.min(x.streak, 2) - Math.min(y.streak, 2) || x.due.localeCompare(y.due) || a.id - b.id;
+  };
+}
+/* 새 문제를 ids에 채운다: 갈래(품종 · 산지 · 개념)를 고루, 쉬운 것부터, 한 노트에서는 하나만 */
+function quizFill(ids, fresh, seed) {
+  fresh.sort(function (a, b) { return (a.level || 2) - (b.level || 2) || quizHash(seed + ":" + a.id) - quizHash(seed + ":" + b.id); });
+  const kinds = Object.keys(QUIZ_KIND), first = quizHash(seed) % kinds.length;
   const turn = kinds.slice(first).concat(kinds.slice(0, first));
+  const used = ids.map(function (id) { return quizById(id).note; });
   const count = function (kind) { return ids.filter(function (id) { return quizAnswerKind(quizById(id)) === kind; }).length; };
   while (ids.length < QUIZ_PER_DAY && fresh.length) {
     let at = -1;
@@ -2332,19 +2340,41 @@ function quizPickDay(s, today) {
     ids.push(q.id);
     used.push(q.note);
   }
-  if (ids.length < QUIZ_PER_DAY) {
-    all.filter(function (q) { return ids.indexOf(q.id) === -1; })
-      .sort(function (a, b) { return String((s.items[a.id] || {}).last || "").localeCompare(String((s.items[b.id] || {}).last || "")) || a.id - b.id; })
-      .slice(0, QUIZ_PER_DAY - ids.length).forEach(function (q) { ids.push(q.id); });
-  }
+}
+/* 오늘의 5문제: 복습할 때가 된 문제 3개까지(덜 아는 것부터) + 아직 안 푼 문제. 그래서 새 문제가 남아 있으면 날마다 2개는 새 문제다.
+   새 문제가 떨어지면 모두 복습으로, 그래도 모자라면 가장 먼저 돌아올 문제로 채운다. 품종 · 산지 · 개념을 고루 섞고, 한 노트에서는 하루에 하나만 낸다.
+   새 문제는 갈래마다 쉬운 것(level 1)부터 낸다.
+   한 번 정한 날은 그대로 둔다. 다만 안 푼 문제가 더는 내지 않는 것이면 그 자리를 새 문제로 채운다.
+   어느 기기에서 채워도 같은 문제가 나오게, 날짜와 이미 든 문제만 보고 고른다 */
+function quizPickDay(s, today) {
+  const all = quizQuestions();
+  const old = s.days[today];
+  const ids = !old ? [] : old.ids.filter(function (id) { const q = quizById(id); return q && (old.answers[id] !== undefined || !quizClosed(q)); });
+  const started = ids.length > 0;
+  if (started && ids.length === old.ids.length && ids.length >= Math.min(QUIZ_PER_DAY, all.length)) return old;
+  const review = started ? old.review.filter(function (id) { return ids.indexOf(id) !== -1; }) : [];
+  const extra = (old && old.extra) || {};
+  const seen = all.filter(function (q) { return s.items[q.id] && s.items[q.id].due; });
+  const due = seen.filter(function (q) { return s.items[q.id].due <= today; }).sort(quizByNeed(s));
+  const addReview = function (q, anyNote) {
+    if (ids.indexOf(q.id) !== -1 || extra[q.id] !== undefined || (!anyNote && ids.some(function (id) { return quizById(id).note === q.note; }))) return;
+    ids.push(q.id);
+    review.push(q.id);
+  };
+  if (!started) due.forEach(function (q) { if (ids.length < QUIZ_REVIEW_MAX) addReview(q); });
+  quizFill(ids, all.filter(function (q) { return !s.items[q.id] && ids.indexOf(q.id) === -1; }), today);
+  const rest = due.concat(seen.filter(function (q) { return s.items[q.id].due > today; })
+    .sort(function (a, b) { return s.items[a.id].due.localeCompare(s.items[b.id].due) || a.id - b.id; }));
+  [false, true].forEach(function (anyNote) { rest.forEach(function (q) { if (ids.length < QUIZ_PER_DAY) addReview(q, anyNote); }); });
   if (!started) ids.sort(function (a, b) { return quizHash(today + "#" + a) - quizHash(today + "#" + b); });
   const day = { ids: ids, review: review, answers: old ? old.answers : {} };
   if (old && old.n) day.n = old.n;
+  if (old && old.extra) day.extra = old.extra;
   return day;
 }
 function quizToday() {
   const s = quizStore();
-  const today = quizOpen === "play" ? quizDate : localDateKey(new Date());
+  const today = quizOpen === "play" || quizOpen === "more" ? quizDate : localDateKey(new Date());
   const day = quizPickDay(s, today);
   if (day !== s.days[today]) { s.days[today] = day; quizSave(s); }
   return { store: s, day: day, today: today };
@@ -2355,23 +2385,29 @@ function quizAnswered(day) { return day.ids.filter(function (id) { return day.an
 function quizRightCount(day) {
   return day.ids.filter(function (id) { const q = quizById(id); return q && day.answers[id] === q.answer; }).length;
 }
+/* 그날 푼 답 모두 [{ id, p: 고른 보기, x: 퀴즈 기록에서 더 푼 것 }] */
+function quizDayAnswers(day) {
+  return Object.keys(day.answers || {}).map(function (id) { return { id: Number(id), p: day.answers[id], x: false }; })
+    .sort(function (a, b) { return day.ids.indexOf(a.id) - day.ids.indexOf(b.id); })
+    .concat(Object.keys(day.extra || {}).map(function (id) { return { id: Number(id), p: day.extra[id], x: true }; }));
+}
+/* 지금 창에서 푸는 문제와 답: 오늘의 퀴즈면 그날의 다섯, 더 푸는 창이면 고른 문제 */
+function quizNow() {
+  const t = quizToday(), more = quizOpen === "more";
+  return { store: t.store, day: t.day, today: t.today, more: more, ids: more ? quizMore.ids : t.day.ids, answers: more ? t.day.extra || {} : t.day.answers };
+}
 function quizAnswer(id, choice) {
-  const t = quizToday();
-  if (t.day.answers[id] !== undefined) return;
+  const t = quizNow();
+  if (t.answers[id] !== undefined) return;
   const q = quizById(id);
   if (!q) return;
   const ok = choice === q.answer;
-  t.day.answers[id] = choice;
+  t.answers[id] = choice;
+  if (t.more) t.day.extra = t.answers;
   const it = t.store.items[id] || { streak: 0, right: 0, wrong: 0 };
-  if (ok) {
-    it.right += 1;
-    it.streak += 1;
-    it.due = quizAddDays(t.today, QUIZ_STEPS[Math.min(it.streak, QUIZ_STEPS.length) - 1]);
-  } else {
-    it.wrong += 1;
-    it.streak = 0;
-    it.due = quizAddDays(t.today, 1);
-  }
+  it.streak = ok ? Math.min(it.right + it.wrong ? it.streak + 1 : QUIZ_FIRST, QUIZ_GAPS.length - 1) : 0;
+  if (ok) it.right += 1; else it.wrong += 1;
+  it.due = quizAddDays(t.today, QUIZ_GAPS[it.streak]);
   it.last = t.today;
   t.store.items[id] = it;
   quizSave(t.store);
@@ -2391,6 +2427,7 @@ function quizCounts(s) {
 const QUIZ_ICON = {
   ASK: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 13l2 2 4-4"/></svg>',
   DONE: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>',
+  AGAIN: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg>',
   LOG: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 2"/></svg>',
   CLOSE: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   DOWN: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
@@ -2398,6 +2435,9 @@ const QUIZ_ICON = {
   OK: '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   NO: '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 };
+function quizButtonHTML(cls, attrs, icon, name, sub) {
+  return '<button type="button" class="quiz-btn' + cls + '" ' + attrs + ">" + icon + '<span class="quiz-btn-text"><strong>' + name + "</strong><span>" + esc(sub) + "</span></span></button>";
+}
 /* 홈 맨 위: 오늘의 퀴즈 · 퀴즈 기록 버튼 (반씩 나란히) */
 function quizButtonsHTML() {
   if (quizQuestions().length === 0) return "";
@@ -2406,10 +2446,8 @@ function quizButtonsHTML() {
   const total = t.day.ids.length;
   const done = n >= total;
   const c = quizCounts(t.store);
-  const past = Object.keys(t.store.days).filter(function (d) { return Object.keys(t.store.days[d].answers || {}).length > 0; }).length;
-  const button = function (cls, action, icon, name, sub) {
-    return '<button type="button" class="quiz-btn' + cls + '" data-action="' + action + '">' + icon + '<span class="quiz-btn-text"><strong>' + name + "</strong><span>" + esc(sub) + "</span></span></button>";
-  };
+  const past = Object.keys(t.store.days).filter(function (d) { return quizDayAnswers(t.store.days[d]).length > 0; }).length;
+  const button = function (cls, action, icon, name, sub) { return quizButtonHTML(cls, 'data-action="' + action + '"', icon, name, sub); };
   return '<div class="quiz-buttons">'
     + button(done ? " is-done" : " is-go", "quiz-open", done ? QUIZ_ICON.DONE : QUIZ_ICON.ASK, "오늘의 퀴즈",
       done ? quizRightCount(t.day) + " / " + total + " 정답" : n > 0 ? "이어서 풀기 " + n + " / " + total : total + "문제")
@@ -2417,8 +2455,50 @@ function quizButtonsHTML() {
     + "</div>";
 }
 
+/* ---------- 더 풀기: 퀴즈 기록 맨 위의 두 버튼에서 새 문제나 복습을 골라 5문제씩 ----------
+   아직 안 푼 문제(new)나 다시 볼 때가 된 문제(review). 오늘의 문제와 오늘 푼 문제는 뺀다 */
+function quizMorePool(kind) {
+  const t = quizToday(), extra = t.day.extra || {};
+  const list = quizQuestions().filter(function (q) {
+    const it = t.store.items[q.id];
+    return t.day.ids.indexOf(q.id) === -1 && extra[q.id] === undefined && (kind === "new" ? !it : it && it.due && it.due <= t.today);
+  });
+  return kind === "new" ? list : list.sort(quizByNeed(t.store));
+}
+function quizMoreButtonsHTML() {
+  return '<div class="quiz-buttons">' + [["new", QUIZ_ICON.ASK, "새 문제 풀기", "남음"], ["review", QUIZ_ICON.AGAIN, "복습 풀기", "대기"]].map(function (x) {
+    const n = quizMorePool(x[0]).length;
+    return quizButtonHTML("", 'data-q="more" data-kind="' + x[0] + '"' + (n ? "" : " disabled"), x[1], x[2], n ? n + "개 " + x[3] : "없음");
+  }).join("") + "</div>";
+}
+function openQuizMore(kind) {
+  const pool = quizMorePool(kind);
+  if (!pool.length) return;
+  let ids = [];
+  if (kind === "new") quizFill(ids, pool, quizToday().today + "+" + Object.keys(quizToday().day.extra || {}).length);
+  else ids = pool.slice(0, QUIZ_PER_DAY).map(function (q) { return q.id; });
+  if (quizOpen === "record") {
+    /* 퀴즈 기록 위에 한 칸 더 쌓는다: 닫거나 뒤로 가면 보던 퀴즈 기록으로 */
+    quizRecordTop = document.getElementById("quiz-sheet").scrollTop;
+    quizDate = localDateKey(new Date());
+    pushLayer();
+  }
+  quizOpen = "more";
+  quizMore = { kind: kind, ids: ids };
+  quizPos = 0;
+  renderQuizSheet(true);
+  quizLook();
+}
+function backToQuizRecord() {
+  quizOpen = "record";
+  quizMore = null;
+  renderQuizSheet(true);
+  document.getElementById("quiz-sheet").scrollTop = quizRecordTop;
+  quizLook();
+}
 function openQuiz(mode) {
   quizOpen = mode;
+  quizOlder = 0;
   quizDate = localDateKey(new Date());
   quizDayOpen = null;
   if (mode === "play") {
@@ -2438,7 +2518,7 @@ function closeQuizDom() {
   quizLook();
 }
 /* 닫기 버튼 · Esc: 창을 연 기록을 한 칸 되돌린다(popstate가 창을 닫는다) */
-function requestQuizClose() { popLayer(function () { closeQuizDom(); render({ keepScroll: true }); }); }
+function requestQuizClose() { popLayer(function () { if (quizOpen === "more") backToQuizRecord(); else { closeQuizDom(); render({ keepScroll: true }); } }); }
 function renderQuizSheet(fresh) {
   let el = document.getElementById("quiz-sheet");
   if (!el) {
@@ -2451,7 +2531,7 @@ function renderQuizSheet(fresh) {
     document.body.appendChild(el);
     document.body.style.overflow = "hidden";
   }
-  el.setAttribute("aria-label", quizOpen === "record" ? "퀴즈 기록" : "오늘의 퀴즈");
+  el.setAttribute("aria-label", quizOpen === "record" ? "퀴즈 기록" : quizOpen === "more" ? QUIZ_MORE[quizMore.kind] : "오늘의 퀴즈");
   el.innerHTML = '<div class="quiz-inner">' + keepMarks(quizOpen === "record" ? quizRecordHTML() : quizPlayHTML()) + "</div>";
   if (fresh) el.scrollTop = 0;
   const focus = el.querySelector(".quiz-close");
@@ -2525,16 +2605,19 @@ function quizQuestionHTML(q, chosen, isReview, nextLabel) {
   return html + "</article>";
 }
 function quizPlayHTML() {
-  const t = quizToday();
-  const total = t.day.ids.length;
+  const t = quizNow();
+  const total = t.ids.length;
+  const title = t.more ? QUIZ_MORE[quizMore.kind] : "오늘의 퀴즈";
   if (quizPos >= total) {
-    return quizBarHTML("오늘의 퀴즈", "") + '<p class="quiz-score">' + total + "문제 중 " + quizRightCount(t.day) + "문제 정답</p>"
-      + '<div class="quiz-list">' + t.day.ids.map(function (id, i) { return quizRowHTML(quizById(id), t.day.answers[id], 'data-q="goto" data-pos="' + i + '"'); }).join("") + "</div>"
+    const right = t.ids.filter(function (id) { return t.answers[id] === quizById(id).answer; }).length;
+    return quizBarHTML(title, "") + '<p class="quiz-score">' + total + "문제 중 " + right + "문제 정답</p>"
+      + '<div class="quiz-list">' + t.ids.map(function (id, i) { return quizRowHTML(quizById(id), t.answers[id], 'data-q="goto" data-pos="' + i + '"'); }).join("") + "</div>"
+      + (t.more && quizMorePool(quizMore.kind).length ? '<button type="button" class="quiz-next is-quiet" data-q="more" data-kind="' + quizMore.kind + '">더 풀기</button>' : "")
       + '<button type="button" class="quiz-next" data-q="close">닫기</button>';
   }
-  const id = t.day.ids[quizPos];
-  return quizBarHTML("오늘의 퀴즈", (quizPos + 1) + " / " + total)
-    + quizQuestionHTML(quizById(id), t.day.answers[id], t.day.review.indexOf(id) !== -1, quizPos + 1 < total ? "다음 문제" : "결과 보기");
+  const id = t.ids[quizPos];
+  return quizBarHTML(title, (quizPos + 1) + " / " + total)
+    + quizQuestionHTML(quizById(id), t.answers[id], !t.more && t.day.review.indexOf(id) !== -1, quizPos + 1 < total ? "다음 문제" : "결과 보기");
 }
 function quizMarkHTML(ok) {
   return '<span class="quiz-mark' + (ok ? " is-ok" : "") + '" role="img" aria-label="' + (ok ? "정답" : "오답") + '">' + (ok ? QUIZ_ICON.OK : QUIZ_ICON.NO) + "</span>";
@@ -2550,8 +2633,8 @@ function quizRowHTML(q, chosen, attrs, extra) {
 }
 /* 최근 7일: 다 푼 날은 채운 동그라미 + ✓, 조금 푼 날은 진한 테두리. 연속은 다 푼 날이 이어진 수(오늘 아직이면 어제까지) */
 function quizWeekHTML(s, today) {
-  const count = function (key) { return s.days[key] ? Object.keys(s.days[key].answers || {}).length : 0; };
-  const full = function (key) { return count(key) > 0 && count(key) >= quizTotal(s.days[key]); };
+  const count = function (key) { return s.days[key] ? quizDayAnswers(s.days[key]).length : 0; };
+  const full = function (key) { const own = s.days[key] ? Object.keys(s.days[key].answers || {}).length : 0; return own > 0 && own >= quizTotal(s.days[key]); };
   let streak = 0;
   for (let key = full(today) ? today : quizAddDays(today, -1); full(key); key = quizAddDays(key, -1)) streak += 1;
   let cells = "";
@@ -2572,21 +2655,20 @@ function quizDayName(key, today) {
   const p = key.split("-");
   return (p[0] !== today.slice(0, 4) ? p[0] + "년 " : "") + Number(p[1]) + "월 " + Number(p[2]) + "일 (" + "일월화수목금토"[new Date(key + "T00:00:00").getDay()] + ")";
 }
-/* 퀴즈 기록: 최근 7일 → 숫자 셋 → 정답률(10문제부터) → 분야별 → 많이 틀린 단원 → 지난 퀴즈 → 틀린 문제 */
+/* 퀴즈 기록: 새 문제 풀기 · 복습 풀기 → 최근 7일 → 숫자 셋 → 정답률(10문제부터) → 분야별 → 많이 틀린 단원 → 지난 퀴즈 → 틀린 문제 */
 function quizRecordHTML() {
   const s = quizStore();
   const today = localDateKey(new Date());
-  const days = Object.keys(s.days).filter(function (d) { return Object.keys(s.days[d].answers || {}).length > 0; }).sort().reverse();
+  const days = Object.keys(s.days).filter(function (d) { return quizDayAnswers(s.days[d]).length > 0; }).sort().reverse();
   const c = quizCounts(s);
-  let html = quizBarHTML("퀴즈 기록", window.P27cloud ? window.P27cloud() : "");
+  let html = quizBarHTML("퀴즈 기록", window.P27cloud ? window.P27cloud() : "") + quizMoreButtonsHTML();
   if (!c.seen && days.length === 0) return html + '<p class="quiz-empty">기록 없음</p>';
   html += quizWeekHTML(s, today) + (c.seen ? quizSumHTML([[c.seen, "푼 문제"], [c.right, "맞힌 문제"], [c.wrong.length, "틀린 문제"]]) : "");
   const attempts = [];
   days.forEach(function (date) {
-    const day = s.days[date];
-    Object.keys(day.answers).forEach(function (id) {
-      const q = quizById(id);
-      if (q && !quizClosed(q)) attempts.push({ date: date, q: q, ok: day.answers[id] === q.answer });
+    quizDayAnswers(s.days[date]).forEach(function (x) {
+      const q = quizById(x.id);
+      if (q && !quizClosed(q)) attempts.push({ date: date, q: q, ok: x.p === q.answer });
     });
   });
   const rate = function (list) { return Math.round(list.filter(function (a) { return a.ok; }).length / list.length * 100); };
@@ -2619,16 +2701,19 @@ function quizRecordHTML() {
   }
   if (days.length) {
     if (quizDayOpen === null) quizDayOpen = days[0];
+    /* 최근 2주(그동안 푼 날이 없으면 마지막 날)만 보이고, 그 전은 '더 보기'로 한 달씩. 지우지는 않는다 */
+    const from = quizAddDays(today, 1 - QUIZ_PAST_DAYS);
+    const shown = Math.max(1, days.filter(function (d) { return d >= from; }).length) + quizOlder;
     html += '<h3 class="quiz-h">지난 퀴즈</h3><div class="quiz-list">';
-    days.forEach(function (date) {
-      const day = s.days[date];
-      const done = Object.keys(day.answers).length;
+    days.slice(0, shown).forEach(function (date) {
+      const day = s.days[date], all = quizDayAnswers(day);
+      const done = Object.keys(day.answers).length, plus = all.length - done;
       const open = quizDayOpen === date;
       html += '<button type="button" class="quiz-day" data-q="day" data-date="' + date + '" aria-expanded="' + open + '"><b>' + quizDayName(date, today) + "</b><span>"
-        + (done >= quizTotal(day) ? quizRightCount(day) + " / " + quizTotal(day) + " 정답" : done + " / " + quizTotal(day) + " 풀이") + "</span>" + QUIZ_ICON.DOWN + "</button>";
-      if (open) html += day.ids.map(function (id) { return day.answers[id] === undefined ? "" : quizRowHTML(quizById(id), day.answers[id]); }).join("");
+        + [done && done >= quizTotal(day) ? quizRightCount(day) + " / " + quizTotal(day) + " 정답" : done ? done + " / " + quizTotal(day) + " 풀이" : [], plus ? "추가 " + plus + "개" : []].flat().join(" · ") + "</span>" + QUIZ_ICON.DOWN + "</button>";
+      if (open) html += all.map(function (x) { return quizRowHTML(quizById(x.id), x.p, "", x.x ? ["추가"] : []); }).join("");
     });
-    html += "</div>";
+    html += (days.length > shown ? '<button type="button" class="quiz-older" data-q="older">더 보기</button>' : "") + "</div>";
   }
   if (!c.seen) return html;
   html += '<h3 class="quiz-h">틀린 문제</h3>';
@@ -2649,6 +2734,7 @@ function quizGoNote(key) {
   const note = noteByKey(key);
   if (!note) return;
   quizReturn = { mode: quizOpen, pos: quizPos, date: quizDate };
+  if (quizOpen === "more") dropLayers(1); /* 더 푸는 창이 쌓은 한 칸은 되돌려, 뒤로 가면 창을 열기 전 화면으로 */
   closeQuizDom();
   view = "collection";
   tabScroll[activeTab] = window.scrollY;
@@ -2670,8 +2756,7 @@ function onQuizClick(event) {
   const what = target.getAttribute("data-q");
   if (what === "close") requestQuizClose();
   else if (what === "choose") {
-    const t = quizToday();
-    quizAnswer(t.day.ids[quizPos], target.getAttribute("data-choice"));
+    quizAnswer(quizNow().ids[quizPos], target.getAttribute("data-choice"));
     renderQuizSheet(false);
   } else if (what === "next") {
     quizPos += 1;
@@ -2683,6 +2768,10 @@ function onQuizClick(event) {
   } else if (what === "day") {
     const date = target.getAttribute("data-date");
     quizDayOpen = quizDayOpen === date ? "" : date;
+    renderQuizSheet(false);
+  } else if (what === "more") openQuizMore(target.getAttribute("data-kind"));
+  else if (what === "older") {
+    quizOlder += QUIZ_PAST_MORE;
     renderQuizSheet(false);
   } else if (what === "note") quizGoNote(target.getAttribute("data-note"));
 }
@@ -2698,20 +2787,27 @@ function quizSyncStart() {
   if (window.P27quiz || !quizAll().length) return;
   const today = function () { return localDateKey(new Date()); };
   window.P27quiz = {
-    box: "w", keys: [QUIZ_KEY], today: today,
+    box: "w", keys: [QUIZ_KEY], today: today, gaps: QUIZ_GAPS, first: QUIZ_FIRST,
     has: function (x) { return !!quizById(x.id); },
     busy: function () {
-      const pos = quizOpen === "play" ? quizPos : quizReturn && quizReturn.mode === "play" ? quizReturn.pos : -1;
-      if (quizOpen === "play" && quizDate !== today()) return true;
-      const day = quizStore().days[today()];
-      return pos >= 0 && !!day && day.answers[day.ids[pos]] !== undefined;
+      const mode = quizOpen || (quizReturn && quizReturn.mode), pos = quizOpen ? quizPos : quizReturn ? quizReturn.pos : -1;
+      if (mode !== "play" && mode !== "more") return false;
+      if (quizOpen && quizDate !== today()) return true;
+      const day = quizStore().days[today()], ids = mode === "more" ? quizMore.ids : day ? day.ids : [];
+      return pos >= 0 && !!day && ((mode === "more" ? day.extra : day.answers) || {})[ids[pos]] !== undefined;
     },
     again: function () {
-      const menu = document.querySelector(".quiz-buttons");
+      const menu = appEl.querySelector(".quiz-buttons");
       if (menu) menu.outerHTML = quizButtonsHTML();
       if (quizOpen === "play") {
         const day = quizToday().day, first = day.ids.findIndex(function (id) { return day.answers[id] === undefined; });
         quizPos = first === -1 ? day.ids.length : first;
+      }
+      if (quizMore) {
+        /* 더 푸는 중이면 고른 문제를 그대로 두고, 그사이 다른 기기에서 푼 문제만 뺀다 */
+        const pos = quizOpen ? quizPos : quizReturn ? quizReturn.pos : 0, day = quizToday().day, extra = day.extra || {};
+        quizMore.ids = quizMore.ids.filter(function (id, i) { return i < pos || (extra[id] === undefined && day.answers[id] === undefined); });
+        if (!quizMore.ids.length && quizOpen === "more") { requestQuizClose(); return; }
       }
       if (quizOpen) renderQuizSheet(false);
     },
@@ -2724,12 +2820,16 @@ function quizSyncStart() {
           const p = day.answers[id], q = quizById(id);
           if (p !== undefined) a.push({ id: id, ok: (q ? p === q.answer : (s.items[id] || {}).streak > 0) ? 1 : 0, p: p, i: i });
         });
+        Object.keys(day.extra || {}).forEach(function (id, i) {
+          const p = day.extra[id], q = quizById(id);
+          a.push({ id: Number(id), ok: (q ? p === q.answer : (s.items[id] || {}).streak > 0) ? 1 : 0, p: p, x: 1, i: day.ids.length + i });
+        });
         if (a.length) out.log[d] = { n: quizTotal(day), a: a };
         if (d === today()) out.day = { day: d, items: day.ids.map(function (id) { return { id: id, r: day.review.indexOf(id) === -1 ? 0 : 1 }; }) };
       });
       Object.keys(s.items).forEach(function (id) {
         const it = s.items[id];
-        out.rec[id] = { b: Math.min(it.streak, QUIZ_STEPS.length), n: it.right + it.wrong, w: it.wrong, d: it.due };
+        out.rec[id] = { b: Math.min(it.streak, QUIZ_GAPS.length - 1), n: it.right + it.wrong, w: it.wrong, d: it.due };
       });
       return out;
     },
@@ -2737,13 +2837,20 @@ function quizSyncStart() {
       const old = quizStore(), s = { days: Object.assign({}, old.days), items: {} }, last = {};
       Object.keys(n.log).forEach(function (d) {
         const day = { ids: [], review: [], answers: {} };
-        n.log[d].a.forEach(function (x) { day.ids.push(x.id); day.answers[x.id] = x.p; last[x.id] = d; });
+        n.log[d].a.forEach(function (x) {
+          last[x.id] = d;
+          if (x.x) { day.extra = day.extra || {}; day.extra[x.id] = x.p; return; }
+          day.ids.push(x.id);
+          day.answers[x.id] = x.p;
+        });
         if (day.ids.length < n.log[d].n) day.n = n.log[d].n;
         s.days[d] = day;
       });
       if (n.day.day === today()) {
+        const extra = (s.days[n.day.day] || {}).extra;
         s.days[n.day.day] = { ids: n.day.items.map(function (x) { return x.id; }), review: n.day.items.filter(function (x) { return x.r; }).map(function (x) { return x.id; }),
           answers: (s.days[n.day.day] || { answers: {} }).answers };
+        if (extra) s.days[n.day.day].extra = extra;
       }
       Object.keys(n.rec).forEach(function (id) {
         const r = n.rec[id];
@@ -4013,6 +4120,7 @@ window.addEventListener("popstate", function (event) {
   if (ignoreNextPop) { ignoreNextPop = false; return; }
   historyDepth = Math.max(0, historyDepth - 1);
   if (lightboxOpen) { hideLightbox(); return; }
+  if (quizOpen === "more") { backToQuizRecord(); return; }
   if (quizOpen) { closeQuizDom(); render({ keepScroll: true }); return; }
   if (view === "form") {
     if (!confirmDiscard()) { pushLayer(); return; }
@@ -4024,6 +4132,10 @@ window.addEventListener("popstate", function (event) {
   if (loadState === "ready" && event.state && event.state.app) showState(event.state.app);
   if (back) {
     /* 퀴즈 창에서 노트로 갔다가 뒤로: 풀던 창을 그대로 다시 연다 */
+    if (back.mode === "more") {
+      pushLayer(); /* 아래에 퀴즈 기록 한 칸 */
+      if (!quizMore.ids.length) { quizMore = null; quizOpen = "record"; renderQuizSheet(true); return; }
+    }
     quizOpen = back.mode;
     quizPos = back.pos;
     quizDate = back.date;
