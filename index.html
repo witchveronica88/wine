@@ -829,6 +829,15 @@ button:focus-visible, .inline-note-link:focus-visible, input:focus-visible, sele
 @media (min-width: 768px) {
   .bottom-nav { border: 1px solid var(--border); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; }
 }
+/* 퀴즈로 돌아가기: 퀴즈 창에서 노트로 왔을 때만 탭 줄 위 오른쪽에 보인다. 홈의 '오늘의 퀴즈'(기록 창에서 왔으면 '퀴즈 기록') 버튼과 같은 그림 */
+.quiz-back { position: fixed; z-index: 11; right: max(16px, calc(50vw - var(--content-max) / 2 + 16px)); bottom: calc(env(safe-area-inset-bottom) + 75px); display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 1px solid var(--pick-bg); border-radius: 50%; background: var(--pick-bg); color: var(--pick-text); box-shadow: 0 2px 8px var(--shadow); cursor: pointer; }
+.quiz-back[hidden] { display: none; }
+.quiz-back svg { width: 20px; height: 20px; }
+.quiz-back:not([hidden]) ~ .app-shell .with-bottom-nav { padding-bottom: calc(env(safe-area-inset-bottom) + 136px); }
+/* 태블릿 가로: 오른쪽 칸의 글을 가리지 않게 왼쪽 목록 끝에 둔다 */
+@media (min-width: 1000px) {
+  .quiz-back { right: auto; left: calc(50vw - min(100vw, var(--content-max)) / 2 + 18px + 460px - 52px); }
+}
 .bottom-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Wine study notes */
@@ -1660,6 +1669,7 @@ div.quiz-row { cursor: default; }
 </style>
   </head>
   <body>
+    <button class="quiz-back" id="quiz-back" type="button" hidden></button>
     <div class="app-shell" id="app"></div>
     <script>
 "use strict";
@@ -2106,6 +2116,7 @@ let formPhoto = null; /* null = unchanged; {photo_url, photo_thumbnail_url} = ne
 let formError = "";
 let formSaving = false;
 let formDirty = false;
+let historyAt = (history.state && history.state.n) || 0; /* 지금 화면이 몇 번째 방문 기록인지 */
 let historyDepth = 0; /* 떠 있는 창(퀴즈 · 수정 · 사진) 때문에 쌓은 방문 기록 수 */
 let ignoreNextPop = false;
 
@@ -2285,7 +2296,7 @@ let quizOlder = 0; /* 지난 퀴즈에서 '더 보기'로 더 펼친 날 수 */
 let quizRecordTop = 0; /* 더 풀러 가기 전에 보던 퀴즈 기록의 자리 */
 let quizPos = 0;
 let quizDate = ""; /* 퀴즈 창을 연 날. 창을 연 채 자정이 지나도 풀던 퀴즈를 이어 푼다 */
-let quizReturn = null; /* 퀴즈 창에서 노트로 갔을 때: 뒤로 가면 이 창을 다시 연다 */
+let quizReturn = null; /* 퀴즈 창에서 노트로 갔을 때: 뒤로 가거나 '퀴즈로 돌아가기'를 누르면 이 창을 다시 연다. n은 그 노트의 방문 기록 번호, moved는 노트에서 다른 곳으로 더 갔는지 */
 let quizDayOpen = null; /* 퀴즈 기록에서 펼친 날짜. null이면 가장 최근 날, 빈 글자면 모두 접음 */
 let quizMap = null;
 
@@ -2506,10 +2517,24 @@ function openQuiz(mode) {
     const first = t.day.ids.findIndex(function (id) { return t.day.answers[id] === undefined; });
     quizPos = first === -1 ? t.day.ids.length : first;
   }
-  leaveQuizReturn();
+  quizReturn = null;
+  historyDepth = 0;
   pushLayer();
   renderQuizSheet(true);
 }
+/* 퀴즈로 돌아가기 단추: 돌아갈 창이 있을 때만 */
+const quizBackEl = document.getElementById("quiz-back");
+function syncQuizBack() {
+  const on = Boolean(quizReturn && !quizOpen && view === "collection");
+  quizBackEl.hidden = !on;
+  if (!on) return;
+  const log = quizReturn.mode === "record";
+  quizBackEl.innerHTML = log ? QUIZ_ICON.LOG : QUIZ_ICON.ASK;
+  quizBackEl.title = log ? "기록으로 돌아가기" : "퀴즈로 돌아가기";
+  quizBackEl.setAttribute("aria-label", quizBackEl.title);
+}
+/* 여러 곳을 옮겨 다녔어도 그 창까지 한 번에 돌아간다(popstate가 창을 연다) */
+quizBackEl.addEventListener("click", function () { if (quizReturn) history.go(quizReturn.n - 1 - historyAt); });
 function closeQuizDom() {
   const el = document.getElementById("quiz-sheet");
   if (el) el.remove();
@@ -2733,7 +2758,7 @@ function quizUnit(q) {
 function quizGoNote(key) {
   const note = noteByKey(key);
   if (!note) return;
-  quizReturn = { mode: quizOpen, pos: quizPos, date: quizDate };
+  quizReturn = { mode: quizOpen, pos: quizPos, date: quizDate, top: document.getElementById("quiz-sheet").scrollTop, n: historyAt - (quizOpen === "more" ? 1 : 0), moved: false };
   if (quizOpen === "more") dropLayers(1); /* 더 푸는 창이 쌓은 한 칸은 되돌려, 뒤로 가면 창을 열기 전 화면으로 */
   closeQuizDom();
   view = "collection";
@@ -2790,7 +2815,8 @@ function quizSyncStart() {
     box: "w", keys: [QUIZ_KEY], today: today, gaps: QUIZ_GAPS, first: QUIZ_FIRST,
     has: function (x) { return !!quizById(x.id); },
     busy: function () {
-      const mode = quizOpen || (quizReturn && quizReturn.mode), pos = quizOpen ? quizPos : quizReturn ? quizReturn.pos : -1;
+      const from = quizReturn && !quizReturn.moved ? quizReturn : null; /* 노트에서 다른 곳으로 더 갔으면 기다리지 않는다 */
+      const mode = quizOpen || (from && from.mode), pos = quizOpen ? quizPos : from ? from.pos : -1;
       if (mode !== "play" && mode !== "more") return false;
       if (quizOpen && quizDate !== today()) return true;
       const day = quizStore().days[today()], ids = mode === "more" ? quizMore.ids : day ? day.ids : [];
@@ -2806,7 +2832,7 @@ function quizSyncStart() {
       if (quizMore) {
         /* 더 푸는 중이면 고른 문제를 그대로 두고, 그사이 다른 기기에서 푼 문제만 뺀다 */
         const pos = quizOpen ? quizPos : quizReturn ? quizReturn.pos : 0, day = quizToday().day, extra = day.extra || {};
-        quizMore.ids = quizMore.ids.filter(function (id, i) { return i < pos || (extra[id] === undefined && day.answers[id] === undefined); });
+        quizMore.ids = quizMore.ids.filter(function (id, i) { return i < pos || (i === pos && !quizOpen) || (extra[id] === undefined && day.answers[id] === undefined); });
         if (!quizMore.ids.length && quizOpen === "more") { requestQuizClose(); return; }
       }
       if (quizOpen) renderQuizSheet(false);
@@ -4026,6 +4052,7 @@ function render(options) {
     return keepMarks(isWineTab(activeTab) ? collectionHTML() : pageHTML());
   };
   document.documentElement.setAttribute("data-tab", loadState === "ready" && view !== "form" ? activeTab : "");
+  syncQuizBack();
   syncThemeColor();
   appEl.innerHTML = draw();
   if (loadState === "ready" && view !== "form" && pickFirst()) appEl.innerHTML = draw();
@@ -4057,11 +4084,11 @@ function here() {
     kind: notesKind, groups: Object.assign({}, notesGroupBy), note: notesOpenId, today: todayOpen, pick: chronPick
   };
 }
-function saveHere() { try { history.replaceState({ app: here() }, ""); } catch (e) {} }
+function saveHere() { try { history.replaceState({ app: here(), n: historyAt }, ""); } catch (e) {} }
 function step(move) {
   leaveQuizReturn();
   saveHere();
-  try { history.pushState(null, ""); } catch (e) {}
+  try { history.pushState(null, ""); historyAt += 1; } catch (e) {}
   move();
   saveHere();
 }
@@ -4084,15 +4111,15 @@ function showState(s) {
   pendingScroll = s.y;
   render({ restoreScroll: true });
 }
-/* 퀴즈 창에서 건너온 노트에서 다른 곳으로 더 가면, 그 노트 화면도 보통 한 칸으로 남긴다 */
+/* 퀴즈 창에서 건너온 노트에서 다른 곳으로 더 가면, 그 노트 화면도 보통 한 칸으로 남긴다. 퀴즈 창은 계속 기억한다 */
 function leaveQuizReturn() {
-  if (!quizReturn) return;
-  quizReturn = null;
+  if (!quizReturn || quizReturn.moved) return;
+  quizReturn.moved = true;
   historyDepth = 0;
 }
 function pushLayer() {
   saveHere();
-  try { history.pushState({ layer: true }, ""); historyDepth += 1; } catch (e) {}
+  try { history.pushState({ layer: true, n: historyAt + 1 }, ""); historyAt += 1; historyDepth += 1; } catch (e) {}
 }
 /* close via history when a layer was pushed; popstate then does the actual close */
 function popLayer(fallback) {
@@ -4117,6 +4144,7 @@ function requestClose() {
   if (view === "form") { if (confirmDiscard()) popLayer(closeForm); }
 }
 window.addEventListener("popstate", function (event) {
+  historyAt = (event.state && event.state.n) || 0;
   if (ignoreNextPop) { ignoreNextPop = false; return; }
   historyDepth = Math.max(0, historyDepth - 1);
   if (lightboxOpen) { hideLightbox(); return; }
@@ -4127,8 +4155,8 @@ window.addEventListener("popstate", function (event) {
     closeForm();
     return;
   }
-  const back = quizReturn;
-  quizReturn = null;
+  const back = quizReturn && historyAt < quizReturn.n ? quizReturn : null; /* 노트 앞까지 돌아왔을 때만 */
+  if (back) quizReturn = null;
   if (loadState === "ready" && event.state && event.state.app) showState(event.state.app);
   if (back) {
     /* 퀴즈 창에서 노트로 갔다가 뒤로: 풀던 창을 그대로 다시 연다 */
@@ -4141,6 +4169,7 @@ window.addEventListener("popstate", function (event) {
     quizDate = back.date;
     pushLayer();
     renderQuizSheet(true);
+    document.getElementById("quiz-sheet").scrollTop = back.top;
   }
 });
 document.addEventListener("keydown", function (event) {
