@@ -7,6 +7,8 @@
 - `data/wines.json`: 와인 기록 전체예요. 모든 기기가 이 파일을 함께 봅니다.
 - `photos/`: 와인 병 사진(`NNN.webp`)과 목록용 작은 사진(`NNN-thumb.webp`)
 - `data/notes.json`: 와인 노트(품종·산지·기초 개념) 목록
+- `data/history.json`: 와인 연대기(시대별 역사)
+- `data/quiz.json`: 오늘의 퀴즈 문제
 - `index.html`: 앱 화면
 
 ## 와인 추가하기

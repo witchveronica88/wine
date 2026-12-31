@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate data/wines.json (and its links to data/notes.json) before committing.
+"""Validate data/wines.json (and its links to data/notes.json), the quiz and the chronology before committing.
 
 usage: python3 tools/check.py
 
@@ -54,6 +54,48 @@ def note_names(notes):
     return {"whisky": [norm(n) for n in whisky if len(norm(n)) > 1],
             "grapes": [norm(n) for n in varieties if len(norm(n)) > 1],
             "region": [norm(n) for n in regions if len(norm(n)) > 1]}
+
+
+def year_number(text):
+    """'기원전 600년쯤' -> -600, '1세기' -> 1, '1870년대' -> 1870; None when it is no year."""
+    found = re.match(r"^(기원전 )?(\d{1,4})(년쯤|년대|년|세기)$", text)
+    if not found:
+        return None
+    if found.group(3) == "세기":
+        return (int(found.group(2)) - 1) * 100 + 1
+    return int(found.group(2)) * (-1 if found.group(1) else 1)
+
+
+def check_history():
+    """연대기(data/history.json): 시대와 항목의 꼴, 연도 순서, 출처."""
+    problems, seen, last = [], set(), None
+    for era in json.loads((ROOT / "data" / "history.json").read_text(encoding="utf-8"))["eras"]:
+        name = "history %s" % era.get("title")
+        if list(era) != ["pill", "title", "years", "summary", "items"] or not all(era.values()):
+            problems.append("%s: needs pill, title, years, summary, items" % name)
+            continue
+        if not era["summary"].endswith("다."):
+            problems.append("%s: summary must end in '~다.'" % name)
+        for item in era["items"]:
+            label = "history %s %s" % (item.get("year"), item.get("title"))
+            if list(item) != ["year", "title", "text", "src"] or not all(item.values()):
+                problems.append("%s: needs year, title, text, src" % label)
+                continue
+            year = year_number(item["year"])
+            if year is None:
+                problems.append("%s: year must look like '1855년', '1870년대', '기원전 600년쯤' or '1세기'" % label)
+            elif last is not None and year < last:
+                problems.append("%s: out of order" % label)
+            else:
+                last = year
+            if not item["text"].endswith("다."):
+                problems.append("%s: text must end in '~다.'" % label)
+            if len(item["src"]) != 2 or not item["src"][1].startswith("https://"):
+                problems.append("%s: src must be [name, https address]" % label)
+            if (item["year"], item["title"]) in seen:
+                problems.append("%s: repeated" % label)
+            seen.add((item["year"], item["title"]))
+    return problems
 
 
 def unlinked_grapes(text, names):
@@ -181,6 +223,7 @@ def main():
     sys.path.insert(0, str(ROOT / "tools"))
     import quiz
     problems.extend(quiz.check(verbose=False))
+    problems.extend(check_history())
     for line in warnings:
         print("warning:", line)
     if problems:

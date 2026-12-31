@@ -1,0 +1,788 @@
+{
+ "eras": [
+  {
+   "pill": "시작",
+   "title": "와인의 시작",
+   "years": "기원전 6000~1300년쯤",
+   "summary": "캅카스산맥 아래에서 태어난 와인이 이집트 왕의 무덤까지 갔다.",
+   "items": [
+    {
+     "year": "기원전 6000년쯤",
+     "title": "가장 오래된 와인 흔적",
+     "text": "조지아의 신석기 마을 터에서 나온 토기 조각에 와인 성분이 남아 있었다. 지금까지 찾은 포도 와인의 흔적 가운데 가장 오래됐다.",
+     "src": [
+      "내셔널 지오그래픽",
+      "https://www.nationalgeographic.com/news/2017/11/oldest-winemaking-grapes-georgia-archaeology/"
+     ]
+    },
+    {
+     "year": "기원전 4100년쯤",
+     "title": "가장 오래된 양조장",
+     "text": "아르메니아 아레니 마을의 동굴에서 포도를 밟는 틀과 발효 통, 저장 항아리가 한꺼번에 나왔다. 한곳에 다 갖춘 양조장으로는 가장 오래됐다.",
+     "src": [
+      "내셔널 지오그래픽",
+      "https://www.nationalgeographic.com/culture/article/110111-oldest-wine-press-making-winery-armenia-science-ucla"
+     ]
+    },
+    {
+     "year": "기원전 3150년쯤",
+     "title": "왕의 무덤에 넣은 와인",
+     "text": "이집트 아비도스의 왕 무덤에서 와인 항아리 수백 개가 나왔다. 흙을 분석해 보니 팔레스타인 쪽에서 만든 항아리가 섞여 있었다.",
+     "src": [
+      "아키올로지",
+      "https://archive.archaeology.org/9807/abstracts/wine.html"
+     ]
+    },
+    {
+     "year": "기원전 1323년쯤",
+     "title": "이름을 적은 항아리",
+     "text": "투탕카멘(Tutankhamun)의 무덤에 넣은 와인 항아리에는 만든 해와 산지, 만든 사람 이름을 적어 두었다. 지금의 와인 라벨과 닮았다.",
+     "src": [
+      "메트로폴리탄 미술관",
+      "https://www.metmuseum.org/art/collection/search/893204"
+     ]
+    }
+   ]
+  },
+  {
+   "pill": "그리스·로마",
+   "title": "그리스와 로마",
+   "years": "기원전 600~서기 400년",
+   "summary": "와인이 지중해를 건너 유럽 곳곳에 뿌리내렸다.",
+   "items": [
+    {
+     "year": "기원전 600년쯤",
+     "title": "프랑스에 닿은 와인",
+     "text": "그리스 사람들이 지중해 바닷가에 마살리아(지금의 마르세유)를 세웠고, 뒤에 이곳에서 와인을 빚어 팔았다. 이탈리아의 에트루리아 사람들도 이 무렵 남프랑스로 와인을 실어 왔다.",
+     "src": [
+      "미국 국립의학도서관",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3690885/"
+     ]
+    },
+    {
+     "year": "기원전 500년쯤",
+     "title": "와인에 물을 탄 그리스",
+     "text": "그리스 사람들은 술자리에서 와인에 물을 서너 배 섞어 마셨다. 얼마나 진하게 섞을지는 그날 자리를 이끄는 사람이 정했다.",
+     "src": [
+      "메트로폴리탄 미술관",
+      "https://www.metmuseum.org/toah/hd/symp/hd_symp.html"
+     ]
+    },
+    {
+     "year": "기원전 121년",
+     "title": "전설이 된 빈티지",
+     "text": "집정관 오피미우스(Opimius)의 해에 거둔 포도로 빚은 와인이 로마에서 두고두고 이름났다. 200년 가까이 지나 꿀처럼 걸쭉해진 것이 그때까지 남아 있었다고 한다.",
+     "src": [
+      "로마나 백과",
+      "https://penelope.uchicago.edu/encyclopaedia_Romana/wine/vintage.html"
+     ]
+    },
+    {
+     "year": "1세기",
+     "title": "유골함 속의 와인",
+     "text": "스페인 카르모나의 로마 무덤에서 와인이 찬 유골함이 2019년에 나왔다. 액체로 남은 와인 가운데 가장 오래됐다.",
+     "src": [
+      "디캔터",
+      "https://www.decanter.com/wine-news/oldest-wine-found-2000-years-roman-tomb-532642/"
+     ]
+    },
+    {
+     "year": "79년",
+     "title": "화산재에 묻힌 포도밭",
+     "text": "베수비오산이 터져 와인으로 이름난 도시 폼페이가 묻혔다. 뒷날 뿌리가 썩어 생긴 구멍에 석고를 부었더니 성안에 있던 포도밭이 그대로 드러났다.",
+     "src": [
+      "더 컨버세이션",
+      "https://theconversation.com/pompeii-is-famous-for-its-ruins-and-bodies-but-what-about-its-wine-147011"
+     ]
+    },
+    {
+     "year": "92년",
+     "title": "포도밭을 뽑으라는 명령",
+     "text": "로마 황제 도미티아누스(Domitianus)가 속주의 포도밭 절반을 뽑으라고 했다. 제대로 지킨 곳은 드물었고, 280년에 프로부스(Probus) 황제가 이 명령을 거두었다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/Ancient_Rome_and_wine"
+     ]
+    },
+    {
+     "year": "325년쯤",
+     "title": "아직 따지 않은 로마 와인",
+     "text": "독일 슈파이어의 로마 무덤에 유리병 와인을 넣었다. 1867년에 찾은 이 병은 마개를 딴 적 없는 와인 가운데 가장 오래됐다.",
+     "src": [
+      "독일와인협회",
+      "https://www.winesofgermany.com/our-regions/highlight-of-wine-culture/370/the-roman-wine-of-speyer"
+     ]
+    }
+   ]
+  },
+  {
+   "pill": "중세",
+   "title": "중세의 수도원",
+   "years": "1100~1500년",
+   "summary": "수도사들이 밭을 가꾸며 기록을 남겼고, 와인은 배에 실려 멀리 나갔다.",
+   "items": [
+    {
+     "year": "1110년쯤",
+     "title": "담으로 두른 포도밭",
+     "text": "시토회 수도사들이 부르고뉴에서 땅을 기부받아 포도밭을 일구기 시작했다. 200년 넘게 넓힌 밭에 담을 둘러 클로 드 부조가 되었다.",
+     "src": [
+      "디캔터",
+      "https://www.decanter.com/features/clos-de-vougeot-2008-246177/"
+     ]
+    },
+    {
+     "year": "1136년",
+     "title": "라인가우의 수도원",
+     "text": "시토회 수도사 열세 명이 에버바흐에 수도원을 세웠다. 와인을 빚어 팔며 크게 자랐고, 지금도 같은 이름으로 와인을 만든다.",
+     "src": [
+      "에버바흐 수도원",
+      "https://kloster-eberbach.de/en/wein/weingut/geschichte-weingut"
+     ]
+    },
+    {
+     "year": "1152년",
+     "title": "잉글랜드로 간 보르도",
+     "text": "아키텐의 알리에노르(Aliénor)가 뒷날 잉글랜드 왕이 되는 헨리와 결혼했다. 보르도는 300년쯤 잉글랜드 땅이 되었고, 와인이 배에 실려 바다를 건넜다.",
+     "src": [
+      "드링크스 비즈니스",
+      "https://www.thedrinksbusiness.com/2016/05/on-this-day-1152bordeaux-becomes-english/"
+     ]
+    },
+    {
+     "year": "1285년",
+     "title": "고려에 온 포도주",
+     "text": "원나라 황제가 고려 충렬왕에게 포도주를 보냈다. 1302년과 1308년에도 보내왔다.",
+     "src": [
+      "와인21",
+      "https://www.wine21.com/11_news/news_view.html?Idx=2879"
+     ]
+    },
+    {
+     "year": "1395년",
+     "title": "쫓겨난 가메",
+     "text": "부르고뉴 공작 필리프(Philippe)가 가메를 나쁜 품종이라며 뽑으라고 명령했다. 다스리는 땅 밖이던 보졸레에는 가메가 남아 지금까지 이어진다.",
+     "src": [
+      "드링크스 비즈니스",
+      "https://www.thedrinksbusiness.com/2016/07/31-july-1395-the-banning-of-gamay/"
+     ]
+    },
+    {
+     "year": "1435년",
+     "title": "리슬링의 첫 기록",
+     "text": "독일 뤼셀스하임의 장부에 리슬링 묘목을 산 일이 적혔다. 리슬링이라는 이름이 나오는 가장 오래된 기록이다.",
+     "src": [
+      "드링크스 비즈니스",
+      "https://www.thedrinksbusiness.com/2016/03/did-you-knowrieslings-first-mention/"
+     ]
+    },
+    {
+     "year": "1443년",
+     "title": "와인으로 꾸린 병원",
+     "text": "부르고뉴 본에 가난한 사람을 돌보는 병원 오스피스 드 본이 생겼다. 기부받은 포도밭의 와인을 팔아 살림을 꾸렸고, 1859년부터 해마다 와인 경매를 연다.",
+     "src": [
+      "디캔터",
+      "https://www.decanter.com/features/the-hospices-de-beaune-246921/"
+     ]
+    }
+   ]
+  },
+  {
+   "pill": "16~18세기",
+   "title": "바다를 건넌 포도나무",
+   "years": "1500~1800년",
+   "summary": "포도나무는 배를 타고 새 땅으로 갔고, 유럽에서는 산지의 경계를 긋기 시작했다.",
+   "items": [
+    {
+     "year": "1550년대",
+     "title": "남아메리카의 포도나무",
+     "text": "스페인 사람들이 칠레에 포도나무를 들여왔고, 1556년쯤에는 신부 후안 세드론(Juan Cedrón)이 묘목을 안데스산맥 너머 아르헨티나로 옮겨 심었다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/Argentine_wine"
+     ]
+    },
+    {
+     "year": "1571년",
+     "title": "토카이 아수의 첫 기록",
+     "text": "헝가리 가라이 집안이 재산을 나눠 준 문서에 ‘아수’ 와인 수십 통이 나온다. 귀부 포도로 만든 와인을 적은 아주 이른 기록이다.",
+     "src": [
+      "헝가리 와인(bor.hu)",
+      "https://bor.hu/en/tokaji-wine-district/"
+     ]
+    },
+    {
+     "year": "1653년",
+     "title": "하멜이 건넨 와인",
+     "text": "제주도에 떠밀려 온 네덜란드 사람 하멜(Hamel) 일행이 조선 관리에게 스페인 레드 와인을 대접했다. 하멜은 관리들이 크게 만족하며 거듭 마셨다고 적었다.",
+     "src": [
+      "스브스프리미엄",
+      "https://premium.sbs.co.kr/article/DKerVdgf5"
+     ]
+    },
+    {
+     "year": "1659년",
+     "title": "남아프리카의 첫 와인",
+     "text": "케이프에 자리 잡은 네덜란드 사람 얀 판 리베크(Jan van Riebeeck)가 2월 2일 일기에 케이프 포도로 처음 와인을 짰다고 적었다.",
+     "src": [
+      "드링크스 비즈니스",
+      "https://www.thedrinksbusiness.com/2018/02/on-this-day-1659the-first-wine-in-south-africa/"
+     ]
+    },
+    {
+     "year": "1662년",
+     "title": "거품을 만드는 법",
+     "text": "영국의 의사 크리스토퍼 메렛(Christopher Merret)이 와인에 설탕을 넣으면 거품이 인다고 왕립학회에 발표했다. 스파클링 와인 만드는 법을 적은 첫 기록이다.",
+     "src": [
+      "내셔널 지오그래픽",
+      "https://www.nationalgeographic.com/history/history-magazine/article/origin-champagne-france-bubbles"
+     ]
+    },
+    {
+     "year": "1668년",
+     "title": "동 페리뇽의 진짜 솜씨",
+     "text": "동 페리뇽(Dom Pérignon)이 샹파뉴 오빌레 수도원의 와인 창고를 맡았다. 샴페인을 발명했다는 말은 1820년대에 퍼진 전설이고, 여러 포도를 섞는 솜씨로 이름났다.",
+     "src": [
+      "내셔널 지오그래픽",
+      "https://www.nationalgeographic.com/history/history-magazine/article/origin-champagne-france-bubbles"
+     ]
+    },
+    {
+     "year": "1716년",
+     "title": "키안티의 경계",
+     "text": "토스카나 대공 코시모 3세(Cosimo III)가 키안티를 비롯한 네 산지의 경계를 정했다. 경계 밖에서 만든 와인에는 그 이름을 쓰지 못하게 했다.",
+     "src": [
+      "디캔터",
+      "https://www.decanter.com/premium/baudains-how-tuscany-created-europes-first-docs-552525/"
+     ]
+    },
+    {
+     "year": "1728년",
+     "title": "병에 담은 샴페인",
+     "text": "프랑스 왕 루이 15세(Louis XV)가 와인을 병에 담아 나르도록 허락했다. 그전에는 통으로만 옮길 수 있어 멀리 팔기 어려웠다. 이듬해 가장 오래된 샴페인 회사 뤼나르가 문을 열었다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/Ruinart_(Champagne)"
+     ]
+    },
+    {
+     "year": "1737년",
+     "title": "토카이의 경계",
+     "text": "헝가리에서 토카이 와인을 만들 수 있는 땅을 법으로 정했다. 키안티에 이어 두 번째로 오래된 산지 보호 제도로 꼽힌다.",
+     "src": [
+      "헝가리 와인(bor.hu)",
+      "https://bor.hu/en/tokaji-wine-district/"
+     ]
+    },
+    {
+     "year": "1756년",
+     "title": "돌기둥을 세운 도우루",
+     "text": "포르투갈의 폼발(Pombal) 후작이 포트와인을 만드는 도우루 밸리의 경계를 정하고 돌기둥 335개를 세웠다. 이듬해에는 밭마다 등급도 매겼다.",
+     "src": [
+      "테일러 포트",
+      "https://taylor.pt/us/what-is-port-wine/history-of-port/the-marquis-of-pombal"
+     ]
+    },
+    {
+     "year": "1760년",
+     "title": "콩티 공의 밭",
+     "text": "콩티(Conti) 공이 부르고뉴의 작은 밭 라 로마네를 샀다. 뒤에 콩티 공의 이름이 붙어 로마네 콩티가 되었다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/Roman%C3%A9e-Conti"
+     ]
+    },
+    {
+     "year": "1775년",
+     "title": "늦게 온 심부름꾼",
+     "text": "독일 슐로스 요하니스베르크에서 수확 허가를 받으러 간 심부름꾼이 여드레 늦게 돌아왔다. 그사이 너무 익은 포도로 빚은 와인이 뜻밖에 맛있어 늦수확 와인이 자리 잡았다고 전한다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/Schloss_Johannisberg"
+     ]
+    },
+    {
+     "year": "1788년",
+     "title": "호주에 심은 첫 포도",
+     "text": "영국의 첫 이민선단을 이끌고 온 아서 필립(Arthur Phillip)이 시드니에 포도나무를 심었다. 바닷가에서는 잘 자라지 않아 더 안쪽 땅으로 옮겼다.",
+     "src": [
+      "뉴사우스웨일스 주립도서관",
+      "https://www2.sl.nsw.gov.au/archive/discover_collections/history_nation/agriculture/produce/crops/wine.html"
+     ]
+    }
+   ]
+  },
+  {
+   "pill": "19세기",
+   "title": "영광과 재앙의 19세기",
+   "years": "1800~1900년",
+   "summary": "보르도가 이름을 굳힐 무렵, 바다를 건너온 벌레가 유럽의 포도밭을 휩쓸었다.",
+   "items": [
+    {
+     "year": "1816년",
+     "title": "맑아진 샴페인",
+     "text": "스물일곱에 남편을 여의고 회사를 맡은 클리코(Clicquot) 부인이 병을 거꾸로 꽂는 틀을 만들었다. 찌꺼기를 병목에 모아 빼내면서 샴페인이 맑아졌다.",
+     "src": [
+      "LVMH",
+      "https://www.lvmh.com/our-maisons/wines-spirits/veuve-clicquot"
+     ]
+    },
+    {
+     "year": "1831년",
+     "title": "호주로 간 포도나무",
+     "text": "제임스 버스비(James Busby)가 스페인과 프랑스를 돌며 포도나무 수백 종을 모아 호주로 가져갔다. 호주 포도밭에 프랑스 품종이 널리 퍼지는 밑거름이 되었다.",
+     "src": [
+      "프랑스·호주 관계 연구소",
+      "https://www.isfar.org.au/bio/busby-james-1801-1871/"
+     ]
+    },
+    {
+     "year": "1843년",
+     "title": "바로사의 오래된 쉬라즈",
+     "text": "독일에서 온 이주민이 호주 바로사 밸리에 쉬라즈를 심었다고 전한다. 지금도 열매를 맺는 이 밭은 세계에서 가장 오래된 쉬라즈 밭으로 꼽힌다.",
+     "src": [
+      "디캔터",
+      "https://www.decanter.com/premium/australia-oldest-vines-and-10-wines-to-try-499130"
+     ]
+    },
+    {
+     "year": "1851년",
+     "title": "칠레에 심은 프랑스 포도",
+     "text": "실베스트레 오차가비아(Silvestre Ochagavía)가 프랑스에서 들여온 포도나무로 칠레에 와이너리를 세웠다. 카르메네르도 이 무렵 메를로에 섞여 들어왔다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/Chilean_wine"
+     ]
+    },
+    {
+     "year": "1853년",
+     "title": "말벡의 날",
+     "text": "4월 17일, 아르헨티나 멘도사에 농업학교를 세우자는 안이 나왔다. 학교를 맡은 프랑스 사람 미셸 푸제(Michel Pouget)가 말벡을 들여왔고, 이날은 ‘말벡의 날’이 되었다.",
+     "src": [
+      "세계 와인 수도 연합",
+      "https://www.greatwinecapitals.com/wine-stories/cheers-to-the-malbec-world-day/"
+     ]
+    },
+    {
+     "year": "1855년",
+     "title": "보르도 와인의 등급",
+     "text": "파리 만국박람회를 앞두고 나폴레옹 3세(Napoléon III)가 와인 등급표를 만들게 했다. 중개상들이 팔리는 값에 따라 메독 와인을 다섯 등급으로 나누었고, 지금도 거의 그대로 쓴다.",
+     "src": [
+      "디캔터",
+      "https://www.decanter.com/learn/the-official-bordeaux-wine-classification-of-1855-41072"
+     ]
+    },
+    {
+     "year": "1857년",
+     "title": "캘리포니아의 와이너리",
+     "text": "헝가리에서 온 아고스톤 하라스티(Agoston Haraszthy)가 소노마에 부에나 비스타 와이너리를 세웠다. 캘리포니아에서 손꼽히게 오래된 와이너리다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/Buena_Vista_Winery"
+     ]
+    },
+    {
+     "year": "1858년",
+     "title": "보르도를 본뜬 리오하",
+     "text": "마르케스 데 리스칼이 리오하에 와이너리를 세웠다. 프랑스 양조가를 불러 보르도처럼 만들었고, 1862년에는 리오하에서 처음으로 와인을 병에 담았다.",
+     "src": [
+      "마르케스 데 리스칼",
+      "https://www.marquesderiscal.com/en/our-history"
+     ]
+    },
+    {
+     "year": "1863년",
+     "title": "필록세라가 번지다",
+     "text": "프랑스 남부에서 포도나무가 까닭 없이 말라 죽기 시작했다. 미국에서 건너온 작은 벌레 필록세라가 뿌리를 망가뜨린 탓이었고, 피해는 유럽 전체로 번졌다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/Great_French_Wine_Blight"
+     ]
+    },
+    {
+     "year": "1866년",
+     "title": "파스퇴르의 와인 연구",
+     "text": "루이 파스퇴르(Louis Pasteur)가 와인이 상하는 까닭은 미생물이라고 밝혔다. 55~60도로 데우면 상하지 않는다는 것도 알아냈고, 이 방법이 저온 살균이 되었다.",
+     "src": [
+      "파스퇴르 연구소",
+      "https://www.pasteur.fr/en/about-us/middle-years-1862-1877"
+     ]
+    },
+    {
+     "year": "1870년대",
+     "title": "미국 뿌리에 접붙이기",
+     "text": "미국 포도나무의 뿌리에 유럽 포도나무를 접붙이면 필록세라를 견딘다는 것을 알아냈다. 지금도 포도밭 대부분이 이 방법을 쓴다.",
+     "src": [
+      "노스캐롤라이나 주립대",
+      "https://genent.cals.ncsu.edu/bug-bytes/tactics/host-resistance/grape-crisis"
+     ]
+    },
+    {
+     "year": "1872년",
+     "title": "카바의 시작",
+     "text": "샹파뉴를 다녀온 주제프 라벤토스(Josep Raventós)가 페네데스의 포도로 병 속에서 다시 발효한 와인을 만들었다. ‘카바’라는 이름은 1959년에야 공식 문서에 나온다.",
+     "src": [
+      "카바 원산지위원회",
+      "https://www.cava.wine/en/regulatory-board/cava-designation-of-origin/cava-history/"
+     ]
+    },
+    {
+     "year": "1874년",
+     "title": "달지 않은 샴페인",
+     "text": "루이즈 포므리(Louise Pommery) 부인이 단맛을 크게 줄인 브뤼 샴페인을 내놓았다. 그전의 샴페인은 디저트처럼 달았다.",
+     "src": [
+      "할리데이 와인 컴패니언",
+      "https://winecompanion.com.au/articles/news/pommery-brut-150-years"
+     ]
+    },
+    {
+     "year": "1885년",
+     "title": "보르도액의 발견",
+     "text": "보르도 대학의 알렉시 밀라르데(Alexis Millardet)가 황산구리와 석회를 섞은 파란 물, 보르도액으로 포도나무 곰팡이병을 막았다. 도둑을 쫓으려고 길가 포도에 뿌리던 것을 보고 알아냈다.",
+     "src": [
+      "디캔터",
+      "https://www.decanter.com/wine-news/last-bordeaux-mixture-factory-closes-101009"
+     ]
+    },
+    {
+     "year": "1888년",
+     "title": "첫 브루넬로",
+     "text": "몬탈치노의 페루초 비온디 산티(Ferruccio Biondi Santi)가 산지오베제만으로 오래가는 와인을 만들었다. 이 와인을 첫 브루넬로 디 몬탈치노로 본다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/Brunello_di_Montalcino"
+     ]
+    }
+   ]
+  },
+  {
+   "pill": "20세기 전반",
+   "title": "규칙이 생긴 시절",
+   "years": "1900~1960년",
+   "summary": "폭동과 금주법, 전쟁을 겪으며 산지의 이름을 지키는 법이 자리 잡았다.",
+   "items": [
+    {
+     "year": "1911년",
+     "title": "샹파뉴의 폭동",
+     "text": "다른 지방 포도로 샴페인을 만드는 데 화난 농민들이 포도를 강에 버리고 거리로 나섰다. 어디까지가 샹파뉴인지를 두고 다툼이 이어졌고, 1927년에야 경계가 자리 잡았다.",
+     "src": [
+      "바인페어",
+      "https://vinepair.com/articles/champagne-riots-history/"
+     ]
+    },
+    {
+     "year": "1920년",
+     "title": "미국의 금주법",
+     "text": "미국에서 술을 만들고 파는 일을 금지했다. 캘리포니아에 700곳이 넘던 와이너리는 대부분 문을 닫았고, 몇몇은 미사주를 만들며 버텼다. 금주법은 1933년에 끝났다.",
+     "src": [
+      "디캔터",
+      "https://www.decanter.com/learn/california-and-prohibition-419995/"
+     ]
+    },
+    {
+     "year": "1924년",
+     "title": "샤토에서 병에 담기",
+     "text": "보르도의 샤토 무통 로칠드가 그해 와인을 모두 샤토에서 병에 담았다. 그전에는 통째로 상인에게 넘겨 상인이 병에 담았다.",
+     "src": [
+      "샤토 무통 로칠드",
+      "https://www.chateau-mouton-rothschild.com/the-history/the-history-of-mouton/from-baron-philippe"
+     ]
+    },
+    {
+     "year": "1925년",
+     "title": "스페인의 첫 원산지",
+     "text": "스페인 정부가 리오하 와인의 이름을 지키는 규정을 만들었다. 스페인의 첫 원산지 제도로 꼽히고, 1991년에는 가장 높은 등급(DOCa)에도 처음 올랐다.",
+     "src": [
+      "비네투르",
+      "https://www.vinetur.com/2024061380154/doca-rioja-una-historia-de-superacion-y-proteccion-desde-1925.html"
+     ]
+    },
+    {
+     "year": "1925년",
+     "title": "새 품종 피노타지",
+     "text": "남아프리카공화국 스텔렌보스 대학의 아브라함 페롤드(Abraham Perold)가 피노 누아와 생소를 교배했다. 이 품종으로 만든 첫 와인은 1941년에 나왔다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/Pinotage"
+     ]
+    },
+    {
+     "year": "1927년",
+     "title": "일본의 머스캣 베일리 에이",
+     "text": "니가타의 가와카미 젠베에(川上善兵衛)가 질병에 강하고 많이 열리는 포도를 찾아 머스캣 베일리 에이를 만들었다. 2013년에는 국제와인기구(OIV)에도 품종으로 올랐다.",
+     "src": [
+      "재팬 업 클로즈",
+      "https://japanupclose.web-japan.org/spot/s20190515_1.html"
+     ]
+    },
+    {
+     "year": "1936년",
+     "title": "첫 AOC",
+     "text": "5월 15일 프랑스가 아르부아·타벨·카시스·샤토네프 뒤 파프 등 여섯 곳의 이름을 법으로 지키기 시작했다. 이 제도는 다른 나라 와인법의 본보기가 되었다.",
+     "src": [
+      "프랑스 원산지연구소(INAO)",
+      "https://www.inao.gouv.fr/en/expo-90ans/9-six-premieres-aoc"
+     ]
+    },
+    {
+     "year": "1945년",
+     "title": "승리의 V",
+     "text": "전쟁이 끝난 해, 샤토 무통 로칠드가 승리를 뜻하는 V를 라벨에 넣었다. 이때부터 해마다 다른 예술가의 그림을 라벨에 싣는다.",
+     "src": [
+      "미국 2차대전 박물관",
+      "https://www.nationalww2museum.org/war/articles/1945-mouton-rothschild-victory-vintage"
+     ]
+    },
+    {
+     "year": "1951년",
+     "title": "몰래 만든 그랜지",
+     "text": "호주 펜폴즈의 맥스 슈버트(Max Schubert)가 보르도처럼 오래 묵힐 와인 그랜지를 시험 삼아 만들었다. 회사가 1957년에 그만두라고 했지만 몰래 이어 갔다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/Penfolds_Grange"
+     ]
+    }
+   ]
+  },
+  {
+   "pill": "20세기 후반",
+   "title": "넓어진 와인 세계",
+   "years": "1960~2000년",
+   "summary": "이탈리아와 미국, 남반구의 와인이 프랑스와 어깨를 나란히 했다. 한국에서도 와인을 마시기 시작했다.",
+   "items": [
+    {
+     "year": "1963년",
+     "title": "이탈리아의 DOC",
+     "text": "이탈리아가 원산지 이름을 지키는 법을 만들었다. 1966년에 베르나차 디 산 지미냐노가 첫 DOC가 되었고, 1980년에는 브루넬로 디 몬탈치노가 가장 높은 DOCG에 올랐다.",
+     "src": [
+      "이탈리아 원산지연합",
+      "https://www.federdoc.com/en/to-learn-about-the-evolution-of-the-pyramid-of-italian-wines-from-1861-to-today/"
+     ]
+    },
+    {
+     "year": "1965년",
+     "title": "상자에 담은 와인",
+     "text": "호주의 토머스 앙고브(Thomas Angove)가 와인을 비닐 주머니에 넣어 종이 상자에 담아 팔았다. 호주에서는 지금도 흔한 와인이다.",
+     "src": [
+      "푸드내비게이터",
+      "https://www.foodnavigator.com/Article/2015/02/06/From-goon-sack-to-cask-Australia-s-wine-box-celebrates-50-years/"
+     ]
+    },
+    {
+     "year": "1966년",
+     "title": "로버트 몬다비",
+     "text": "로버트 몬다비(Robert Mondavi)가 나파 밸리에 와이너리를 열었다. 금주법이 끝난 뒤 나파에 처음 들어선 큰 와이너리로 꼽힌다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/Robert_Mondavi"
+     ]
+    },
+    {
+     "year": "1968년",
+     "title": "슈퍼 투스칸",
+     "text": "토스카나 볼게리에서 카베르네 소비뇽으로 만든 사시카이아가 1968년산부터 시장에 나왔다. 규정에 얽매이지 않은 고급 와인 ‘슈퍼 투스칸’의 시작이다.",
+     "src": [
+      "팔스타프",
+      "https://www.falstaff.com/en/news/the-birth-of-a-legend"
+     ]
+    },
+    {
+     "year": "1971년",
+     "title": "독일의 와인법",
+     "text": "독일이 카비네트·슈페트레제·아우스레제 같은 이름을 수확한 포도의 당도에 따라 붙이도록 정했다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/German_wine_classification"
+     ]
+    },
+    {
+     "year": "1973년",
+     "title": "말버러의 첫 대형 포도밭",
+     "text": "몬타나 와인스가 8월에 뉴질랜드 말버러에 포도나무를 심었다. 첫해 여름 가뭄으로 많이 죽었지만, 이 땅은 뒤에 소비뇽 블랑으로 세계에 이름을 알렸다.",
+     "src": [
+      "테 아라(뉴질랜드 백과)",
+      "https://www.teara.govt.nz/en/wine/7"
+     ]
+    },
+    {
+     "year": "1976년",
+     "title": "파리의 심판",
+     "text": "5월 24일 파리에서 라벨을 가리고 맛본 시음회에서 나파 밸리의 와인이 화이트와 레드 모두 프랑스 와인을 누르고 1등을 했다.",
+     "src": [
+      "스미스소니언",
+      "https://www.smithsonianmag.com/smithsonian-institution/that-revolutionary-may-day-1976-when-california-wines-bested-france-finest-180958971/"
+     ]
+    },
+    {
+     "year": "1977년",
+     "title": "국산 와인 마주앙",
+     "text": "동양맥주가 5월에 마주앙을 내놓았다. 같은 해 교황청의 승인을 받아 지금까지 한국 천주교의 미사주로 쓴다.",
+     "src": [
+      "한경비즈니스",
+      "https://magazine.hankyung.com/business/article/201703067756b"
+     ]
+    },
+    {
+     "year": "1978년",
+     "title": "100점 만점 점수",
+     "text": "미국의 로버트 파커(Robert Parker)가 와인 소식지를 펴내고 100점 만점으로 점수를 매겼다. 이 점수가 와인 값을 움직일 만큼 힘을 얻었다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/The_Wine_Advocate"
+     ]
+    },
+    {
+     "year": "1985년",
+     "title": "클라우디 베이의 첫 빈티지",
+     "text": "말버러에서 클라우디 베이가 소비뇽 블랑으로 첫 와인을 내놓았다. 이 와인이 뉴질랜드 소비뇽 블랑을 세계에 알렸다.",
+     "src": [
+      "뉴질랜드 헤럴드",
+      "https://nzherald.co.nz/viva/food-drink/how-cloudy-bay-helped-put-nz-on-the-global-wine-map/GKPB22W3F2LSXXMI24FKV4KZAU"
+     ]
+    },
+    {
+     "year": "1987년",
+     "title": "한국에 열린 와인 수입",
+     "text": "서울 올림픽을 앞두고 11월에 민간 회사도 술을 수입할 수 있게 되었다. 이때부터 외국 와인이 한국에 본격적으로 들어왔다.",
+     "src": [
+      "한경머니",
+      "https://magazine.hankyung.com/money/article/202101229767c"
+     ]
+    },
+    {
+     "year": "1990년",
+     "title": "되살아난 토카이",
+     "text": "헝가리의 공산 정권이 무너진 뒤 휴 존슨(Hugh Johnson) 등이 로열 토카이를 세웠다. 외국 투자가 이어지며 토카이 아수가 다시 이름을 찾았다.",
+     "src": [
+      "디캔터",
+      "https://www.decanter.com/premium/royal-tokaji-the-first-decade-378530/"
+     ]
+    },
+    {
+     "year": "1991년",
+     "title": "프렌치 패러독스",
+     "text": "미국 방송 ‘60분’이 프랑스 사람은 기름지게 먹어도 심장병이 적다며 레드 와인을 까닭으로 들었다. 방송 뒤 미국에서 레드 와인이 불티나게 팔렸지만, 와인 덕분인지는 밝혀지지 않았다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/French_paradox"
+     ]
+    },
+    {
+     "year": "1994년",
+     "title": "다시 찾은 카르메네르",
+     "text": "11월 24일 프랑스 학자 장미셸 부르시코(Jean-Michel Boursiquot)가 칠레의 메를로 밭을 보고 카르메네르라고 알아봤다. 사라진 줄 알았던 보르도 품종이 칠레의 대표 품종이 되었다.",
+     "src": [
+      "디캔터",
+      "https://www.decanter.com/premium/carmenere-marks-30-years-in-chile-537326/"
+     ]
+    }
+   ]
+  },
+  {
+   "pill": "21세기",
+   "title": "지금 우리의 와인",
+   "years": "2000년부터",
+   "summary": "마개도 산지도 달라졌고, 한국에서도 와인이 가까운 술이 되었다.",
+   "items": [
+    {
+     "year": "2000년",
+     "title": "스크루캡을 고른 리슬링",
+     "text": "호주 클레어 밸리의 와이너리 열몇 곳이 그해 리슬링을 함께 스크루캡으로 막았다. 스크루캡은 싸구려라는 생각이 이때부터 바뀌었다.",
+     "src": [
+      "호주 와인 역사",
+      "https://winehistory.com.au/wiki/Wine_History/Clare_Valley_producers_bottle_2000_vintage_Riesling_under_screw_cap"
+     ]
+    },
+    {
+     "year": "2004년",
+     "title": "칠레 와인의 관세",
+     "text": "한국과 칠레의 자유무역협정으로 칠레 와인의 관세 15%가 해마다 2.5%포인트씩 줄어 2009년에 없어졌다. 칠레 와인이 한국에서 크게 늘었다.",
+     "src": [
+      "경향신문",
+      "https://khan.co.kr/article/200910201814105"
+     ]
+    },
+    {
+     "year": "2004년",
+     "title": "만화 신의 물방울",
+     "text": "일본 만화 ‘신의 물방울’이 11월에 연재를 시작해 2014년까지 이어졌다. 만화에 나온 와인은 일본과 한국, 중국에서 날개 돋친 듯 팔렸다.",
+     "src": [
+      "위키백과(영어)",
+      "https://en.wikipedia.org/wiki/The_Drops_of_God"
+     ]
+    },
+    {
+     "year": "2011년",
+     "title": "유럽 와인의 관세",
+     "text": "7월 1일 한국과 유럽연합의 자유무역협정이 시작되어 유럽 와인의 관세 15%가 바로 없어졌다. 이듬해 3월 15일에는 미국 와인의 관세도 없어졌다.",
+     "src": [
+      "생글생글(한국경제)",
+      "https://sgsg.hankyung.com/article/2011062334491"
+     ]
+    },
+    {
+     "year": "2013년",
+     "title": "세계가 인정한 크베브리",
+     "text": "땅에 묻은 항아리 크베브리에서 와인을 빚는 조지아의 전통이 유네스코 인류무형문화유산에 올랐다.",
+     "src": [
+      "유네스코",
+      "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870"
+     ]
+    },
+    {
+     "year": "2014년",
+     "title": "가짜 와인 사건",
+     "text": "자기 집 부엌에서 값싼 와인을 섞어 이름난 와인으로 속여 판 루디 쿠르니아완(Rudy Kurniawan)이 미국에서 징역 10년을 받았다.",
+     "src": [
+      "디캔터",
+      "https://www.decanter.com/wine-news/wine-fraudster-rudy-kurniawan-sentenced-to-10-years-in-prison-7895/"
+     ]
+    },
+    {
+     "year": "2015년",
+     "title": "세계유산이 된 포도밭",
+     "text": "부르고뉴의 포도밭과 샹파뉴의 언덕·지하 창고가 7월 4일 나란히 유네스코 세계유산이 되었다.",
+     "src": [
+      "유네스코",
+      "https://whc.unesco.org/en/list/1425"
+     ]
+    },
+    {
+     "year": "2020년",
+     "title": "앱으로 주문하는 와인",
+     "text": "한국에서 4월 3일부터 앱으로 술을 주문하고 가게에서 찾아가는 일이 가능해졌다. 배달은 안 되고, 나이를 확인한 뒤 가게에서 받는다.",
+     "src": [
+      "경향신문",
+      "https://www.khan.co.kr/article/202003091619011"
+     ]
+    },
+    {
+     "year": "2021년",
+     "title": "보르도의 새 품종",
+     "text": "더워지는 날씨에 맞서 보르도에서 투리가 나시오날과 알바리뇨 등 여섯 품종을 새로 쓸 수 있게 되었다. 블렌딩에는 10%까지만 넣는다.",
+     "src": [
+      "디캔터",
+      "https://www.decanter.com/learn/new-bordeaux-grapes-wines-420290/"
+     ]
+    },
+    {
+     "year": "2022년",
+     "title": "한국의 와인 붐",
+     "text": "2020년에 맥주를 제치고 수입액 1위 술이 된 와인이 2022년에는 5억8,128만 달러로 가장 많이 들어왔다. 그 뒤로는 줄어 2025년에는 4억3,428만 달러였다.",
+     "src": [
+      "한국경제",
+      "https://www.hankyung.com/article/2026020314661"
+     ]
+    },
+    {
+     "year": "2025년",
+     "title": "덜 마시는 세계",
+     "text": "전 세계가 마신 와인은 2억800만 헥토리터로, 1957년 뒤로 가장 적었다. 2018년부터 줄어드는 흐름이 이어진다.",
+     "src": [
+      "비네투르",
+      "https://www.vinetur.com/en/20260513100730/world-wine-consumption-falls-to-its-lowest-level-since-1957.html"
+     ]
+    }
+   ]
+  }
+ ]
+}
