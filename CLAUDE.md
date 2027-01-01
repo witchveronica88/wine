@@ -11,6 +11,7 @@ Browsers may keep the previous `index.html` for up to 10 minutes after a deploy 
 - When the shape of a data file changes, the new `index.html` must still read the old shape, and the old shape should keep working for a while (prefer adding fields over renaming or removing them).
 - Refreshing: browser pull-to-refresh is blocked (`overscroll-behavior: none`) and the home-screen app has no reload button, so the app has its own pull-to-refresh: pulling down at the top and releasing past 72px reloads a fresh page (same `?r=…` URL as below) and keeps the current bottom tab. Coming back to the app after more than a minute re-fetches `wines.json`, `notes.json` and `history.json` quietly and redraws in place when something changed.
 - Old copies of the app: on start and on coming back, the app fetches `index.html?v=…` (no-store) and compares its `<style>` and `<script>` text with its own. If they differ, it reloads a fresh page (at most once per 5 minutes, sessionStorage `wine-stale-reload`). So a phone never stays on an old version for long; you don't need to bump any version number.
+- Kept out of search engines (2027-01-01, the owner asked): keep the `robots` `noindex` line in the head of `index.html`. Anyone who has the address can still open the site.
 - If loading fails, the app reloads itself once at a fresh URL (`?r=…`, guarded by sessionStorage `wine-fresh-reload`), then shows the error screen. 기록 never waits on `notes.json`: if only the notes (or `history.json`) fail, everything else still shows and 사전 (or 연대기) says so.
 
 ## Layout
