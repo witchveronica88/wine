@@ -2281,7 +2281,7 @@ let quizOlder = 0; /* 지난 퀴즈에서 '더 보기'로 더 펼친 날 수 */
 let quizRecordTop = 0; /* 더 풀러 가기 전에 보던 퀴즈 기록의 자리 */
 let quizPos = 0;
 let quizDate = ""; /* 퀴즈 창을 연 날. 창을 연 채 자정이 지나도 풀던 퀴즈를 이어 푼다 */
-let quizReturn = null; /* 퀴즈 창에서 노트로 갔을 때: 뒤로 가거나 '퀴즈로 돌아가기'를 누르면 이 창을 다시 연다. n은 그 노트의 방문 기록 번호, moved는 노트에서 다른 곳으로 더 갔는지 */
+let quizReturn = null; /* 퀴즈 창에서 노트로 갔을 때: 뒤로 가거나 '퀴즈로 돌아가기'를 누르면 이 창을 다시 연다. app은 창 아래에 있던 화면, n은 그 노트의 방문 기록 번호, moved는 노트에서 다른 곳으로 더 갔는지 */
 let quizDayOpen = null; /* 퀴즈 기록에서 펼친 날짜. null이면 가장 최근 날, 빈 글자면 모두 접음 */
 let quizMap = null;
 
@@ -2743,18 +2743,21 @@ function quizUnit(q) {
 function quizGoNote(key) {
   const note = noteByKey(key);
   if (!note) return;
-  quizReturn = { mode: quizOpen, pos: quizPos, date: quizDate, top: document.getElementById("quiz-sheet").scrollTop, n: historyAt - (quizOpen === "more" ? 1 : 0), moved: false };
-  if (quizOpen === "more") dropLayers(1); /* 더 푸는 창이 쌓은 한 칸은 되돌려, 뒤로 가면 창을 열기 전 화면으로 */
+  quizReturn = { mode: quizOpen, pos: quizPos, date: quizDate, top: document.getElementById("quiz-sheet").scrollTop, app: here(), n: historyAt + 1, moved: false };
   closeQuizDom();
-  view = "collection";
-  tabScroll[activeTab] = window.scrollY;
-  activeTab = "notes";
-  notesKind = note.kind;
-  searchText = "";
-  notesGroupBy[note.kind] = note.kind === "basics" ? note.group || "all" : "all";
-  notesOpenId = note.id;
-  pendingScroll = 1;
-  render({ restoreScroll: true });
+  historyDepth = 0;
+  /* 창의 칸은 노트 아래에 그대로 두고 노트를 한 칸 더 쌓는다. 뒤로 가면 창의 칸에 닿아 그 창을 다시 연다(reopenQuiz) */
+  addStep(function () {
+    view = "collection";
+    tabScroll[activeTab] = window.scrollY;
+    activeTab = "notes";
+    notesKind = note.kind;
+    searchText = "";
+    notesGroupBy[note.kind] = note.kind === "basics" ? note.group || "all" : "all";
+    notesOpenId = note.id;
+    pendingScroll = 1;
+    render({ restoreScroll: true });
+  });
   window.setTimeout(function () {
     const el = document.getElementById("note-" + note.id);
     if (el) el.scrollIntoView({ block: "start" });
@@ -4024,7 +4027,8 @@ function rememberCollectionScroll() { collectionScroll = Math.max(1, window.scro
 /* ---- 휴대폰 뒤로 가기 ----
    화면을 옮길 때마다(탭, 글 속 노트 이름, 노트 속 와인) 방문 기록을 한 칸씩 쌓는다(step).
    뒤로 가면 앞 화면의 탭 · 검색어 · 펼친 줄 · 스크롤이 그대로 돌아온다(showState).
-   위에 뜨는 창(퀴즈 · 수정 · 사진)은 따로 센다(pushLayer, historyDepth): 뒤로 가면 창만 닫힌다 */
+   위에 뜨는 창(퀴즈 · 수정 · 사진)은 따로 센다(pushLayer, historyDepth): 뒤로 가면 창만 닫힌다.
+   칸은 사용자가 누른 순간에만 쌓는다. 뒤로 가는 중(popstate)에 쌓으면 크롬이 이 사이트의 칸을 모두 건너뛰어 다음 뒤로 가기에 사이트가 닫힌다 */
 function here() {
   return {
     tab: activeTab, q: searchText, y: window.scrollY,
@@ -4034,8 +4038,11 @@ function here() {
 }
 function saveHere() { try { history.replaceState({ app: here(), n: historyAt }, ""); } catch (e) {} }
 function step(move) {
-  leaveQuizReturn();
+  if (quizReturn) quizReturn.moved = true;
   saveHere();
+  addStep(move);
+}
+function addStep(move) {
   try { history.pushState(null, ""); historyAt += 1; } catch (e) {}
   move();
   saveHere();
@@ -4058,14 +4065,20 @@ function showState(s) {
   pendingScroll = s.y;
   render({ restoreScroll: true });
 }
-/* 퀴즈 창에서 건너온 노트에서 다른 곳으로 더 가면, 그 노트 화면도 보통 한 칸으로 남긴다. 퀴즈 창은 계속 기억한다 */
-function leaveQuizReturn() {
-  if (!quizReturn || quizReturn.moved) return;
-  quizReturn.moved = true;
-  historyDepth = 0;
+/* 퀴즈 창에서 노트로 갔다가 돌아왔을 때: 창 아래에 있던 화면을 되살리고 풀던 창을 그대로 다시 연다 */
+function reopenQuiz(back) {
+  showState(back.app);
+  quizOpen = back.mode;
+  quizPos = back.pos;
+  quizDate = back.date;
+  historyDepth = back.mode === "more" ? 2 : 1;
+  if (historyAt < back.n - 1) { historyDepth = 1; backToQuizRecord(); return; } /* 더 풀던 창까지 지나왔으면 그 아래 퀴즈 기록 */
+  if (back.mode === "more" && !quizMore.ids.length) { history.back(); return; } /* 그사이 남은 문제가 없어졌으면 popstate가 퀴즈 기록을 연다 */
+  renderQuizSheet(true);
+  document.getElementById("quiz-sheet").scrollTop = back.top;
 }
 function pushLayer() {
-  saveHere();
+  if (!historyDepth) saveHere(); /* 창 위에 또 여는 창이면 아래 창의 칸은 그대로 둔다 */
   try { history.pushState({ layer: true, n: historyAt + 1 }, ""); historyAt += 1; historyDepth += 1; } catch (e) {}
 }
 /* close via history when a layer was pushed; popstate then does the actual close */
@@ -4091,33 +4104,29 @@ function requestClose() {
   if (view === "form") { if (confirmDiscard()) popLayer(closeForm); }
 }
 window.addEventListener("popstate", function (event) {
-  historyAt = (event.state && event.state.n) || 0;
+  const state = event.state || {};
+  let left = historyAt - (state.n || 0); /* 몇 칸을 돌아왔는지. 앞으로 가면 0보다 작다 */
+  historyAt = state.n || 0;
   if (ignoreNextPop) { ignoreNextPop = false; return; }
-  historyDepth = Math.max(0, historyDepth - 1);
-  if (lightboxOpen) { hideLightbox(); return; }
-  if (quizOpen === "more") { backToQuizRecord(); return; }
-  if (quizOpen) { closeQuizDom(); render({ keepScroll: true }); return; }
-  if (view === "form") {
-    if (!confirmDiscard()) { pushLayer(); return; }
-    closeForm();
-    return;
+  /* 떠 있는 창부터 하나씩 닫는다. 뒤로를 잇달아 눌러 여러 칸을 한꺼번에 돌아왔으면 그만큼 */
+  while (left > 0 && (lightboxOpen || quizOpen || view === "form")) {
+    if (lightboxOpen) hideLightbox();
+    else if (quizOpen === "more") backToQuizRecord();
+    else if (quizOpen) { closeQuizDom(); render({ keepScroll: true }); }
+    else if (confirmDiscard()) closeForm();
+    else { ignoreNextPop = true; history.go(left); return; } /* 수정하던 것을 지키면 그 창의 칸으로 되돌아간다 */
+    historyDepth = Math.max(0, historyDepth - 1);
+    left -= 1;
   }
+  if (!left) return;
+  if (quizOpen) closeQuizDom(); /* 앞으로 가면 창을 닫고 그 화면으로 */
+  historyDepth = 0;
   const back = quizReturn && historyAt < quizReturn.n ? quizReturn : null; /* 노트 앞까지 돌아왔을 때만 */
   if (back) quizReturn = null;
-  if (loadState === "ready" && event.state && event.state.app) showState(event.state.app);
-  if (back) {
-    /* 퀴즈 창에서 노트로 갔다가 뒤로: 풀던 창을 그대로 다시 연다 */
-    if (back.mode === "more") {
-      pushLayer(); /* 아래에 퀴즈 기록 한 칸 */
-      if (!quizMore.ids.length) { quizMore = null; quizOpen = "record"; renderQuizSheet(true); return; }
-    }
-    quizOpen = back.mode;
-    quizPos = back.pos;
-    quizDate = back.date;
-    pushLayer();
-    renderQuizSheet(true);
-    document.getElementById("quiz-sheet").scrollTop = back.top;
-  }
+  if (state.layer) {
+    if (back) reopenQuiz(back);
+    else history.go(left > 0 ? -1 : 1); /* 다시 열 창이 없는 칸은 지나간다 */
+  } else if (loadState === "ready" && state.app) showState(state.app);
 });
 document.addEventListener("keydown", function (event) {
   if (event.key !== "Escape" || event.isComposing) return;
