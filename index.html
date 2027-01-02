@@ -155,7 +155,7 @@ button:focus-visible, .inline-note-link:focus-visible, input:focus-visible, sele
   outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent);
   outline-offset: 2px;
 }
-:is(.notes-kinds, .type-filter, .state-panel) button:focus-visible, .quiz-btn:focus-visible, .quiz-close:focus-visible, .quiz-inner > .quiz-next:focus-visible { outline-color: var(--deco); }
+:is(.notes-kinds, .type-filter, .state-panel, .fly) button:focus-visible, .quiz-btn:focus-visible, .quiz-close:focus-visible, .quiz-inner > .quiz-next:focus-visible { outline-color: var(--deco); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 .app-shell {
@@ -793,7 +793,7 @@ button:focus-visible, .inline-note-link:focus-visible, input:focus-visible, sele
 
 
 /* Primary navigation */
-.with-bottom-nav { padding-bottom: calc(env(safe-area-inset-bottom) + 104px); }
+.with-bottom-nav { padding-bottom: calc(env(safe-area-inset-bottom) + 136px); } /* 맨 아래까지 내려도 떠 있는 버튼이 마지막 줄을 가리지 않게 */
 .bottom-nav {
   position: fixed;
   z-index: 12;
@@ -830,15 +830,16 @@ button:focus-visible, .inline-note-link:focus-visible, input:focus-visible, sele
 @media (min-width: 768px) {
   .bottom-nav { border: 1px solid var(--border); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; }
 }
-/* 퀴즈로 돌아가기: 퀴즈 창에서 노트로 왔을 때만 탭 줄 위 오른쪽에 보인다. 홈의 '오늘의 퀴즈'(기록 창에서 왔으면 '퀴즈 기록') 버튼과 같은 그림 */
-.quiz-back { position: fixed; z-index: 11; right: max(16px, calc(50vw - var(--content-max) / 2 + 16px)); bottom: calc(env(safe-area-inset-bottom) + 75px); display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 1px solid var(--pick-bg); border-radius: 50%; background: var(--pick-bg); color: var(--pick-text); box-shadow: 0 2px 8px var(--shadow); cursor: pointer; }
-.quiz-back[hidden] { display: none; }
-.quiz-back svg { width: 20px; height: 20px; }
-.quiz-back:not([hidden]) ~ .app-shell .with-bottom-nav { padding-bottom: calc(env(safe-area-inset-bottom) + 136px); }
-/* 태블릿 가로: 오른쪽 칸의 글을 가리지 않게 왼쪽 목록 끝에 둔다 */
-@media (min-width: 1000px) {
-  .quiz-back { right: auto; left: calc(50vw - min(100vw, var(--content-max)) / 2 + 18px + 460px - 52px); }
-}
+/* 떠 있는 버튼(내 사이트 모두 같은 모양 · 같은 자리): 왼쪽부터 퀴즈로 돌아가기 · 뒤로 · 맨 위로. 지름 44px, 내용의 오른쪽 끝, 탭 줄에서 16px 위.
+   퀴즈로 돌아가기는 홈의 '오늘의 퀴즈'(기록 창에서 왔으면 '퀴즈 기록') 버튼과 같은 그림 */
+.fly { --side: 18px; position: fixed; z-index: 11; right: max(var(--side), calc(50% - var(--content-max) / 2 + var(--side))); bottom: calc(env(safe-area-inset-bottom) + 75px); display: flex; gap: 8px; transition: opacity .18s ease, transform .18s ease, visibility .18s; }
+.fly[hidden], .fly [hidden] { display: none; }
+.fly.is-away { opacity: 0; visibility: hidden; transform: translateY(12px); } /* 읽으며 내리는 동안 */
+.fly button { display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); box-shadow: 0 2px 8px var(--shadow); cursor: pointer; }
+.fly svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fly .quiz-back { border-color: var(--pick-bg); background: var(--pick-bg); color: var(--pick-text); }
+@media (max-width: 420px) { .fly { --side: 16px; } }
+@media (prefers-reduced-motion: reduce) { .fly { transition: none; } }
 .bottom-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Wine study notes */
@@ -1469,13 +1470,14 @@ main.is-searching #tab-body > .fold-card:first-child { margin-top: 16px; }
     --row-h: 0px;
     position: sticky;
     top: 16px;
-    max-height: calc(100dvh - 32px - 59px - env(safe-area-inset-bottom));
+    max-height: calc(100dvh - var(--from, 61px) - 75px - env(safe-area-inset-bottom)); /* 아래 끝은 늘 탭 줄에서 16px 위(--from: 칸의 위 끝, placePane) */
     overflow: auto;
     overscroll-behavior: contain;
     border: 1px solid var(--border);
     border-radius: var(--card-radius);
     background: var(--surface);
     }
+  .detail-pane.is-long { padding-bottom: 60px; } /* 글이 길어 칸 안에서 내리면, 맨 끝 글이 떠 있는 버튼에 가리지 않게 */
   .detail-pane:has(.pane-head) { box-shadow: inset 3px 0 0 var(--bar); }
   .pane-head { padding: var(--card-pad) var(--card-pad) 0; }
   .pane-head h2 { margin: 0; font-size: var(--fs-l); line-height: var(--lh-l); font-weight: 700; }
@@ -1655,7 +1657,11 @@ div.quiz-row { cursor: default; }
 </style>
   </head>
   <body>
-    <button class="quiz-back" id="quiz-back" type="button" hidden></button>
+    <div class="fly" id="fly" hidden>
+      <button class="quiz-back" id="quiz-back" type="button" hidden></button>
+      <button id="fly-back" type="button" aria-label="뒤로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
+      <button id="fly-top" type="button" aria-label="맨 위로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M12 20V8M6 14l6-6 6 6" /></svg></button>
+    </div>
     <div class="app-shell" id="app"></div>
     <script>
 "use strict";
@@ -2014,8 +2020,9 @@ function commitLocal(change) {
    불러오기에 실패하면 주소를 바꿔 새 페이지로 한 번만 다시 연다 */
 const RELOAD_KEY = "wine-fresh-reload";
 const TAB_KEY = "wine-fresh-tab";
+const AT_KEY = "wine-fresh-at"; /* 몇 번째 방문 기록에서 새로 열었는지: 새로 연 뒤에도 '뒤로'가 이어지게 */
 function reloadFresh() {
-  try { sessionStorage.setItem(RELOAD_KEY, "1"); sessionStorage.setItem(TAB_KEY, activeTab); } catch (e) {}
+  try { sessionStorage.setItem(RELOAD_KEY, "1"); sessionStorage.setItem(TAB_KEY, activeTab); sessionStorage.setItem(AT_KEY, historyAt); } catch (e) {}
   location.replace(location.pathname + "?r=" + Date.now());
 }
 function alreadyReloaded() {
@@ -2057,7 +2064,11 @@ function loadData() {
     } catch (e) {}
     if (location.search) history.replaceState(history.state, "", location.pathname);
     if (history.state && history.state.app) showState(history.state.app);
-    else render({ restoreScroll: true });
+    else {
+      render({ restoreScroll: true });
+      if (history.state && history.state.layer) history.back(); /* 창을 띄운 채 새로 열었으면 그 창의 칸은 지나 아래 화면으로 */
+      else saveHere();
+    }
     checkForNewVersion();
     fetchJSON("data/quiz.json").then(function (data) {
       quizData = data;
@@ -2102,6 +2113,10 @@ let formError = "";
 let formSaving = false;
 let formDirty = false;
 let historyAt = (history.state && history.state.n) || 0; /* 지금 화면이 몇 번째 방문 기록인지 */
+try {
+  if (!history.state && location.search) historyAt = Number(sessionStorage.getItem(AT_KEY)) || 0;
+  sessionStorage.removeItem(AT_KEY);
+} catch (e) {}
 let historyDepth = 0; /* 떠 있는 창(퀴즈 · 수정 · 사진) 때문에 쌓은 방문 기록 수 */
 let ignoreNextPop = false;
 
@@ -2113,14 +2128,15 @@ function localDateString() {
 
 /* ================= pinch zoom image ================= */
 /* 노트 쪽 이미지는 실제로 불러온 뒤에만 보인다. 없는 파일이면 테두리 상자가 잠깐 보였다 사라지지 않게 */
-const loadedImages = new Set();
+const loadedImages = new Map(); /* 주소 → [너비, 높이]. 다시 그릴 때 자리를 미리 잡아, 돌아왔을 때 읽던 자리가 밀리지 않게 */
 const missingImages = new Set();
 function pinchZoomHTML(previewSrc, highResSrc, alt, fit) {
   fit = fit || "page";
   if (fit === "page" && missingImages.has(previewSrc)) return "";
-  const pending = fit === "page" && !loadedImages.has(previewSrc);
+  const size = fit === "page" ? loadedImages.get(previewSrc) : null;
+  const pending = fit === "page" && !size;
   return '<div class="pinch-image pinch-image--' + fit + (pending ? " is-pending" : "") + '" data-preview="' + esc(previewSrc) + '" data-highres="' + esc(highResSrc || previewSrc) + '">'
-    + '<div class="pinch-image-frame"><img src="' + esc(previewSrc) + '" loading="lazy" decoding="async" draggable="false" alt="' + esc(alt) + '" /></div>'
+    + '<div class="pinch-image-frame"><img src="' + esc(previewSrc) + '"' + (size ? ' width="' + size[0] + '" height="' + size[1] + '"' : "") + ' loading="lazy" decoding="async" draggable="false" alt="' + esc(alt) + '" /></div>'
     + '<span class="pinch-image-hint" hidden></span>'
     + "</div>";
 }
@@ -2135,7 +2151,7 @@ function setupPinchZoom(root) {
   if (root.classList.contains("is-pending")) {
     const src = root.getAttribute("data-preview");
     const probe = new Image();
-    probe.onload = function () { loadedImages.add(src); root.classList.remove("is-pending"); };
+    probe.onload = function () { loadedImages.set(src, [probe.naturalWidth, probe.naturalHeight]); root.classList.remove("is-pending"); };
     probe.onerror = function () { missingImages.add(src); root.remove(); };
     probe.src = src;
   }
@@ -2507,12 +2523,11 @@ function openQuiz(mode) {
   pushLayer();
   renderQuizSheet(true);
 }
-/* 퀴즈로 돌아가기 단추: 돌아갈 창이 있을 때만 */
+/* 퀴즈로 돌아가기 단추: 돌아갈 창이 있을 때만(떠 있는 버튼 줄의 맨 왼쪽, syncFly) */
 const quizBackEl = document.getElementById("quiz-back");
 function syncQuizBack() {
-  const on = Boolean(quizReturn && !quizOpen && view === "collection");
-  quizBackEl.hidden = !on;
-  if (!on) return;
+  quizBackEl.hidden = !quizReturn;
+  if (!quizReturn) return;
   const log = quizReturn.mode === "record";
   quizBackEl.innerHTML = log ? QUIZ_ICON.LOG : QUIZ_ICON.ASK;
   quizBackEl.title = log ? "기록으로 돌아가기" : "퀴즈로 돌아가기";
@@ -2525,6 +2540,7 @@ function closeQuizDom() {
   if (el) el.remove();
   document.body.style.overflow = "";
   quizOpen = null;
+  syncFly();
   quizLook();
 }
 /* 닫기 버튼 · Esc: 창을 연 기록을 한 칸 되돌린다(popstate가 창을 닫는다) */
@@ -2546,6 +2562,7 @@ function renderQuizSheet(fresh) {
   if (fresh) el.scrollTop = 0;
   const focus = el.querySelector(".quiz-close");
   if (fresh && focus) focus.focus({ preventScroll: true });
+  syncFly();
 }
 function quizBarHTML(title, extra) {
   return '<div class="quiz-bar"><h2>' + esc(title) + "</h2>" + (extra ? '<span class="quiz-count">' + extra + "</span>" : "")
@@ -2911,12 +2928,14 @@ function openLightbox(wine) {
   const btn = el.querySelector(".lightbox-close");
   if (btn) btn.focus();
   pushLayer();
+  syncFly();
 }
 function hideLightbox() {
   const el = document.getElementById("lightbox");
   if (el) el.remove();
   document.body.style.overflow = "";
   lightboxOpen = false;
+  syncFly();
 }
 /* 닫기 버튼 · 사진 바깥 · Esc: 창을 연 기록을 한 칸 되돌린다(popstate가 사진을 닫는다) */
 function closeLightbox() { popLayer(hideLightbox); }
@@ -4003,8 +4022,8 @@ function render(options) {
     return keepMarks(isWineTab(activeTab) ? collectionHTML() : pageHTML());
   };
   document.documentElement.setAttribute("data-tab", loadState === "ready" && view !== "form" ? activeTab : "");
-  syncQuizBack();
   syncThemeColor();
+  const paneWas = options.keepScroll && !options.restoreScroll ? { top: paneTop(), key: paneKey() } : null;
   appEl.innerHTML = draw();
   if (loadState === "ready" && view !== "form" && pickFirst()) appEl.innerHTML = draw();
   centerActivePills(appEl);
@@ -4013,6 +4032,12 @@ function render(options) {
   bindViewEvents();
   if (options.restoreScroll) applyScroll();
   else if (keepY !== null) window.scrollTo(0, keepY);
+  placePane();
+  /* 오른쪽 칸 안에서 줄을 펼치거나 접어도 읽던 자리 그대로 */
+  if (paneWas && paneWas.top && paneWas.key === paneKey()) setPaneTop(paneWas.top);
+  else if (options.restoreScroll && options.pane) setPaneTop(options.pane);
+  flyRead.pane.last = flyRead.pane.turn = paneTop();
+  syncFly();
   if (activeTab === "history") syncEra();
   if (focusId) {
     const input = document.getElementById(focusId);
@@ -4022,10 +4047,81 @@ function render(options) {
     }
   }
 }
+/* 가로 태블릿의 오른쪽 칸: 칸 안에서 따로 내린다 */
+function paneEl() { return appEl.querySelector(".detail-pane"); }
+function paneKey() { return paneEl() ? wineOpenId + "/" + notesOpenId : ""; }
+function paneTop() { const pane = paneEl(); return pane ? pane.scrollTop : 0; }
+function setPaneTop(top) { const pane = paneEl(); if (pane) pane.scrollTop = top; }
+function placePane() {
+  const pane = paneEl();
+  if (!pane) return;
+  pane.style.setProperty("--from", Math.max(16, Math.round(pane.getBoundingClientRect().top)) + "px");
+  pane.classList.toggle("is-long", pane.scrollHeight - (pane.classList.contains("is-long") ? 60 : 0) > pane.clientHeight + 1);
+}
+
+/* ---- 떠 있는 버튼 ----
+   '뒤로'는 돌아갈 칸이 있을 때만, '맨 위로'는 300px 넘게 내렸을 때만 보인다. 퀴즈 · 사진 · 수정 창이 떠 있으면 모두 감춘다.
+   아래로 24px 넘게 내리면 숨고, 12px 올리거나 맨 위 · 맨 아래에 닿거나 다른 화면으로 옮기면 나온다.
+   화면(page)과 오른쪽 칸(pane)은 따로 내려가니 따로 센다: last는 지금 자리, turn은 방향을 바꾼 자리 */
+const flyEl = document.getElementById("fly");
+const flyBackEl = document.getElementById("fly-back");
+const flyTopEl = document.getElementById("fly-top");
+const flyRead = { page: { last: 0, turn: 0 }, pane: { last: 0, turn: 0 }, by: "page" };
+let flyHold = 0; /* 화면을 옮긴 뒤 앱이 스스로 자리를 맞추는 동안에는 숨기지 않는다 */
+let flyWait = false; /* '뒤로'를 잇달아 눌러 사이트 밖으로 나가지 않게, 한 칸을 다 돌아올 때까지 기다린다 */
+function syncFly() {
+  flyEl.hidden = loadState !== "ready" || view !== "collection" || Boolean(quizOpen) || lightboxOpen;
+  syncQuizBack();
+  flyBackEl.hidden = historyAt < 1;
+  flyTopEl.hidden = window.scrollY <= 300 && paneTop() <= 300;
+}
+function showFly() {
+  flyRead.page.last = flyRead.page.turn = window.scrollY;
+  flyRead.pane.last = flyRead.pane.turn = paneTop();
+  flyHold = Date.now() + 1200;
+  flyEl.classList.remove("is-away");
+}
+function readFly(by, y, end) {
+  const at = flyRead[by];
+  const away = flyEl.classList.contains("is-away");
+  flyRead.by = by;
+  if (Date.now() < flyHold) at.turn = y;
+  else if (y <= 1 || y >= end - 2) { flyEl.classList.remove("is-away"); at.turn = y; }
+  else if (away ? y > at.last : y < at.last) at.turn = y;
+  else if (away && at.turn - y >= 12) { flyEl.classList.remove("is-away"); at.turn = y; }
+  else if (!away && y - at.turn > 24) { flyEl.classList.add("is-away"); at.turn = y; }
+  at.last = y;
+  syncFly();
+}
+document.addEventListener("scroll", function (event) {
+  if (event.target === document) {
+    placePane();
+    readFly("page", window.scrollY, document.documentElement.scrollHeight - window.innerHeight);
+  } else if (event.target === paneEl()) {
+    placePane();
+    readFly("pane", event.target.scrollTop, event.target.scrollHeight - event.target.clientHeight);
+  }
+}, { capture: true, passive: true });
+["pointerdown", "touchstart", "wheel", "keydown"].forEach(function (name) {
+  window.addEventListener(name, function () { flyHold = 0; }, { capture: true, passive: true });
+});
+window.addEventListener("resize", function () { placePane(); syncFly(); });
+flyBackEl.addEventListener("click", function () {
+  if (flyWait) return;
+  flyWait = true;
+  window.setTimeout(function () { flyWait = false; }, 1000);
+  history.back();
+});
+/* 마지막으로 내리던 쪽(화면이나 오른쪽 칸)의 맨 위로 */
+flyTopEl.addEventListener("click", function () {
+  const pane = flyRead.by === "pane" && paneTop() > 300 || window.scrollY <= 300;
+  (pane ? paneEl() : window).scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
 function rememberCollectionScroll() { collectionScroll = Math.max(1, window.scrollY); }
 
 /* ---- 휴대폰 뒤로 가기 ----
-   화면을 옮길 때마다(탭, 글 속 노트 이름, 노트 속 와인) 방문 기록을 한 칸씩 쌓는다(step).
+   화면을 옮길 때마다(탭, 알약, 글 속 노트 이름, 노트 속 와인) 방문 기록을 한 칸씩 쌓는다(step). 줄 펼치기 · 검색 글자 · 정렬 · 스크롤은 쌓지 않는다.
+   떠 있는 '뒤로' 버튼도 휴대폰의 뒤로 가기와 똑같이 한 칸 돌아간다.
    뒤로 가면 앞 화면의 탭 · 검색어 · 펼친 줄 · 스크롤이 그대로 돌아온다(showState).
    위에 뜨는 창(퀴즈 · 수정 · 사진)은 따로 센다(pushLayer, historyDepth): 뒤로 가면 창만 닫힌다.
    칸은 사용자가 누른 순간에만 쌓는다. 뒤로 가는 중(popstate)에 쌓으면 크롬이 이 사이트의 칸을 모두 건너뛰어 다음 뒤로 가기에 사이트가 닫힌다 */
@@ -4033,7 +4129,8 @@ function here() {
   return {
     tab: activeTab, q: searchText, y: window.scrollY,
     type: typeFilter, types: Object.assign({}, typeFilterBy), wine: wineOpenId, parts: Array.from(wineOpenSections),
-    kind: notesKind, groups: Object.assign({}, notesGroupBy), note: notesOpenId, pick: chronPick
+    kind: notesKind, groups: Object.assign({}, notesGroupBy), note: notesOpenId, pick: chronPick,
+    sorts: Object.assign({}, sortBy), pane: paneTop()
   };
 }
 function saveHere() { try { history.replaceState({ app: here(), n: historyAt }, ""); } catch (e) {} }
@@ -4045,6 +4142,7 @@ function step(move) {
 function addStep(move) {
   try { history.pushState(null, ""); historyAt += 1; } catch (e) {}
   move();
+  showFly();
   saveHere();
 }
 function showState(s) {
@@ -4062,8 +4160,10 @@ function showState(s) {
   Object.assign(notesGroupBy, s.groups);
   notesOpenId = s.note;
   chronPick = s.pick || "";
+  Object.assign(sortBy, s.sorts);
   pendingScroll = s.y;
-  render({ restoreScroll: true });
+  render({ restoreScroll: true, pane: s.pane });
+  showFly();
 }
 /* 퀴즈 창에서 노트로 갔다가 돌아왔을 때: 창 아래에 있던 화면을 되살리고 풀던 창을 그대로 다시 연다 */
 function reopenQuiz(back) {
@@ -4107,6 +4207,7 @@ window.addEventListener("popstate", function (event) {
   const state = event.state || {};
   let left = historyAt - (state.n || 0); /* 몇 칸을 돌아왔는지. 앞으로 가면 0보다 작다 */
   historyAt = state.n || 0;
+  flyWait = false;
   if (ignoreNextPop) { ignoreNextPop = false; return; }
   /* 떠 있는 창부터 하나씩 닫는다. 뒤로를 잇달아 눌러 여러 칸을 한꺼번에 돌아왔으면 그만큼 */
   while (left > 0 && (lightboxOpen || quizOpen || view === "form")) {
@@ -4118,7 +4219,7 @@ window.addEventListener("popstate", function (event) {
     historyDepth = Math.max(0, historyDepth - 1);
     left -= 1;
   }
-  if (!left) return;
+  if (!left) { showFly(); return; }
   if (quizOpen) closeQuizDom(); /* 앞으로 가면 창을 닫고 그 화면으로 */
   historyDepth = 0;
   const back = quizReturn && historyAt < quizReturn.n ? quizReturn : null; /* 노트 앞까지 돌아왔을 때만 */
@@ -4372,24 +4473,29 @@ appEl.addEventListener("click", function (event) {
     const tab = target.getAttribute("data-tab");
     if (tab !== activeTab) step(function () { switchTab(tab); });
   }
-  else if (action === "type-filter") { typeFilter = target.getAttribute("data-type"); render({ keepScroll: true }); }
+  else if (action === "type-filter") {
+    const type = target.getAttribute("data-type");
+    if (type !== typeFilter) step(function () { typeFilter = type; render({ keepScroll: true }); });
+  }
   else if (action === "clear-search") { searchText = ""; render({ keepScroll: true }); }
-  else if (action === "reset-filters") { searchText = ""; typeFilter = "all"; render({ keepScroll: true }); }
-  else if (action === "era") goEra(Number(target.getAttribute("data-era")));
+  else if (action === "reset-filters") step(function () { searchText = ""; typeFilter = "all"; render({ keepScroll: true }); });
+  else if (action === "era") {
+    const era = Number(target.getAttribute("data-era"));
+    if (era !== eraAt) step(function () { goEra(era); });
+    else { showFly(); goEra(era); }
+  }
   else if (action === "open-chron") { const id = target.getAttribute("data-id"); step(function () { goChron(id); }); }
   else if (action === "today-next") { todayOffset += 1; render({ keepScroll: true }); }
   else if (action === "quiz-open") openQuiz("play");
   else if (action === "quiz-record") openQuiz("record");
   else if (action === "note-group") {
-    notesKind = target.getAttribute("data-kind") || notesKind;
-    notesGroupBy[notesKind] = target.getAttribute("data-group");
-    notesOpenId = null;
-    render({ keepScroll: true });
+    const kind = target.getAttribute("data-kind") || notesKind;
+    const group = target.getAttribute("data-group");
+    const pick = function () { notesKind = kind; notesGroupBy[kind] = group; notesOpenId = null; render({ keepScroll: true }); };
+    if (kind !== notesKind || group !== notesGroupBy[kind]) step(pick);
+    else pick(); /* 고른 알약을 또 누르면 펼친 노트만 접는다 */
   }
-  else if (action === "reset-note-filters") {
-    notesGroupBy[notesKind] = "all";
-    render({ keepScroll: true });
-  }
+  else if (action === "reset-note-filters") step(function () { notesGroupBy[notesKind] = "all"; render({ keepScroll: true }); });
   else if (action === "toggle-note") {
     const id = target.getAttribute("data-id");
     if (isWide()) {
